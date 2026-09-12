@@ -1034,8 +1034,7 @@ zgitci_frob_sbit:
 
 	ret
 zgitci_frob_sbit_and:
-	addi	t2,	x0,	-1
-	bclr	bitmask_t0,	t2,	t0
+	xori	bitmask_t0,	t0,	-1
 
 	and	vrx_t2,	vrx_t2,	bitmask_t0
 	sw	vrx_t2,	0(judri_a1)
