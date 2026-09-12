@@ -1024,10 +1024,10 @@ zgitci_frob_sbit:
 
 	andi	t0,	a2,	(2<<5) - 1
 	bexti	val_t1,	a2,	6
+	sll	t0,	val_t1,	t0
 	lw	vrx_t2,	0(judri_a1)
 
 	beqz	val_t1,	zgitci_frob_sbit_and
-	sll	bitmask_t0,	val_t1,	t0
 
 	or	vrx_t2,	vrx_t2,	bitmask_t0
 	sw	vrx_t2,	0(judri_a1)
