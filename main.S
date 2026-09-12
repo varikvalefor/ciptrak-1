@@ -990,7 +990,7 @@ zgitci_frob_slurp:
  */
 zgitci_frob_sw:
 	addi	t0,	t0,	1
-	bne	t0,	a0,	zgitci_frob_nope
+	bne	t0,	a0,	zgitci_frob_sbit
 
 	#define	judri_a1	a1
 	#define	data_a2	a2
@@ -1001,6 +1001,45 @@ zgitci_frob_sw:
 	mv	a5,	a3
 	jal	vrici_frob
 zgitci_frob_sw_post:
+	ret
+/*
+ * BITMASK
+ *
+ * [0xDEAF0005]
+ *
+ * [judri]
+ *
+ * [?: 0xXXXX 0bXX][val: 0bX][bit: 0bXXXXX]
+ *
+ * ?
+ */
+zgitci_frob_sbit:
+	addi	t0,	t0,	1
+	bne	t0,	a0,	zgitci_frob_nope
+
+	#define	judri_a1	a1
+	#define	bitmask_t0	t0
+	#define	val_t1	t1
+	#define	vrx_t2	t2
+
+	andi	t0,	a2,	(2<<5) - 1
+	bexti	val_t1,	a2,	6
+	lw	vrx_t2,	0(judri_a1)
+
+	beqz	val_t1,	zgitci_frob_sbit_and
+	sll	bitmask_t0,	val_t1,	t0
+
+	or	vrx_t2,	vrx_t2,	bitmask_t0
+	sw	vrx_t2,	0(judri_a1)
+
+	ret
+zgitci_frob_sbit_and:
+	addi	t2,	x0,	-1
+	bclr	bitmask_t0,	t2,	t0
+
+	and	vrx_t2,	vrx_t2,	bitmask_t0
+	sw	vrx_t2,	0(judri_a1)
+
 	ret
 
 /*
