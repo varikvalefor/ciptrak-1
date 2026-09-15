@@ -1026,13 +1026,14 @@ zgitci_frob_sbit:
 	bne	t0,	a0,	zgitci_frob_nope
 
 	#define	judri_a1	a1
+	#define	bit_t0	t0
 	#define	bitmask_t0	t0
 	#define	val_t1	t1
 	#define	vrx_t2	t2
 
-	andi	t0,	a2,	(2<<5) - 1
+	andi	bit_t0,	a2,	(2<<5) - 1
 	bexti	val_t1,	a2,	6
-	sll	t0,	val_t1,	t0
+	sll	t0,	val_t1,	bit_t0
 	lw	vrx_t2,	0(judri_a1)
 
 	beqz	val_t1,	zgitci_frob_sbit_and
