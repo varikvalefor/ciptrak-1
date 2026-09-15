@@ -1031,7 +1031,7 @@ zgitci_frob_sbit:
 	#define	val_t1	t1
 	#define	vrx_t2	t2
 
-	andi	bit_t0,	a2,	(2<<5) - 1
+	andi	bit_t0,	a2,	(1<<5) - 1
 	bexti	val_t1,	a2,	6
 	sll	t0,	val_t1,	bit_t0
 	lw	vrx_t2,	0(judri_a1)
