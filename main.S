@@ -1017,7 +1017,7 @@ zgitci_frob_sw_post:
  *
  * [judri]
  *
- * [?: 0xXXXX 0bXX][val: 0bX][bit: 0bXXXXX]
+ * [?: 0xXXXX 0bXXX][val: 0bX][bit: 0bXXXXX]
  *
  * ?
  */
