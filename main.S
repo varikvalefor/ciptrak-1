@@ -1319,9 +1319,9 @@ vrici_frob_dispatch_pre:
 	srli	datni_a5,	a5,	(2 * 4)
 
 	// TODO: .i xu mapti fa lo me'oi .j. co'e  .i la .varik. cu milxe le ka ce'u senpi
-	la	t1,	vrici_frob_dispatch
-	sh1add	t1,	t1,	klesi_t0
-	c.jr	t1
+	la	t0,	vrici_frob_dispatch
+	sh1add	t0,	t0,	klesi_t0
+	c.jr	t0
 vrici_frob_dispatch:
 	// | 0
 	ret
