@@ -227,15 +227,15 @@ main_lupe_sha:
 
 	/* DROP t1 */
 
-	#define	sha256_a0	a0
-	li	sha256_a0,	SHA256_BASE
-
 	andi	t0,	temci_t0,	0xF
 	bnez	t0,	main_lupe_tcidu
 
 	#undef	temci_t0
 
 	/* DROP t0 */
+
+	#define	sha256_a0	a0
+	li	sha256_a0,	SHA256_BASE
 
 	#define	sha_akti_t0	t0
 	li	sha_akti_t0,	1
