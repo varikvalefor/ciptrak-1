@@ -212,6 +212,8 @@ main_lupe_xosc_counter:
 	li	t0,	XOSC_BASE
 	sh	t1,	XOSC_COUNT_OFFSET(t0)	// 15:0; ds 561
 
+	/* DROP t[01] */
+
 main_lupe_reset_temci:
 	#define	temci_t0	t0
 	lw	t0,	CUR_TEMCI_OFFSET(vrc_s0)
