@@ -499,7 +499,7 @@ main_lupe_dma_bank_reset_lupe_x_dmav2:
 
 main_lupe_dma_bank_reset_lupe_selidne:
 	addi	dmaBank_j_a0,	dmaBank_j_a0,	2 * 4
-	addi	dma_cur_a2,	dma_cur_a2,	0x80
+	addi	dma_cur_a2,	dma_cur_a2,	2 * 0x40
 	blt	dma_cur_a2,	max_a1,	main_lupe_dma_bank_reset_lupe
 
 	#undef	dmaBank_j_a0
