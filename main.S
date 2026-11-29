@@ -1738,7 +1738,7 @@ vrici_frob_fnset:
 	#define	ctrl_j_t0	t0
 	#define	pin_t1	t1
 	// se morji:	IO_BANK0_GPIOx_CTRL(x)	0x004 + 0x008 * x
-	li	io_base_t2,	IO_BANK0_BASE // + 4	// mv raop66wx
+	li	io_base_t2,	IO_BANK0_BASE // + 4	// mv raop66wx+raop66wx2
 	andi	pin_t1,	a5,	(1 << SIVNI_A5_PIN_S) - 1
 	sh3add	ctrl_j_t0,	io_base_t2,	pin_t1
 
@@ -1754,7 +1754,7 @@ vrici_frob_fnset:
 	#undef	pin_t1
 
 	BFEXTR(t1, a5, SIVNI_A5_FN1_BIT, SIVNI_A5_FN1_S)
-	sw	t1,	4(ctrl_j_t0)	// raop66wx.
+	sw	t1,	4(ctrl_j_t0)	// raop66wx2.
 	#undef ctrl_j_t0
 	#undef	io_base_t2	t2
 vrici_frob_fnset_fanmo:
