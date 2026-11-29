@@ -1753,10 +1753,10 @@ vrici_frob_fnset:
 	/* DROP t1 */
 
 	bexti	t0,	a5,	SIVNI_A5_REL_BIT
-	beqz	t0,	0b
+	beqz	t0,	vrici_frob_fnset_fanmo
 
 	srli	a5,	a5,	SIVNI_A5_PIN1_BIT
-	j	vrici_frob_fnset
+	j	0b
 vrici_frob_fnset_fanmo:
 	ret
 
