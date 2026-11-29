@@ -1742,6 +1742,7 @@ vrici_frob_fnset:
 0:
 	andi	pin_t1,	a5,	(1 << SIVNI_A5_PIN_S) - 1
 	sh3add	ctrl_j_t0,	io_base_t2,	pin_t1
+	#undef	pin_t1
 
 	/* DROP t1 */
 
