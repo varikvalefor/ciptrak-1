@@ -1722,7 +1722,7 @@ vrici_frob_sio_post_init:
 	#undef	pinmask_t3
 
 	ret
-/* [0xXX][?: 0bX][fn1: 0xX 0bX][pin1: 0xX 0bX][rel: 0bX][fn: 0xX 0bX][pin: 0xX 0bX]
+/* [0xXX][?: 0bX][fn1: 0xX 0bX][pin1: 0xX 0bX][rel: 0bX][fn: 0xX 0bX][pin: 0xX 0bX] */
 vrici_frob_fnset:
 	#define	SIVNI_A5_PIN_BIT	0
 	#define	SIVNI_A5_PIN_S	(1 + 4)
