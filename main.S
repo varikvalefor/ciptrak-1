@@ -1739,10 +1739,10 @@ vrici_frob_fnset:
 
 	BFEXTR(t1, a5, SIVNI_A5_FN_BIT, SIVNI_A5_FN_S)
 	sw	t1,	4(ctrl_j_t0)	// raop66wx.
+	#undef ctrl_j_t0
 
 	ret
 
-	#undef ctrl_j_t0
 	#undef	SIVNI_A5_FN_S
 	#undef	SIVNI_A5_FN_BIT
 	#undef	SIVNI_A5_PIN_S
