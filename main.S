@@ -1743,6 +1743,8 @@ vrici_frob_fnset:
 	andi	pin_t1,	a5,	(1 << SIVNI_A5_PIN_S) - 1
 	sh3add	ctrl_j_t0,	io_base_t2,	pin_t1
 
+	/* DROP t1 */
+
 	BFEXTR(t1, a5, SIVNI_A5_FN_BIT, SIVNI_A5_FN_S)
 	sw	t1,	4(ctrl_j_t0)	// raop66wx.
 	#undef	ctrl_j_t0
