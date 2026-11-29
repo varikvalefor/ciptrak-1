@@ -1745,6 +1745,7 @@ vrici_frob_fnset:
 
 	BFEXTR(t1, a5, SIVNI_A5_FN_BIT, SIVNI_A5_FN_S)
 	sw	t1,	4(ctrl_j_t0)	// raop66wx.
+	#undef	ctrl_j_t0
 
 	bexti	t0,	a5,	SIVNI_A5_REL_BIT
 	beqz	t0,	0b
