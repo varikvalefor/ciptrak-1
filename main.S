@@ -1747,6 +1747,8 @@ vrici_frob_fnset:
 	sw	t1,	4(ctrl_j_t0)	// raop66wx.
 	#undef	ctrl_j_t0
 
+	/* DROP t1 */
+
 	bexti	t0,	a5,	SIVNI_A5_REL_BIT
 	beqz	t0,	0b
 
