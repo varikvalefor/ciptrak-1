@@ -1747,6 +1747,7 @@ vrici_frob_fnset:
 
 	bexti	t0,	a5,	SIVNI_A5_REL_BIT
 	beqz	t0,	vrici_frob_fnset_fanmo
+
 	srli	a5,	a5,	SIVNI_A5_PIN1_BIT
 	j	vrici_frob_fnset
 vrici_frob_fnset_fanmo:
