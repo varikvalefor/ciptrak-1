@@ -1767,5 +1767,10 @@ vrici_frob_fnset_fanmo:
 	#undef	SIVNI_A5_FN_BIT
 	#undef	SIVNI_A5_PIN_S
 	#undef	SIVNI_A5_PIN_BIT
+	#undef	SIVNI_A5_REL_BIT
+	#undef	SIVNI_A5_PIN1_BIT
+	#undef	SIVNI_A5_PIN1_S
+	#undef	SIVNI_A5_FN1_BIT
+	#undef	SIVNI_A5_FN1_S
 
 #undef	zgitci_a4
