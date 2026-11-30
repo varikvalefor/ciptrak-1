@@ -1757,8 +1757,8 @@ vrici_frob_fnset:
 	j	t0
 
 	.option	norvc
-	srli	a5,	a5,	SIVNI_A5_PIN1_BIT
-	j	0b
+	srli	a5,	a5,	SIVNI_A5_PIN1_BIT	// 4b
+	j	0b	// 4b
 	.option	rvc
 vrici_frob_fnset_fanmo:
 	ret
