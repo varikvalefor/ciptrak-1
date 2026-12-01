@@ -1756,6 +1756,8 @@ vrici_frob_fnset:
 	slli	t0,	t0,	3	// 4 * 2
 	j	t0
 
+	/* DROP t0 */
+
 	.option	norvc
 	srli	a5,	a5,	SIVNI_A5_PIN1_BIT	// 4b
 	j	0b	// 4b
