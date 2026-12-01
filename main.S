@@ -388,6 +388,7 @@ main_lupe_incri:
 	#undef	denpa_t1
 	#undef	sezvati_t2
 	#undef	lt_t1
+	#undef	sezvati_j_a3
 	#undef	traji_j_a4
 
 main_lupe_zgike:
