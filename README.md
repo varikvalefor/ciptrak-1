@@ -13,8 +13,8 @@ ni'o la .varik. cu zu'edji tu'a ga je...
 
 * lo su'u la'oi .CIPTRAK. mapti la'oi .RP2350. gi ga je
 * lo su'u frili cumki fa lo nu jmina pe'a ja vimcu pe'a fi lo me'oi .CIPTRAK. versiio... kei kei no'u lo su'u ko'a me'oi .modular. gi ga je
-* lo su'u lo se zbasu be fi le velcki be ko'a cu banzuka le ka ce'u jai zilsutra kei lo ka kansa ce'u tu'a lo rucyca'a fa lo skina proga gi ga je
-* lo su'u lo se zbasu be fi le velcki be ko'a cu cmalu gi
+* lo su'u ko'e goi lo se zbasu be fi le velcki be ko'a cu banzuka le ka ce'u jai zilsutra kei lo ka kansa ce'u tu'a lo rucyca'a fa lo skina proga gi ga je
+* lo su'u ko'e cu cmalu gi
 * lo su'u frili cumki fa lo nu lo prenu je ke se slabu be tu'a la'oi .RP2350. cu jimpe fi le velcki be ko'a
 
 ## English
