@@ -227,15 +227,15 @@ main_lupe_sha:
 
 	/* DROP t1 */
 
-	#define	sha256_a0	a0
-	li	sha256_a0,	SHA256_BASE
-
 	andi	t0,	temci_t0,	0xF
 	bnez	t0,	main_lupe_tcidu
 
 	#undef	temci_t0
 
 	/* DROP t0 */
+
+	#define	sha256_a0	a0
+	li	sha256_a0,	SHA256_BASE
 
 	#define	sha_akti_t0	t0
 	li	sha_akti_t0,	1
@@ -472,11 +472,11 @@ zgitci_frob_1_pwm_xu_akti:
 zgitci_frob_1_pwm_gpioctrl:
 	#define	gpio_ctrl_j_t0	t0
 	// se morji: IO_BANK0_GPIOx_CTRL(x)	0x004 + 0x008 * x
-	li	t0,	IO_BANK0_BASE + 4 // "
+	li	t0,	IO_BANK0_BASE // "
 	slli	t1,	pwm_slice_a5,	(1 + 3) # 8 * PIN = 16 * PWM
 	add	gpio_ctrl_j_t0,	t0,	t1
 	li	t1,	IO_BANK0_GPIO_CTRL_FUNCSEL_PWM_A_0
-	sw	t1,	(gpio_ctrl_j_t0)
+	sw	t1,	4(gpio_ctrl_j_t0)
 	#undef	gpio_ctrl_j_t0
 zgitci_frob_1_pwm_div:
 	/* DROP t[0-6] */
@@ -761,11 +761,11 @@ zgitci_frob_check_pio:
 
 	#define	gpio_ctrl_j_t0	t0
 	// se morji:	IO_BANK0_GPIOx_CTRL(x)	0x004 + 0x008 * x
-	li	t1,	IO_BANK0_BASE + 4
+	li	t1,	IO_BANK0_BASE
 	sh3add	gpio_ctrl_j_t0,	t1,	zgitci_a4	// DROP t1
 	BFEXTR(t1, a2, SIVNI_A2_PIOIDX_BIT, SIVNI_A2_PIOIDX_S)
 	addi	t1,	t1,	6	// p590 DS; pio0 = 6
-	sw	t1,	(gpio_ctrl_j_t0)
+	sw	t1,	4(gpio_ctrl_j_t0)
 	#undef	gpio_ctrl_j_t0
 
 	/* DROP t[01] */
@@ -1695,11 +1695,11 @@ vrici_frob_sio:
 	 */
 	#define	gpio_j_t2	t2
 	// se morji:	IO_BANK0_GPIOx_CTRL(x)	0x004 + 0x008 * x
-	li	t2,	IO_BANK0_BASE + 4
+	li	t2,	IO_BANK0_BASE
 	sh3add	gpio_j_t2,	t2,	pin_t0	// 8 = 1<<3
 	//
 	li	t5,	5	// SIO fn
-	sw	t5,	0(gpio_j_t2)
+	sw	t5,	4(gpio_j_t2)
 	#undef	gpio_j_t2
 	#undef	pin_t0
 
