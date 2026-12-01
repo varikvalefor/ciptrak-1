@@ -5,6 +5,9 @@ ni'o ko'a zgike porsi proga je cu mapti la'oi .RP2350.  .i la .varik. cu jinvi l
 
 .i la .varik. na stidi lo nu jundi ko'a fa lo prenu jenai ke du be vo'a  .i la .varik. cu jijyji'i le du'u la'oi .MilkyTracker. zmadu ko'a
 
+### lo nu sidju
+ni'o la .varik. cu senpi le du'u vo'a curmi tu'a lo mu'oi glibau. pull request glibau. lu'u no'u lo nu lo prenu jenai ke du be vo'a cu bixygau pe'a lo me vo'a versiio be ko'a  .i ku'i la .varik. cu co'e ja djica curmi lo nu cusku fi vo'a fe zo'e ja lo se du'u ma kau co'e ja cfila ko'a
+
 ### le se zu'edji
 ni'o la .varik. cu zu'edji tu'a ga je...
 
@@ -18,6 +21,9 @@ ni'o la .varik. cu zu'edji tu'a ga je...
 CIPTRAK is a music tracker program for the RP2350.  VARIK opines that (the definition of CIPTRAK is not completed) and that (a thing which is possible is that VARIK "modifies" CIPTRAK).
 
 VARIK does not suggest that prenu which are not VARIK attend to CIPTRAK.  VARIK suspects that MilkyTracker exceeds CIPTRAK.
+
+### Assisting/Contributing
+VARIK doubts that VARIK permits/accepts pull requests.  But VARIK welcomes describing (for VARIK) the flaws of CIPTRAK.
 
 ### The Stuff which is Intended
 VARIK intends...
