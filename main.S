@@ -393,6 +393,8 @@ main_lupe_incri:
 	#undef	sezvati_j_a3
 	#undef	traji_j_a4
 
+	/* DROP t[0-6] a[0-7] */
+
 main_lupe_zgike:
 	/* DROP [at][01234567] */
 
