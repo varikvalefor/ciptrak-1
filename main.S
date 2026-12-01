@@ -359,12 +359,12 @@ main_lupe_incri:
 	#define	incri_j_a1	a1
 	#define	denpa_j_a2	a2
 	#define	sezvati_j_a3	a3
-	#define	traji_j_a7	a7
+	#define	traji_j_a4	a4
 
 	// se morji: CUR_INCRI_IDX(x)	4 * (CUR_INCRI_IDX_OFFSET + x)
 	// x = 0
 	addi	incri_j_a1,	vrc_s0,	(CUR_INCRI_IDX_OFFSET<<2)
-	addi	traji_j_a7,	x0,	4 * 3
+	addi	traji_j_a4,	x0,	4 * 3
 .clupa:
 	addi	denpa_j_a2,	incri_j_a1,	4 * (CUR_DENPA_INST_OFFSET - CUR_INCRI_IDX_OFFSET)
 	addi	sezvati_j_a3,	incri_j_a1,	4 * (CUR_PATN_SEZVATI_OFFSET - CUR_INCRI_IDX_OFFSET)
@@ -380,7 +380,7 @@ main_lupe_incri:
 	sw	sezvati_t2,	0(sezvati_j_a3)
 
 	addi	incri_j_a1,	incri_j_a1,	4
-	ble	incri_j_a1,	traji_j_a7,	.clupa
+	ble	incri_j_a1,	traji_j_a4,	.clupa
 
 	#undef	MAIN_LUPE_INCRI_F
 
