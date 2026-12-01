@@ -567,7 +567,7 @@ zgitci_frob_1_pwm_csr:
 	# TODO
 	# ???
 
-zgitci_frob_1_pwm_idx:
+zgitci_frob_1_sivni_incr:
 	// se morji: CUR_ZGITCI_SIVNI(x)	4 * (CUR_ZGITCI_SIVNI_OFFSET + x)
 	slli	t0,	zgitci_a4,	2
 	add	t0,	t0,	vrc_s0
