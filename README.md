@@ -5,6 +5,7 @@ ni'o ko'a zgike porsi proga je cu mapti la'oi .RP2350.  .i la .varik. cu jinvi l
 
 .i la .varik. na stidi lo nu jundi ko'a fa lo prenu jenai ke du be vo'a  .i la .varik. cu jijyji'i le du'u la'oi .MilkyTracker. zmadu ko'a
 
+### le se zu'edji
 .i la .varik. cu zu'edji tu'a ga je...
 
 * lo su'u la'oi .CIPTRAK. mapti la'oi .RP2350. gi ga je
@@ -17,6 +18,7 @@ CIPTRAK is a music tracker program for the RP2350.  VARIK opines that (the defin
 
 VARIK does not suggest that prenu which are not VARIK attend to CIPTRAK.  VARIK suspects that MilkyTracker exceeds CIPTRAK.
 
+### The Stuff which is Intended
 VARIK intends...
 
 * that (CIPTRAK is appropriate for the RP2350),
