@@ -18,7 +18,7 @@ ni'o la .varik. cu zu'edji tu'a ga je...
 * lo su'u frili cumki fa lo nu lo prenu je ke se slabu be tu'a la'oi .RP2350. cu jimpe fi le velcki be ko'a
 
 ## English
-CIPTRAK is a music tracker program for the RP2350.  VARIK opines that (the definition of CIPTRAK is not completed) and that (a thing which is possible is that VARIK "modifies" CIPTRAK).
+CIPTRAK is a music tracker program for the RP2350.  VARIK opines that (the definition of CIPTRAK is not completed) and that (a thing which is possible is that VARIK very "modifies" CIPTRAK).
 
 VARIK does not suggest that prenu which are not VARIK attend to CIPTRAK.  VARIK suspects that MilkyTracker exceeds CIPTRAK.
 
