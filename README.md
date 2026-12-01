@@ -7,6 +7,7 @@ ni'o ko'a zgike porsi proga je cu mapti la'oi .RP2350.  .i la .varik. cu jinvi l
 
 .i la .varik. cu zu'edji tu'a ga je...
 
+* lo su'u la'oi .CIPTRAK. mapti la'oi .RP2350. gi ga je
 * lo su'u frili cumki fa lo nu jmina pe'a ja vimcu pe'a fi lo me'oi .CIPTRAK. versiio... kei kei no'u lo su'u la'oi .CIPTRAK. me'oi .modular. gi
 * lo su'u lo se zbasu be fi le velcki be la'oi .CIPTRAK. cu jai zilsutra je cu cmalu
 
@@ -17,5 +18,6 @@ VARIK does not suggest that prenu which are not VARIK attend to CIPTRAK.  VARIK 
 
 VARIK intends...
 
-* that ("adding"/"removing" from CIPTRAK is feasible) (which is that CIPTRAK is modular) and
+* that (CIPTRAK is appropriate for the RP2350),
+* that ("adding"/"removing" from CIPTRAK is feasible) (which is that CIPTRAK is modular), and
 * that (the stuff which is created from the definition of CIPTRAK is fast).
