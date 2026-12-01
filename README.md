@@ -6,7 +6,7 @@ ni'o ko'a zgike porsi proga je cu mapti la'oi .RP2350.  .i la .varik. cu jinvi l
 .i la .varik. na stidi lo nu jundi ko'a fa lo prenu jenai ke du be vo'a  .i la .varik. cu jijyji'i le du'u la'oi .MilkyTracker. zmadu ko'a
 
 ### le se zu'edji
-.i la .varik. cu zu'edji tu'a ga je...
+ni'o la .varik. cu zu'edji tu'a ga je...
 
 * lo su'u la'oi .CIPTRAK. mapti la'oi .RP2350. gi ga je
 * lo su'u frili cumki fa lo nu jmina pe'a ja vimcu pe'a fi lo me'oi .CIPTRAK. versiio... kei kei no'u lo su'u la'oi .CIPTRAK. me'oi .modular. gi ga je
