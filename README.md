@@ -11,7 +11,7 @@ ni'o la .varik. cu senpi le du'u vo'a curmi tu'a lo mu'oi glibau. pull request g
 ### le se zu'edji
 ni'o la .varik. cu zu'edji tu'a ga je...
 
-* lo su'u la'oi .CIPTRAK. mapti la'oi .RP2350. gi ga je
+* lo su'u ko'a mapti la'oi .RP2350. gi ga je
 * lo su'u frili cumki fa lo nu jmina pe'a ja vimcu pe'a fi lo me'oi .CIPTRAK. versiio... kei kei no'u lo su'u ko'a me'oi .modular. gi ga je
 * lo su'u ko'e goi lo se zbasu be fi le velcki be ko'a cu banzuka le ka ce'u jai zilsutra kei lo ka kansa ce'u tu'a lo rucyca'a fa lo skina proga gi ga je
 * lo su'u ko'e cmalu gi
