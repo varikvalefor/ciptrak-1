@@ -24,5 +24,6 @@ VARIK intends...
 
 * that (CIPTRAK is appropriate for the RP2350),
 * that ("adding"/"removing" from CIPTRAK is feasible) (which is that CIPTRAK is modular),
-* that (the stuff which is created from the definition of CIPTRAK is sufficient (for accompanying (with regard to CPU stuff) video programs) in being fast), and
+* that (the stuff which is created from the definition of CIPTRAK is sufficient (for accompanying (with regard to CPU stuff) video programs) in being fast),
+* that (the stuff which is created from the definition of CIPTRAK is small), and
 * that (understanding about the definition of CIPTRAK is feasible for prenu which are familiar with the RP2350).
