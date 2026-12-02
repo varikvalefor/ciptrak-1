@@ -416,6 +416,7 @@ main_lupe_zgike_l:
 	addi	zgitciJ_s1,	4 * 4
 	blt	zgitciJ_s1,	traji_s2,	main_lupe_zgike_l
 
+	#undef	zgitciJ_s1
 	#undef	traji_s2
 
 	/* DROP s[12] */
