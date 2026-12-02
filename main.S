@@ -405,10 +405,10 @@ main_lupe_zgike:
 	addi	s1,	vrc_s0,	CUR_ZGITCI0(0)
 	addi	traji_s2,	s1,	4 * 4 * 4
 main_lupe_zgike_l:
-	lw	a0,	0x0(t0)
-	lw	a1,	0x4(t0)
-	lw	a2,	0x8(t0)
-	lw	a3,	0xC(t0)
+	lw	a0,	0x0(s1)
+	lw	a1,	0x4(s1)
+	lw	a2,	0x8(s1)
+	lw	a3,	0xC(s1)
 	li	a4,	x;\
 	jal	zgitci_frob
 
