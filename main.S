@@ -184,7 +184,7 @@ main_init_gpio:
 	#define	gpio_cur_j_t0	t0
 	li	t1,	1 << PADS_BANK0_ISO_BIT
 	li	gpio_cur_j_t0,	(PADS_BANK0_BASE + PADS_BANK0_GPIOx_OFFSET(0) + REG_ALIAS_CLR_BITS)
-	addi	gpio_max_t2,	t0,	4 * 32 - 4
+	addi	gpio_max_t2,	gpio_cur_j_t0,	4 * 32 - 4
 .lupe:
 	sw	t1,	0(gpio_cur_j_t0)
 	addi	gpio_cur_j_t0,	gpio_cur_j_t0,	4
@@ -211,6 +211,8 @@ main_lupe_xosc_counter:
 	lhu	t1,	CUR_XOSC_SNIDU_OFFSET(vrc_s0)
 	li	t0,	XOSC_BASE
 	sh	t1,	XOSC_COUNT_OFFSET(t0)	// 15:0; ds 561
+
+	/* DROP t[01] */
 
 main_lupe_reset_temci:
 	#define	temci_t0	t0
