@@ -401,7 +401,7 @@ main_lupe_zgike:
 	/* DROP [at][01234567] */
 
 	addi	s1,	vrc_s0,	CUR_ZGITCI0(0)
-	addi	s2,	vrc_s0,	4 * 4 * 4
+	addi	s2,	s1,	4 * 4 * 4
 main_lupe_zgike_l:
 	lw	a0,	0x0(t0)
 	lw	a1,	0x4(t0)
