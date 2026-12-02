@@ -409,7 +409,7 @@ main_lupe_zgike_l:
 	lw	a1,	0x4(s1)
 	lw	a2,	0x8(s1)
 	lw	a3,	0xC(s1)
-	li	a4,	x;\
+	li	a4,	s1
 	jal	zgitci_frob
 
 	addi	s1,	4 * 4
