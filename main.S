@@ -1023,7 +1023,7 @@ zgitci_frob_c000_denpa:
  * 0xDEAF0000
  *
  * [0xXXXX][dp: 0xXXXX]
- * ^ .i sa'u co'e ja cpedu lo nu lo me'oi .dp. cu snidu pe'a tu'a la'oi .XOSC.
+ * ^ .i sa'u rinka lo nu lo me'oi .dp. cu snidu pe'a tu'a la'oi .XOSC.
  *
  * [0xXXX][?: 0bXXX][x1: 0bX][st: 0xXXX]
  * ^ .i sa'u lo me'oi .x1. srana lo du'u xu kau djica lo nu co'e co ni zilsutra
