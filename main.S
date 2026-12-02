@@ -358,22 +358,31 @@ main_lupe_incri:
 	#define	denpa_t1	t1
 	#define	sezvati_t2	t2
 	#define	lt_t1	t1
+	#define	incri_j_a1	a1
+	#define	denpa_j_a2	a2
+	#define	sezvati_j_a3	a3
+	#define	traji_j_a0	a0
 
-	#define	MAIN_LUPE_INCRI_F(x) \
-		lw	incri_t0,	(CUR_INCRI_IDX(x))(vrc_s0);\
-		lw	denpa_t1,	(CUR_DENPA_INST(x))(vrc_s0);\
-		lw	sezvati_t2,	(CUR_PATN_SEZVATI(x))(vrc_s0);\
-		sltu	lt_t1,	denpa_t1,	incri_t0;\
-		sh2add	sezvati_t2,	sezvati_t2,	lt_t1;\
-		binvi	lt_t1,	lt_t1,	0	/* ...not */;\
-		mul	incri_t0,	incri_t0,	lt_t1;\
-		sw	incri_t0,	(CUR_INCRI_IDX(x))(vrc_s0);\
-		sw	sezvati_t2,	(CUR_PATN_SEZVATI(x))(vrc_s0)
+	// se morji: CUR_INCRI_IDX(x)	4 * (CUR_INCRI_IDX_OFFSET + x)
+	// x = 0
+	addi	incri_j_a1,	vrc_s0,	(CUR_INCRI_IDX_OFFSET<<2)
+	addi	traji_j_a0,	x0,	4 * 3
+.clupa:
+	addi	denpa_j_a2,	incri_j_a1,	4 * (CUR_DENPA_INST_OFFSET - CUR_INCRI_IDX_OFFSET)
+	addi	sezvati_j_a3,	incri_j_a1,	4 * (CUR_PATN_SEZVATI_OFFSET - CUR_INCRI_IDX_OFFSET)
+	//
+	lw	incri_t0,	0(incri_j_a1)
+	lw	denpa_t1,	0(denpa_j_a2)
+	lw	sezvati_t2,	0(sezvati_j_a3)
+	sltu	lt_t1,	denpa_t1,	incri_t0
+	sh2add	sezvati_t2,	sezvati_t2,	lt_t1
+	binvi	lt_t1,	lt_t1,	0
+	mul	incri_t0,	incri_t0,	lt_t1
+	sw	incri_t0,	0(incri_j_a1)
+	sw	sezvati_t2,	0(sezvati_j_a3)
 
-	MAIN_LUPE_INCRI_F(0)
-	MAIN_LUPE_INCRI_F(1)
-	MAIN_LUPE_INCRI_F(2)
-	MAIN_LUPE_INCRI_F(3)
+	addi	incri_j_a1,	incri_j_a1,	4
+	ble	incri_j_a1,	traji_j_a4,	.clupa
 
 	#undef	MAIN_LUPE_INCRI_F
 
@@ -381,18 +390,34 @@ main_lupe_incri:
 	#undef	denpa_t1
 	#undef	sezvati_t2
 	#undef	lt_t1
+	#undef	incri_j_a1
+	#undef	denpa_j_a2
+	#undef	sezvati_j_a3
+	#undef	traji_j_a0
+
+	/* DROP t[0-6] a[0-7] */
 
 main_lupe_zgike:
 	/* DROP [at][01234567] */
 
-	#define	SIVNI_IDX_LUPE_ZGIKE(x,z) (x + CUR_ZGITCI0(z))(vrc_s0)
-	#define	SIVNI_IDX_LUPE_ZGIKE_F(x) \
-		lw	a0,	SIVNI_IDX_LUPE_ZGIKE(0x0, x);\
-		lw	a1,	SIVNI_IDX_LUPE_ZGIKE(0x4, x);\
-		lw	a2,	SIVNI_IDX_LUPE_ZGIKE(0x8, x);\
-		lw	a3,	SIVNI_IDX_LUPE_ZGIKE(0xC, x);\
-		li	a4,	x;\
-		jal	zgitci_frob
+	#define	traji_s2	s2
+
+	addi	s1,	vrc_s0,	CUR_ZGITCI0(0)
+	addi	traji_s2,	s1,	4 * 4 * 4
+main_lupe_zgike_l:
+	lw	a0,	0x0(s1)
+	lw	a1,	0x4(s1)
+	lw	a2,	0x8(s1)
+	lw	a3,	0xC(s1)
+	mv	a4,	s1
+	jal	zgitci_frob
+
+	addi	s1,	4 * 4
+	blt	s1,	traji_s2,	main_lupe_zgike_l
+
+	#undef	traji_s2
+
+	/* DROP s[12] */
 
 	SIVNI_IDX_LUPE_ZGIKE_F(0)
 	SIVNI_IDX_LUPE_ZGIKE_F(1)
