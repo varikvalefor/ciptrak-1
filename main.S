@@ -84,6 +84,7 @@ cur: .word	-1,				/* 0 */ \
 	/* ^ .i xu djica tu'a lo me'oi .SHA256. co'e */ \
 	0,	0,	0,	0,	/* 42 / 2A | SIVNI */ \
 	/* ^ .i zgitci pe'a sivni datni */ \
+	/* ^ .i la .varik. cu zu'edji tu'a lo nu tarmi be lo me zo sivni datni cu jai steci lo porsi klesi */ \
 	0,	0,	0,	0	/* 46 / 2E | ZGITCI TEMCI */
 
 #define	CUR_TEMCI_OFFSET	4 * 0
