@@ -414,7 +414,6 @@ main_lupe_zgike_l:
 	blt	s1,	s2,	main_lupe_zgike_l
 
 	/* DROP s[12] */
-	
 
 	SIVNI_IDX_LUPE_ZGIKE_F(0)
 	SIVNI_IDX_LUPE_ZGIKE_F(1)
