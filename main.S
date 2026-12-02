@@ -474,25 +474,20 @@ main_lupe_dma_bank_reset_lupe:
 	lw	dmav1_t1,	4(dmaBank_j_a0)
 
 	#define	tmp_t2	t2	// TODO: .i fegli la .varik.  .i xu frili cumki fa lo nu muvgau pe'a
+	#define	RTX(vR,	idx, SELIDNE)\
+		/* se morji:	DMA_CHx_CTRL_TRIG_OFFSET(x)	0x00C + 0x40 * x	*/ \
+		/* | .i la .varik. cu kucli lo du'u xu kau frili cumki fa lo nu basygau pe'a fi le me'oi .beqz. co'e... kei je lo du'u xu kau frili cumki fa lo nu lo su'o co'e cu se lidne tu'a la'oi .lw. ri'a lo su'u zenba pe'a fi le ka ce'u jai zilsutra */ \
+		beqz	vR,	SELIDNE; \
+		lw	tmp_t2,	(0x00C + (0x40 * idx))(dma_cur_a2);	/* CTRL_TRIG */ \
+		bexti	tmp_t2,	tmp_t2,	26;	/* BUSY */ \
+		/* | L9qSRxpJ.  .i la .varik. cu jinvi le du'u la'oi .mul. jai filri'a lo nu rivbi tu'a la'oi .bnez. noi vo'a jinvi le du'u ke'a na mapti lo su'u zilsutra panra */ \
+		mul	vR,	vR,	tmp_t2; \
+		/* DROP t2 */ \
+		sw	vR,	(4 * idx)(dmaBank_j_a0);
 
-	// se morji:	DMA_CHx_CTRL_TRIG_OFFSET(x)	0x00C + 0x40 * x
-	// | .i la .varik. cu kucli lo du'u xu kau frili cumki fa lo nu basygau pe'a fi le me'oi .beqz. co'e... kei je lo du'u xu kau frili cumki fa lo nu lo su'o co'e cu se lidne tu'a la'oi .lw. ri'a lo su'u zenba pe'a fi le ka ce'u jai zilsutra
-	beqz	dmav0_t0,	main_lupe_dma_bank_reset_lupe_x_dmav2
-	lw	tmp_t2,	0x00C(dma_cur_a2)	// CTRL_TRIG
-	bexti	tmp_t2,	tmp_t2,	26	// BUSY
-	// | L9qSRxpJ.  .i la .varik. cu jinvi le du'u la'oi .mul. jai filri'a lo nu rivbi tu'a la'oi .bnez. noi vo'a jinvi le du'u ke'a na mapti lo su'u zilsutra panra
-	mul	dmav0_t0,	dmav0_t0,	tmp_t2
-	/* DROP t2 */
-	sw	dmav0_t0,	0(dmaBank_j_a0)
+	RTX(dmav0_t0, 0, main_lupe_dma_bank_reset_lupe_x_dmav2)
 main_lupe_dma_bank_reset_lupe_x_dmav2:
-	beqz	dmav1_t1,	main_lupe_dma_bank_reset_lupe_selidne
-	lw	tmp_t2,	0x04C(dma_cur_a2)	// CTRL_TRIG
-	bexti	tmp_t2,	tmp_t2,	26	// BUSY
-	// | .i la .varik. cu jinvi le du'u la'oi .L9qSRxpJ. mapti
-	mul	dmav1_t1,	dmav1_t1,	tmp_t2
-	#undef	tmp_t2
-	/* DROP t2 */
-	sw	dmav1_t1,	4(dmaBank_j_a0)
+	RTX(dmav1_t1, 1, main_lupe_dma_bank_reset_lupe_selidne)
 
 	#undef	dmav0_t0
 	#undef	dmav1_t1
