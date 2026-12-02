@@ -400,20 +400,21 @@ main_lupe_incri:
 main_lupe_zgike:
 	/* DROP [at][01234567] */
 
+	#define	zgitciJ_s1	s1
 	#define	traji_s2	s2
 
-	addi	s1,	vrc_s0,	CUR_ZGITCI0(0)
-	addi	traji_s2,	s1,	4 * 4 * 4
+	addi	zgitciJ_s1,	vrc_s0,	CUR_ZGITCI0(0)
+	addi	traji_s2,	zgitciJ_s1,	4 * 4 * 4
 main_lupe_zgike_l:
-	lw	a0,	0x0(s1)
-	lw	a1,	0x4(s1)
-	lw	a2,	0x8(s1)
-	lw	a3,	0xC(s1)
-	mv	a4,	s1
+	lw	a0,	0x0(zgitciJ_s1)
+	lw	a1,	0x4(zgitciJ_s1)
+	lw	a2,	0x8(zgitciJ_s1)
+	lw	a3,	0xC(zgitciJ_s1)
+	mv	a4,	zgitciJ_s1
 	jal	zgitci_frob
 
-	addi	s1,	4 * 4
-	blt	s1,	traji_s2,	main_lupe_zgike_l
+	addi	zgitciJ_s1,	4 * 4
+	blt	zgitciJ_s1,	traji_s2,	main_lupe_zgike_l
 
 	#undef	traji_s2
 
