@@ -119,7 +119,9 @@ cur: .word	-1,				/* 0 */ \
 	/* ^ .i xu djica tu'a lo me'oi .SHA256. co'e */ \
 	0,	0,	0,	0,	/* 42 / 2A | SIVNI */ \
 	/* ^ .i zgitci pe'a sivni datni */ \
-	0,	0,	0,	0	/* 46 / 2E | ZGITCI TEMCI */
+	0,	0,	0,	0,	/* 46 / 2E | ZGITCI TEMCI */ \
+	0	/* 50 / 32 | FVRICI */ \
+	/* .i la'oi .FVRICI. jai .indika lo du'u djica lo nu zukte ma kau ba lo fanmo be la'o zoi. main_lupe .zoi. */
 
 #define	CUR_TEMCI_OFFSET	4 * 0
 #define	CUR_XOSC_SNIDU_OFFSET	4 * 1
@@ -140,6 +142,7 @@ cur: .word	-1,				/* 0 */ \
 #define	CUR_ZGITCI_SIVNI(x)	4 * (CUR_ZGITCI_SIVNI_OFFSET + x)
 #define	CUR_INCRI_IDX_OFFSET	43
 #define	CUR_INCRI_IDX(x)	4 * (CUR_INCRI_IDX_OFFSET + x)
+#define	CUR_FVRICI_OFFSET	4 + CUR_INCRI_IDX_OFFSET
 
 .text
 
@@ -438,6 +441,10 @@ main_lupe_zgike:
 
 	#undef	SIVNI_IDX_LUPE_ZGIKE
 	#undef	SIVNI_IDX_LUPE_ZGIKE_F
+
+main_lupe_fvrici:
+	lw	a0,	CUR_FVRICI_OFFSET(vrc_s0)
+	beqz	a0,	main_lupe_reset_denpa
 
 // .i cipra lo ka ce'u mapti
 // TODO: .i xu frili cumki fa lo nu zengau pe'a fi zo'e ja le ka ce'u jai zilsutra
