@@ -87,7 +87,7 @@ cur: .word	-1,				/* 0 */ \
 	0,	0,	0,	0	/* 46 / 2E | ZGITCI TEMCI */
 
 #define	CUR_TEMCI_OFFSET	4 * 0
-#define	CUR_XOSC_SNIDU_OFFSET	4 * 1
+#define	CUR_XOSC_SNIDU_OFFSET	1 + CUR_TEMCI_OFFSET
 #define	CUR_DENPA_INST_OFFSET	2
 #define	CUR_DENPA_INST(x)	4 * (CUR_DENPA_INST_OFFSET + x)
 #define	CUR_ZGITCI0_OFFSET	6
