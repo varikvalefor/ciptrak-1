@@ -447,6 +447,8 @@ main_lupe_zgike:
 main_lupe_fvrici:
 	lw	a0,	CUR_FVRICI_OFFSET(vrc_s0)
 	beqz	a0,	main_lupe_reset_denpa
+	bexti	t0,	a0,	CUR_FVRICI_DMA_BIT
+	beqz	t0,	main_lupe_dma_bank_reset_post
 
 // .i cipra lo ka ce'u mapti
 // TODO: .i xu frili cumki fa lo nu zengau pe'a fi zo'e ja le ka ce'u jai zilsutra
@@ -497,6 +499,7 @@ main_lupe_dma_bank_reset_lupe_selidne:
 	#undef	dmaBank_j_a0
 	#undef	max_a1
 	#undef	dma_cur_a2
+main_lupe_dma_bank_reset_post:
 
 main_lupe_reset_denpa:
 	/* DROP [at][0-7] */
