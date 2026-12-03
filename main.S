@@ -446,8 +446,8 @@ main_lupe_zgike:
 
 main_lupe_fvrici:
 	lw	a0,	CUR_FVRICI_OFFSET(vrc_s0)
-	beqz	a0,	main_lupe_reset_denpa
 	bexti	t0,	a0,	CUR_FVRICI_DMA_BIT
+	beqz	a0,	main_lupe_reset_denpa
 	beqz	t0,	main_lupe_dma_bank_reset_post
 
 // .i cipra lo ka ce'u mapti
