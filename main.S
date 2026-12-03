@@ -672,21 +672,20 @@ zgitci_frob_damri:
 	// se morji: CUR_ZGITCI_SAMP_IDX(x)	4 * (CUR_ZGITCI_SAMP_IDX_OFFSET + x)
 	sh2add	zgitci_t0,	vrc_s0,	zgitci_a4
 
+	lw	t2,	(4 * CUR_ZGITCI_SAMP_IDX_OFFSET)(zgitci_t0)
 	bexti	t1,	a1,	A1_SIVNI_CNINO_BIT
 	beqz	t1,	zgitci_frob_damri_sezvati_incr
 zgitci_frob_damri_sezvati_reset:
 	sw	x0,	(4 * CUR_ZGITCI_SAMP_IDX_OFFSET)(zgitci_t0)
-	nop	// zgitci_frob_damri_sezvati_incr sync
-	nop	// zgitci_frob_damri_sezvati_incr sync
 	j	zgitci_frob_damri_sezvati_incr_post
 zgitci_frob_damri_sezvati_incr:
-	lw	t1,	(4 * CUR_ZGITCI_SAMP_IDX_OFFSET)(zgitci_t0)	// 2c
-	addi	t1,	t1,	1
-	sw	t1,	(4 * CUR_ZGITCI_SAMP_IDX_OFFSET)(zgitci_t0)
+	addi	t2,	t2,	1
+	sw	t2,	(4 * CUR_ZGITCI_SAMP_IDX_OFFSET)(zgitci_t0)
 
 	/* DROP t0 */
 
 zgitci_frob_damri_sezvati_incr_post:
+	/* DROP t2 */
 
 	// TODO: curval_a5 = ?
 
