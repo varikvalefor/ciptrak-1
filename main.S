@@ -474,7 +474,7 @@ main_lupe_dma_bank_reset_lupe:
 	lw	dmav1_t1,	4(dmaBank_j_a0)
 
 	// | ni'o la .varik. cu kajde fi tu'a la'oi .t2.
-	#define	tmp_t2	t2	// TODO: .i fegli la .varik.  .i xu frili cumki fa lo nu muvgau pe'a
+	#define	tmp_t2	t2
 	#define	RTX(vR,	idx, SELIDNE)\
 		/* se morji:	DMA_CHx_CTRL_TRIG_OFFSET(x)	0x00C + 0x40 * x	*/ \
 		/* | .i la .varik. cu kucli lo du'u xu kau frili cumki fa lo nu basygau pe'a fi le me'oi .beqz. co'e... kei je lo du'u xu kau frili cumki fa lo nu lo su'o co'e cu se lidne tu'a la'oi .lw. ri'a lo su'u zenba pe'a fi le ka ce'u jai zilsutra */ \
