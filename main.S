@@ -488,6 +488,7 @@ main_lupe_dma_bank_reset_lupe:
 	RTX(dmav0_t0, 0, main_lupe_dma_bank_reset_lupe_x_dmav2)
 main_lupe_dma_bank_reset_lupe_x_dmav2:
 	RTX(dmav1_t1, 1, main_lupe_dma_bank_reset_lupe_selidne)
+	#undef	tmp_t2
 
 	#undef	dmav0_t0
 	#undef	dmav1_t1
