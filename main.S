@@ -439,20 +439,6 @@ main_lupe_zgike:
 	#undef	SIVNI_IDX_LUPE_ZGIKE
 	#undef	SIVNI_IDX_LUPE_ZGIKE_F
 
-main_lupe_reset_denpa:
-	/* DROP [at][0-7] */
-
-	// | ni'o srana la'o zoi. vrici_frob_denpaWfi .zoi.
-	c.j	main_lupe_reset_denpa_prelupe	// 2B
-main_lupe_reset_denpa_cumki_je_ke_wfi_interlude:
-	// | c.j	main_lupe_reset_denpa_prelupe
-	li	t1,	(101<<13) | (((2+4+2+4+2+4+4+2)/2)<<2) | (01<<0)	// (4 + 2)B; TODO: .i xu mapti
-	la	t0,	main_lupe_reset_denpa	// 4B
-	sh	t1,	0(t0)	// 2B
-	fence.i	// 4B
-	wfi	// 4B
-	j	main_lupe	// 2B
-
 // .i cipra lo ka ce'u mapti
 // TODO: .i xu frili cumki fa lo nu zengau pe'a fi zo'e ja le ka ce'u jai zilsutra
 // TODO: .i xu frili cumki fa lo nu basygau pe'a fi lo me'oi .beqz. co'e
@@ -502,6 +488,20 @@ main_lupe_dma_bank_reset_lupe_selidne:
 	#undef	dmaBank_j_a0
 	#undef	max_a1
 	#undef	dma_cur_a2
+
+main_lupe_reset_denpa:
+	/* DROP [at][0-7] */
+
+	// | ni'o srana la'o zoi. vrici_frob_denpaWfi .zoi.
+	c.j	main_lupe_reset_denpa_prelupe	// 2B
+main_lupe_reset_denpa_cumki_je_ke_wfi_interlude:
+	// | c.j	main_lupe_reset_denpa_prelupe
+	li	t1,	(101<<13) | (((2+4+2+4+2+4+4+2)/2)<<2) | (01<<0)	// (4 + 2)B; TODO: .i xu mapti
+	la	t0,	main_lupe_reset_denpa	// 4B
+	sh	t1,	0(t0)	// 2B
+	fence.i	// 4B
+	wfi	// 4B
+	j	main_lupe	// 2B
 
 	// | .i denpa fi tu'a la'oi .XOSC.
 main_lupe_reset_denpa_prelupe:
