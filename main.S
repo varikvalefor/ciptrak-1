@@ -445,9 +445,10 @@ main_lupe_zgike:
 	#undef	SIVNI_IDX_LUPE_ZGIKE_F
 
 main_lupe_fvrici:
-	lw	s1,	CUR_FVRICI_OFFSET(vrc_s0)
-	bexti	t0,	s1,	CUR_FVRICI_DMA_BIT	// TODO: .i xu lo su'o co'e cu zmadu fi le ka ce'u mapti tu'a la'oi .lw.
-	beqz	s1,	main_lupe_reset_denpa
+	#define	fvrici_s1	s1
+	lw	fvrici_s1,	CUR_FVRICI_OFFSET(vrc_s0)
+	bexti	t0,	fvrici_s1,	CUR_FVRICI_DMA_BIT	// TODO: .i xu lo su'o co'e cu zmadu fi le ka ce'u mapti tu'a la'oi .lw.
+	beqz	fvrici_s1,	main_lupe_reset_denpa
 	beqz	t0,	main_lupe_dma_bank_reset_post
 
 // .i cipra lo ka ce'u mapti
@@ -501,6 +502,7 @@ main_lupe_dma_bank_reset_lupe_selidne:
 	#undef	dma_cur_a2
 main_lupe_dma_bank_reset_post:
 
+	#undef	fvrici_s1
 main_lupe_reset_denpa:
 	/* DROP [at][0-7] */
 
