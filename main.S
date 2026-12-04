@@ -448,6 +448,7 @@ main_lupe_zgike:
 	#undef	SIVNI_IDX_LUPE_ZGIKE_F
 
 main_lupe_fvrici:
+	// TODO: .i xu lo mu'oi zoi. c.jr. zoi. co'e cu zmadu lo me'oi .beqz. co'e le ka ce'u mapti
 	#define	fvrici_s1	s1
 	lw	fvrici_s1,	CUR_FVRICI_OFFSET(vrc_s0)
 	bexti	t0,	fvrici_s1,	CUR_FVRICI_DMA_BIT	// TODO: .i xu lo su'o co'e cu zmadu fi le ka ce'u mapti tu'a la'oi .lw.
