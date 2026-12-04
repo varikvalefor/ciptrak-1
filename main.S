@@ -447,6 +447,7 @@ main_lupe_zgike:
 	#undef	SIVNI_IDX_LUPE_ZGIKE
 	#undef	SIVNI_IDX_LUPE_ZGIKE_F
 
+/* ===== ni'o tolsti tu'a la'oi .FVRICI. ===== */
 main_lupe_fvrici:
 	// TODO: .i xu lo mu'oi zoi. c.jr. zoi. co'e cu zmadu lo me'oi .beqz. co'e le ka ce'u mapti
 	#define	fvrici_s1	s1
@@ -507,6 +508,8 @@ main_lupe_dma_bank_reset_lupe_selidne:
 main_lupe_dma_bank_reset_post:
 
 	#undef	fvrici_s1
+/* ===== ni'o sisti tu'a la'oi .FVRICI. ===== */
+
 main_lupe_reset_denpa:
 	/* DROP [at][0-7] */
 
