@@ -225,7 +225,7 @@ main_init_gpio:
 	#define	gpio_cur_j_t0	t0
 	li	t1,	1 << PADS_BANK0_ISO_BIT
 	li	gpio_cur_j_t0,	(PADS_BANK0_BASE + PADS_BANK0_GPIOx_OFFSET(0) + REG_ALIAS_CLR_BITS)
-	addi	gpio_max_t2,	t0,	4 * 32 - 4
+	addi	gpio_max_t2,	gpio_cur_j_t0,	4 * 32 - 4
 .lupe:
 	sw	t1,	0(gpio_cur_j_t0)
 	addi	gpio_cur_j_t0,	gpio_cur_j_t0,	4
@@ -253,6 +253,8 @@ main_lupe_xosc_counter:
 	li	t0,	XOSC_BASE
 	sh	t1,	XOSC_COUNT_OFFSET(t0)	// 15:0; ds 561
 
+	/* DROP t[01] */
+
 main_lupe_reset_temci:
 	#define	temci_t0	t0
 	lw	t0,	CUR_TEMCI_OFFSET(vrc_s0)
@@ -268,15 +270,15 @@ main_lupe_sha:
 
 	/* DROP t1 */
 
-	#define	sha256_a0	a0
-	li	sha256_a0,	SHA256_BASE
-
 	andi	t0,	temci_t0,	0xF
 	bnez	t0,	main_lupe_tcidu
 
 	#undef	temci_t0
 
 	/* DROP t0 */
+
+	#define	sha256_a0	a0
+	li	sha256_a0,	SHA256_BASE
 
 	#define	sha_akti_t0	t0
 	li	sha_akti_t0,	1
@@ -572,11 +574,11 @@ zgitci_frob_1_pwm_xu_akti:
 zgitci_frob_1_pwm_gpioctrl:
 	#define	gpio_ctrl_j_t0	t0
 	// se morji: IO_BANK0_GPIOx_CTRL(x)	0x004 + 0x008 * x
-	li	t0,	IO_BANK0_BASE + 4 // "
+	li	t0,	IO_BANK0_BASE // "
 	slli	t1,	pwm_slice_a5,	(1 + 3) # 8 * PIN = 16 * PWM
 	add	gpio_ctrl_j_t0,	t0,	t1
 	li	t1,	IO_BANK0_GPIO_CTRL_FUNCSEL_PWM_A_0
-	sw	t1,	(gpio_ctrl_j_t0)
+	sw	t1,	4(gpio_ctrl_j_t0)
 	#undef	gpio_ctrl_j_t0
 zgitci_frob_1_pwm_div:
 	/* DROP t[0-6] */
@@ -770,21 +772,20 @@ zgitci_frob_damri:
 	// se morji: CUR_ZGITCI_SAMP_IDX(x)	4 * (CUR_ZGITCI_SAMP_IDX_OFFSET + x)
 	sh2add	zgitci_t0,	vrc_s0,	zgitci_a4
 
+	lw	t2,	(4 * CUR_ZGITCI_SAMP_IDX_OFFSET)(zgitci_t0)
 	bexti	t1,	a1,	A1_SIVNI_CNINO_BIT
 	beqz	t1,	zgitci_frob_damri_sezvati_incr
 zgitci_frob_damri_sezvati_reset:
 	sw	x0,	(4 * CUR_ZGITCI_SAMP_IDX_OFFSET)(zgitci_t0)
-	nop	// zgitci_frob_damri_sezvati_incr sync
-	nop	// zgitci_frob_damri_sezvati_incr sync
 	j	zgitci_frob_damri_sezvati_incr_post
 zgitci_frob_damri_sezvati_incr:
-	lw	t1,	(4 * CUR_ZGITCI_SAMP_IDX_OFFSET)(zgitci_t0)	// 2c
-	addi	t1,	t1,	1
-	sw	t1,	(4 * CUR_ZGITCI_SAMP_IDX_OFFSET)(zgitci_t0)
+	addi	t2,	t2,	1
+	sw	t2,	(4 * CUR_ZGITCI_SAMP_IDX_OFFSET)(zgitci_t0)
 
 	/* DROP t0 */
 
 zgitci_frob_damri_sezvati_incr_post:
+	/* DROP t2 */
 
 	// TODO: curval_a5 = ?
 
@@ -861,11 +862,11 @@ zgitci_frob_check_pio:
 
 	#define	gpio_ctrl_j_t0	t0
 	// se morji:	IO_BANK0_GPIOx_CTRL(x)	0x004 + 0x008 * x
-	li	t1,	IO_BANK0_BASE + 4
+	li	t1,	IO_BANK0_BASE
 	sh3add	gpio_ctrl_j_t0,	t1,	zgitci_a4	// DROP t1
 	BFEXTR(t1, a2, SIVNI_A2_PIOIDX_BIT, SIVNI_A2_PIOIDX_S)
 	addi	t1,	t1,	6	// p590 DS; pio0 = 6
-	sw	t1,	(gpio_ctrl_j_t0)
+	sw	t1,	4(gpio_ctrl_j_t0)
 	#undef	gpio_ctrl_j_t0
 
 	/* DROP t[01] */
@@ -1795,11 +1796,11 @@ vrici_frob_sio:
 	 */
 	#define	gpio_j_t2	t2
 	// se morji:	IO_BANK0_GPIOx_CTRL(x)	0x004 + 0x008 * x
-	li	t2,	IO_BANK0_BASE + 4
+	li	t2,	IO_BANK0_BASE
 	sh3add	gpio_j_t2,	t2,	pin_t0	// 8 = 1<<3
 	//
 	li	t5,	5	// SIO fn
-	sw	t5,	0(gpio_j_t2)
+	sw	t5,	4(gpio_j_t2)
 	#undef	gpio_j_t2
 	#undef	pin_t0
 
