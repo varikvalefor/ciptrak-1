@@ -145,7 +145,8 @@ cur: .word	-1,				/* 0 */ \
 
 #define	CUR_FVRICI_OFFSET	4 + CUR_INCRI_IDX_OFFSET
 #define	CUR_FVRICI_DMA_BIT	0
-/* ^ TODO: .i jinvi le du'u mapti fa lo nu bixygau pe'a fi li pa va'o lo nu cpedu pe'a fa lo me'oi .DMA. minji */
+/* ^ TODO: .i jinvi le du'u mapti fa lo nu bixygau pe'a fi li pa va'o lo nu cpedu pe'a fa lo me'oi .DMA. minji
+           .i xu mapti fa tu'a la'oi .MTVEC. */
 
 .text
 
