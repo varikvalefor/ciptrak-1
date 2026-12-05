@@ -1748,7 +1748,7 @@ vrici_frob_fnset:
 	/* DROP t1 */
 
 	BFEXTR(t1, a5, SIVNI_A5_FN_BIT, SIVNI_A5_FN_S)
-	sb	t1,	4(ctrl_j_t0)	// raop66wx.
+	sb	t1,	(IO_BANK0_GPIOx_CTRL(0) - IO_BANK0_BASE)(ctrl_j_t0)	// raop66wx.
 	// ^ .i zukte tu'a la'oi .sb. ki'u zo'e joi le su'u jinvi fo tu'a le xa pa pa moi be lo'i pelji pe le velcki fe le du'u li vo cu bitni je le du'u pa moi lo'i pagbu be lo me'oi .CTRL. namcu
 	#undef	ctrl_j_t0
 
