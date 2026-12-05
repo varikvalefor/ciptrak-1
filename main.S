@@ -454,7 +454,7 @@ main_lupe_dma_bank_reset:
 	#define	dma_cur_a2	a2
 	la	dmaBank_j_a0,	dmaBank
 	li	dma_cur_a2,	DMA_BASE
-	addi	max_a1,	dma_cur_a2,	(0x40 * 15) + 0x00C
+	addi	max_a1,	dma_cur_a2,	(0x40 * 15)
 main_lupe_dma_bank_reset_lupe:
 	#define	dmav0_t0	t0
 	lw	dmav0_t0,	0(dmaBank_j_a0)
