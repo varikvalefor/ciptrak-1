@@ -56,35 +56,35 @@ patton:	.word	1,	2,	3,	4, \
 */
 sanceListe: .word	0,	0,	0,	0
 
-cur: .word	-1,				/* 0 */ \
+cur: .word	-1, \
 	/* ^ .i temci namcu */ \
-	0,				/* 1 */ \
+	0, \
 	/* ^ .i .indika lo du'u ma kau me'oi .XOSC. snidu pe'a lo pu'u denpa fo tu'a la'o zoi. main_lupe .zoi. */ \
-	0,	0,	0,	0,	/* 5 */ \
+	0,	0,	0,	0, \
 	/* ^ .i .indika tu'a lo du'u ma kau snidu pe'a lo pu'u denpa */ \
-	0,	0,	0,	0,	/* 9 | ZT1 */ \
-	0,	0,	0,	0,	/* 13 / 0xD | ZT2 */ \
-	0,	0,	0,	0,	/* 17 / 0x11 | ZT3 */ \
-	0,	0,	0,	0,	/* 21 / 0x15 | ZT4 */ \
+	0,	0,	0,	0, /* ZT1 */ \
+	0,	0,	0,	0, /* ZT2 */ \
+	0,	0,	0,	0, /* ZT3 */ \
+	0,	0,	0,	0, /* ZT4 */ \
 	/* ^ .i le vo co'e cu jai .indika tu'a lo zgitci */ \
-	0,	0,	0,	0,	/* 25 / 0x19 | PTSZ */ \
+	0,	0,	0,	0, /* PTSZ */ \
 	/* ^ .i .indika lo du'u zvati pe'a ma kau poi ke'a pagbu lo me'oi .pattern. */ \
-	0,	0,	0,	0,	/* 29 / 0x1D | PTJD */ \
+	0,	0,	0,	0, /* PTJD */ \
 	/* ^ .i .indika lo du'u ma kau judri lo me'oi .pattern. */ \
-	0,	0,	0,	0,	/* 33 / 0x21 | SIDX */ \
+	0,	0,	0,	0, /* SIDX */ \
 	/* ^ .i co'e ja me'oi .sample. se zvati */ \
-	0,	0,	0,	0,	/* 37 / 0x25 | POCKET SAND */ \
+	0,	0,	0,	0,	/* POCKET SAND */ \
 	/* \
 	 * ^ .i me'oi .SHA256. ke cunso pe'a \
 	 * .i pilno la'oi .SHA256. jenai la'oi .TRNG. ki'u zo'e joi le su'u jinvi le du'u la'oi .SHA256. zmadu fi le ka ce'u jai zilsutra \
 	 * .i la .varik. na jinvi le du'u sarcu fa lo nu zmadu fi le ka ce'u cunso pe'a \
 	 * \
 	 */ \
-	0,	/* 38 / 0x29 | SHA_EN */ \
+	0,	/* SHA_EN */ \
 	/* ^ .i xu djica tu'a lo me'oi .SHA256. co'e */ \
-	0,	0,	0,	0,	/* 42 / 2A | SIVNI */ \
+	0,	0,	0,	0,	/* SIVNI */ \
 	/* ^ .i zgitci pe'a sivni datni */ \
-	0,	0,	0,	0	/* 46 / 2E | ZGITCI TEMCI */
+	0,	0,	0,	0	/* ZGITCI TEMCI */
 
 #define	ZGITCI_NILZILCMI	4
 #define	CUR_TEMCI_OFFSET	4 * 0
