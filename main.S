@@ -1706,7 +1706,7 @@ vrici_frob_sio:
 	sh3add	gpio_j_t2,	t2,	pin_t0	// 8 = 1<<3
 	//
 	li	t5,	5	// SIO fn
-	sw	t5,	4(gpio_j_t2)
+	sw	t5,	(IO_BANK0_GPIOx_CTRL(0) - IO_BANK0_BASE)(gpio_j_t2)
 	#undef	gpio_j_t2
 	#undef	pin_t0
 
