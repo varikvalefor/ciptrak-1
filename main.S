@@ -474,7 +474,7 @@ main_lupe_dma_bank_reset:
 	#define	dmaBank_j_a0	a0
 	#define	max_a1	a1
 	#define	dma_cur_a2	a2
-	la	dmaBank_j_a0,	dmaBank	// mv eEzHmQle
+	la	dmaBank_j_a0,	dmaBank
 	li	dma_cur_a2,	DMA_BASE
 	addi	max_a1,	dma_cur_a2,	(0x40 * 14)
 main_lupe_dma_bank_reset_lupe:
