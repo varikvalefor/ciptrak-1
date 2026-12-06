@@ -469,6 +469,11 @@ main_lupe_fvrici:
  * ni'o sa'u ru'e zu'edji tu'a lo su'u ro da poi ke'a pagbu la'oi .dmaBank. zo'u ga jonai ga je lo me'oi .DMA. minji pe da na'e .akti gi benji li no da gi na'e bixgau pe'a
  */
 main_lupe_dma_bank_reset:
+	lw	t0,	CUR_FVRICI_OFFSET(vrc_s0)
+	bclri	t0,	t0,	CUR_FVRICI_DMA_BIT
+	sw	t0,	CUR_FVRICI_OFFSET(vrc_s0)
+	/* DROP t0 */
+
 	#define	dmaBank_j_a0	a0
 	#define	max_a1	a1
 	#define	dma_cur_a2	a2
