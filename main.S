@@ -428,7 +428,7 @@ main_lupe_reset_denpa_cumki_je_ke_wfi_interlude:
 	j	main_lupe	// 2B
 
 	// | .i denpa fi tu'a la'oi .XOSC.
-main_lupe_reset_denpa_pre_prelupe:
+main_lupe_reset_denpa_prelupe:
 	lhu	t0,	(2 + CUR_XOSC_SNIDU_OFFSET)(vrc_s0)
 	addi	t0,	t0,	1	// underflow
 main_lupe_reset_denpa_lupe:
