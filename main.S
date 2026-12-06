@@ -1718,7 +1718,8 @@ vrici_frob_sio_post_init:
 	/* DROP t[02456] */
 
 	#define	isClr_t2	t2
-	binvi	isClr_t2,	a5,	SIVNI_VALUE_BIT
+	bexti	t2,	a5,	SIVNI_VALUE_BIT
+	binvi	isClr_t2,	t2,	SIVNI_VALUE_BIT
 	sh3add	sio_j_t1,	sio_j_t1,	isClr_t2	// 8 = GPIO_OUT_CLR_OFFSET - GPIO_OUT_SET_OFFSET
 	#undef	isClr_t2
 
