@@ -416,6 +416,8 @@ main_lupe_reset_denpa:
 
 	// | ni'o srana la'o zoi. vrici_frob_denpaWfi .zoi.
 	c.j	main_lupe_reset_denpa_prelupe	// 2B
+
+	li	t0,	XOSC_BASE
 main_lupe_reset_denpa_cumki_je_ke_wfi_interlude:
 	// | c.j	main_lupe_reset_denpa_prelupe
 	li	t1,	(101<<13) | (((2+4+2+4+2+4+4+2)/2)<<2) | (01<<0)	// (4 + 2)B; TODO: .i xu mapti
@@ -427,9 +429,9 @@ main_lupe_reset_denpa_cumki_je_ke_wfi_interlude:
 
 	// | .i denpa fi tu'a la'oi .XOSC.
 main_lupe_reset_denpa_prelupe:
-	li	t0,	XOSC_BASE
-main_lupe_reset_denpa_lupe:
 	lhu	t1,	XOSC_COUNT_OFFSET(t0)
+main_lupe_reset_denpa_lupe:
+	addi	t1,	t1,	-1
 	bnez	t1,	main_lupe_reset_denpa_lupe
 main_lupe_reset_denpa_barda:
 	lhu	t0,	(2 + CUR_XOSC_SNIDU_OFFSET)(vrc_s0)
