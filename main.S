@@ -439,6 +439,7 @@ main_lupe_reset_denpa_lupe:
 main_lupe_reset_denpa_barda:
 	addi	t0,	t0,	-1
 	bnez	t0,	main_lupe_reset_denpa_prelupe
+
 	j	main_lupe
 
 #define	zgitci_a4	a4
