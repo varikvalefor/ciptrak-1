@@ -434,9 +434,7 @@ main_lupe_reset_denpa_lupe:
 main_lupe_reset_denpa_barda:
 	lhu	t0,	(2 + CUR_XOSC_SNIDU_OFFSET)(vrc_s0)
 	addi	t0,	t0,	1	// underflow
-main_lupe_reset_denpa_barda_lupe:
-	addi	t0,	t0,	-1
-	bnez	t0,	main_lupe_reset_denpa_barda_lupe
+	bnez	main_lupe_reset_denpa_lupe
 
 	j	main_lupe
 
