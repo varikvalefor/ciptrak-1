@@ -471,11 +471,8 @@ main_lupe_fvrici:
 main_lupe_dma_bank_reset:
 	#define	dmaBank_j_a0	a0
 
-	lw	t0,	CUR_FVRICI_OFFSET(vrc_s0)
 	la	dmaBank_j_a0,	dmaBank	// eEzHmQle.  lw opt
-	bclri	t0,	t0,	CUR_FVRICI_DMA_BIT
-	sw	t0,	CUR_FVRICI_OFFSET(vrc_s0)
-	/* DROP t0 */
+	bclri	fvrici_s1,	fvrici_s1,	CUR_FVRICI_DMA_BIT
 
 	#define	max_a1	a1
 	#define	dma_cur_a2	a2
@@ -520,6 +517,7 @@ main_lupe_dma_bank_reset_lupe_selidne:
 main_lupe_dma_bank_reset_post:
 
 main_lupe_fvrici_post:
+	sw	fvrici_s1,	CUR_FVRICI_OFFSET(vrc_s0)
 	#undef	fvrici_s1
 /* ===== ni'o sisti tu'a la'oi .FVRICI. ===== */
 
