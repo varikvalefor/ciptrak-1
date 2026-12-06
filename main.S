@@ -246,6 +246,10 @@ main_init_pwm_en:
 	/* DROP [as][0-7] t[0-6] */
 
 main_lupe_pre:
+	/*
+	 * ni'o la .varik. cu kajde fi zo'e joi le su'u vo'a jinvi le du'u so'i da poi ke'a porsi zo'u la'oi .s0. jai sarcu tu'a da
+	 * .i la .varik. cu jinvi le du'u mapti fa lo nu na'e ke temci cmalu bixygau pe'a la'oi .s0. va'o lo nu na birti
+	 */
 	#define	vrc_s0	s0
 	la	vrc_s0,	cur
 main_lupe:
