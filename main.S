@@ -875,7 +875,7 @@ zgitci_frob_check_pio:
 	sh3add	gpio_ctrl_j_t0,	t1,	zgitci_a4	// DROP t1
 	BFEXTR(t1, a2, SIVNI_A2_PIOIDX_BIT, SIVNI_A2_PIOIDX_S)
 	addi	t1,	t1,	6	// p590 DS; pio0 = 6
-	sw	t1,	4(gpio_ctrl_j_t0)
+	sw	t1,	(IO_BANK0_GPIOx_CTRL(0) - IO_BANK0_BASE)(gpio_ctrl_j_t0)
 	#undef	gpio_ctrl_j_t0
 
 	/* DROP t[01] */
