@@ -431,14 +431,12 @@ main_lupe_reset_denpa_cumki_je_ke_wfi_interlude:
 main_lupe_reset_denpa_pre_prelupe:
 	lhu	t0,	(2 + CUR_XOSC_SNIDU_OFFSET)(vrc_s0)
 	addi	t0,	t0,	1	// underflow
-main_lupe_reset_denpa_prelupe:
-	lhu	t1,	XOSC_COUNT_OFFSET(t0)
 main_lupe_reset_denpa_lupe:
-	addi	t1,	t1,	-1
+	lhu	t1,	XOSC_COUNT_OFFSET(t0)
 	bnez	t1,	main_lupe_reset_denpa_lupe
 main_lupe_reset_denpa_barda:
 	addi	t0,	t0,	-1
-	bnez	t0,	main_lupe_reset_denpa_prelupe
+	bnez	t0,	main_lupe_reset_denpa_lupe
 
 	j	main_lupe
 
