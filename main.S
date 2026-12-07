@@ -84,6 +84,7 @@ cur: .word	-1, \
 	/* ^ .i xu djica tu'a lo me'oi .SHA256. co'e */ \
 	0,	0,	0,	0,	/* SIVNI */ \
 	/* ^ .i zgitci pe'a sivni datni */ \
+	/* ^ .i la .varik. cu zu'edji tu'a lo nu tarmi be lo me zo sivni datni cu jai steci lo porsi klesi */ \
 	0,	0,	0,	0	/* ZGITCI TEMCI */
 
 #define	ZGITCI_NILZILCMI	4
@@ -223,6 +224,10 @@ main_init_pwm_en:
 	/* DROP [as][0-7] t[0-6] */
 
 main_lupe_pre:
+	/*
+	 * ni'o la .varik. cu kajde fi zo'e joi le su'u vo'a jinvi le du'u so'i da poi ke'a porsi zo'u la'oi .s0. jai sarcu tu'a da
+	 * .i la .varik. cu jinvi le du'u mapti fa lo nu na'e ke temci cmalu bixygau pe'a la'oi .s0. va'o lo nu na birti
+	 */
 	#define	vrc_s0	s0
 	la	vrc_s0,	cur
 main_lupe:
@@ -430,6 +435,8 @@ main_lupe_reset_denpa:
 
 	// | ni'o srana la'o zoi. vrici_frob_denpaWfi .zoi.
 	c.j	main_lupe_reset_denpa_prelupe	// 2B
+
+	li	t0,	XOSC_BASE
 main_lupe_reset_denpa_cumki_je_ke_wfi_interlude:
 	// | c.j	main_lupe_reset_denpa_prelupe
 	li	t1,	(101<<13) | (((2+4+2+4+2+4+4+2)/2)<<2) | (01<<0)	// (4 + 2)B; TODO: .i xu mapti
@@ -441,9 +448,9 @@ main_lupe_reset_denpa_cumki_je_ke_wfi_interlude:
 
 	// | .i denpa fi tu'a la'oi .XOSC.
 main_lupe_reset_denpa_prelupe:
-	li	t0,	XOSC_BASE
-main_lupe_reset_denpa_lupe:
 	lhu	t1,	XOSC_COUNT_OFFSET(t0)
+main_lupe_reset_denpa_lupe:
+	addi	t1,	t1,	-1
 	bnez	t1,	main_lupe_reset_denpa_lupe
 main_lupe_reset_denpa_barda:
 	lhu	t0,	(2 + CUR_XOSC_SNIDU_OFFSET)(vrc_s0)
@@ -493,11 +500,11 @@ zgitci_frob_1_pwm_xu_akti:
 zgitci_frob_1_pwm_gpioctrl:
 	#define	gpio_ctrl_j_t0	t0
 	// se morji: IO_BANK0_GPIOx_CTRL(x)	0x004 + 0x008 * x
-	li	t0,	IO_BANK0_BASE // "
+	li	t0,	IO_BANK0_BASE // + 4 "
 	slli	t1,	pwm_slice_a5,	(1 + 3) # 8 * PIN = 16 * PWM
 	add	gpio_ctrl_j_t0,	t0,	t1
 	li	t1,	IO_BANK0_GPIO_CTRL_FUNCSEL_PWM_A_0
-	sw	t1,	4(gpio_ctrl_j_t0)
+	sw	t1,	(IO_BANK0_GPIOx_CTRL(0))(gpio_ctrl_j_t0)
 	#undef	gpio_ctrl_j_t0
 zgitci_frob_1_pwm_div:
 	/* DROP t[0-6] */
@@ -586,7 +593,7 @@ zgitci_frob_1_pwm_csr:
 	# TODO
 	# ???
 
-zgitci_frob_1_pwm_idx:
+zgitci_frob_1_sivni_incr:
 	// se morji: CUR_ZGITCI_SIVNI(x)	4 * (CUR_ZGITCI_SIVNI_OFFSET + x)
 	slli	t0,	zgitci_a4,	2
 	add	t0,	t0,	vrc_s0
@@ -785,7 +792,7 @@ zgitci_frob_check_pio:
 	sh3add	gpio_ctrl_j_t0,	t1,	zgitci_a4	// DROP t1
 	BFEXTR(t1, a2, SIVNI_A2_PIOIDX_BIT, SIVNI_A2_PIOIDX_S)
 	addi	t1,	t1,	6	// p590 DS; pio0 = 6
-	sw	t1,	4(gpio_ctrl_j_t0)
+	sw	t1,	(IO_BANK0_GPIOx_CTRL(0))(gpio_ctrl_j_t0)
 	#undef	gpio_ctrl_j_t0
 
 	/* DROP t[01] */
@@ -1036,7 +1043,7 @@ zgitci_frob_c000_denpa:
  * 0xDEAF0000
  *
  * [0xXXXX][dp: 0xXXXX]
- * ^ .i sa'u co'e ja cpedu lo nu lo me'oi .dp. cu snidu pe'a tu'a la'oi .XOSC.
+ * ^ .i sa'u rinka lo nu lo me'oi .dp. cu snidu pe'a tu'a la'oi .XOSC.
  *
  * [0xXXX][?: 0bXXX][x1: 0bX][st: 0xXXX]
  * ^ .i sa'u lo me'oi .x1. srana lo du'u xu kau djica lo nu co'e co ni zilsutra
@@ -1509,9 +1516,9 @@ zgitci_frob_dma_sync:
 	#define	trans_count_out_a1	a1
 
 	/*
-         * metfo: #define	B	a3 & ((1 << TRCNT_MODE_S) - 1)
+	 * metfo: #define	B	a3 & ((1 << TRCNT_MODE_S) - 1)
 	 *        trans_count_out_a1 = ((B == 0x2) ? 0xF : B) << 28
-         */
+	 */
 	#define	trcnt_mode_t0	t0
 	andi	t0,	a3,	(1 << SIVNI_A3_TRCNT_MODE_S) - 1
 	addi	t1,	x0,	0x2
@@ -1719,7 +1726,7 @@ vrici_frob_sio:
 	sh3add	gpio_j_t2,	t2,	pin_t0	// 8 = 1<<3
 	//
 	li	t5,	5	// SIO fn
-	sw	t5,	4(gpio_j_t2)
+	sw	t5,	(IO_BANK0_GPIOx_CTRL(0))(gpio_j_t2)
 	#undef	gpio_j_t2
 	#undef	pin_t0
 
