@@ -128,9 +128,11 @@ main_init:
 main_init_oe:
 	// .i curmi tu'a lo dikca
 	// .i la .varik. cu morji jinvi le du'u mapti lo vo me'oi .PWM. minji  .i la .varik. cu kanpe lo nu lo dubjavme'a be li ci cu traji le ka zukte tu'a lo me'oi .PWM. minji je ke meirmoi be ce'u
+	#define	PWMPIN(x)	(x * 2)
 	li	t0,	SIO_BASE
-	li	t1,	(1<<0) | (1<<2) | (1<<4) | (1<<6)
+	li	t1,	PWMPIN(0) | PWMPIN(1) | PWMPIN(2) | PWMPIN(3)
 	sw	t1,	GPIO_OE_SET_OFFSET(t0)
+	#undef	PWMPIN
 
 	/* DROP t[01] */
 
