@@ -89,6 +89,7 @@ cur: .word	-1, \
 #define	ZGITCI_NILZILCMI	4
 #define	WSIZE	4
 #define	ZGITCI_DATNI_SIZE_W	4
+// ^ .i xu lo me'oi .undef. co'e cu mapti
 
 #define	CUR_TEMCI_OFFSET	WSIZE * 0
 
