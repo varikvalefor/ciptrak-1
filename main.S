@@ -868,7 +868,7 @@ zgitci_frob_c000_mv:
 	/* DROP t[345] */
 
 	bnez	ctr_t2,	.fanmo
-.cont:
+.tolcru_lo_suhu_rapli:
 	sw	sezvati_a2,	(4 * CUR_PATN_SEZVATI_OFFSET)(szx_j_a5)
 	sw	patn_a1,	(4 * CUR_PATN_JUDRI_OFFSET)(szx_j_a5)
 
