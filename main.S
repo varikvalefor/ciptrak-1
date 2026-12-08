@@ -125,9 +125,6 @@ cur: .word	-1, \
 #define	CUR_INCRI_IDX_OFFSET	CUR_ZGITCI_SIVNI(ZGITCI_NILZILCMI)
 #define	CUR_INCRI_IDX(x)	CUR_INCRI_IDX_OFFSET + (WSIZE * x)
 
-#undef	WSIZE
-#undef	ZGITCI_NILZILCMI
-
 .text
 
 .global main
