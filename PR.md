@@ -6,4 +6,4 @@
 * le ka frili fa lo nu jimpe fi ce'u gi
 * le ka ce'u mapti le jai se zu'edji be vo'a
 
-.i la .varik. cu radji'i le du'u vo'a na birti lo du'u xu kau le lidne je namcu cu mapti
+.i la .varik. cu radji'i le du'u vo'a jinvi le du'u le lidne je namcu na mapti
