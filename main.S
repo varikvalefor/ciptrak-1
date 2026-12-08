@@ -168,7 +168,7 @@ main_init_xosc:
 
 .cipra_lupe:
 	lw	t1,	XOSC_STATUS_OFFSET(xosc_t2)
-	li	resetsClr_t0,	RESETS_BASE + REG_ALIAS_CLR_BITS	// ObBNIcCd.  lw opt; main_init_periph
+	li	resetsClr_t0,	RESETS_BASE + RESETS_RESET_OFFSET + REG_ALIAS_CLR_BITS	// ObBNIcCd.  lw opt; main_init_periph
 	bexti	t1,	t1,	XOSC_STATUS_ENABLED_BIT
 	beqz	t1,	.cipra_lupe
 
