@@ -88,7 +88,9 @@ cur: .word	-1, \
 	0,	0,	0,	0	/* ZGITCI TEMCI */
 
 #define	ZGITCI_NILZILCMI	4
-#define	WSIZE	4
+#define	WSIZE	1
+// ^ .i morji le du'u du li vo  .i ku'i jinvi le du'u zukte tu'a li vo va'o lo nu zukte tu'a lo velski cmene  .i jinvi le du'u li vo na jai sarcu va'o tu'a le velcki
+// .i ku'i la .varik. cu radji'i le du'u vo'a na morji le du'u vo'a zukte lo cipra
 #define	ZGITCI_DATNI_SIZE_W	4
 // ^ .i xu lo me'oi .undef. co'e cu mapti
 
