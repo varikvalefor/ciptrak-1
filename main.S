@@ -1781,7 +1781,7 @@ vrici_frob_fnset:
 
 	bexti	t0,	a5,	SIVNI_A5_REL_BIT
 	slli	t0,	t0,	3	// 4 * 2
-	j	t0
+	jr	t0
 
 	/* DROP t0 */
 
