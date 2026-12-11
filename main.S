@@ -1777,7 +1777,7 @@ vrici_frob_fnset:
 	// ^ .i zukte tu'a la'oi .sb. ki'u zo'e joi le su'u jinvi fo tu'a le xa pa pa moi be lo'i pelji pe le velcki fe le du'u li vo cu bitni je le du'u pa moi lo'i pagbu be lo me'oi .CTRL. namcu
 	#undef	ctrl_j_t0
 
-	/* DROP t1 */
+	/* DROP t[01] */
 
 	bexti	t0,	a5,	SIVNI_A5_REL_BIT
 	slli	t0,	t0,	3	// 4 * 2
