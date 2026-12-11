@@ -984,7 +984,7 @@ zgitci_frob_c000_sutra_lupe:
 	lw	t0,	(judri_s2)
 	addi	judri_s2,	judri_s2,	4
 
-	j	main_lupe_zgike	// .i jinvi le du'u rinka tu'a le pa moi
+	j	main_lupe_zgike	// .i jinvi le du'u rinka tu'a le pa moi be le'i zgitci
 
 	blt	judri_s2,	max_s3,	zgitci_frob_c000_sutra_lupe
 zgitci_frob_c000_sutra_post:
