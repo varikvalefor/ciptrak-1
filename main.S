@@ -1780,7 +1780,7 @@ vrici_frob_fnset:
 	/* DROP t[01] */
 
 	bexti	t0,	a5,	SIVNI_A5_REL_BIT
-	beqz	t0,	vrici_frob_fnset_fanmo
+	beqz	t0,	vrici_frob_fnset_fanmo	// TODO: .i xu la'oi .8af940e813a6a924f061a0e72ea5f5ea809358a5. mapti
 
 	/* DROP t0 */
 
