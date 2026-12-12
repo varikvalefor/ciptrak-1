@@ -1770,7 +1770,7 @@ vrici_frob_fnset:
 	sh3add	ctrl_j_t0,	io_base_t2,	pin_t1
 	#undef	pin_t1
 
-	/* DROP t[1] */
+	/* DROP t1 */
 
 	BFEXTR(t1, a5, SIVNI_A5_FN_BIT, SIVNI_A5_FN_S)
 	sb	t1,	(IO_BANK0_GPIOx_CTRL(0))(ctrl_j_t0)	// raop66wx.
