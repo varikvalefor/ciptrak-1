@@ -1750,15 +1750,11 @@ vrici_frob_sio_post_init:
 	ret
 /* [0xXX][?: 0bXX][fn1: 0xX 0bX][pin1: 0xX 0bX][rel: 0bX][fn: 0xX 0bX][pin: 0xX 0bX] */
 vrici_frob_fnset:
-	#define	SIVNI_A5_PIN_BIT	0
+	#define	SIVNI_A5_PINx_BIT(x)	0 + (11 * x)
 	#define	SIVNI_A5_PIN_S	(1 + 4)
-	#define	SIVNI_A5_FN_BIT	(SIVNI_A5_PIN_BIT + SIVNI_A5_PIN_S)
+	#define	SIVNI_A5_FNx_BIT(x)	(SIVNI_A5_PINx_BIT(0) + SIVNI_A5_PIN_S) + (11 * x)
 	#define	SIVNI_A5_FN_S	(1 + 4)
-	#define	SIVNI_A5_REL_BIT	(SIVNI_A5_FN_BIT + SIVNI_A5_FN_S)
-	#define	SIVNI_A5_PIN1_BIT	(1 + SIVNI_A5_REL_BIT)
-	#define	SIVNI_A5_PIN1_S	(1 + 4)
-	#define	SIVNI_A5_FN1_BIT	(SIVNI_A5_PIN1_BIT + SIVNI_A5_PIN1_S)
-	#define	SIVNI_A5_FN1_S	(1 + 4)
+	#define	SIVNI_A5_REL_BIT	(SIVNI_A5_FNx_BIT(0) + SIVNI_A5_FN_S)
 
 	#define	io_base_t2	t2
 	#define	ctrl_j_t0	t0
@@ -1772,7 +1768,7 @@ vrici_frob_fnset:
 
 	/* DROP t1 */
 
-	BFEXTR(t1, a5, SIVNI_A5_FN_BIT, SIVNI_A5_FN_S)
+	BFEXTR(t1, a5, SIVNI_A5_FNx_BIT(0), SIVNI_A5_FN_S)
 	sb	t1,	(IO_BANK0_GPIOx_CTRL(0))(ctrl_j_t0)	// raop66wx.
 	// ^ .i zukte tu'a la'oi .sb. ki'u zo'e joi le su'u jinvi fo tu'a le xa pa pa moi be lo'i pelji pe le velcki fe le du'u li vo cu bitni je le du'u pa moi lo'i pagbu be lo me'oi .CTRL. namcu
 	// .i ji'a la .varik. cu jinvi le du'u ternupcpe tu'a le srana je ke bitni jenai ke srana be lo me'oi .FUNCSEL.
@@ -1788,7 +1784,7 @@ vrici_frob_fnset:
 
 	// | TODO: .i co'e ja djica curmi lo nu vimcu pe'a lo me'oi .norvc. co'e... kei va'o lo da'i nu facki lo du'u la'oi .8af940e813a6a924f061a0e72ea5f5ea809358a5. tolmapti
 	.option	norvc
-	srli	a5,	a5,	SIVNI_A5_PIN1_BIT	// 4B
+	srli	a5,	a5,	SIVNI_A5_PINx_BIT(1)	// 4B
 	j	0b	// 4B
 	.option	rvc
 vrici_frob_fnset_fanmo:
@@ -1796,13 +1792,9 @@ vrici_frob_fnset_fanmo:
 	ret
 
 	#undef	SIVNI_A5_FN_S
-	#undef	SIVNI_A5_FN_BIT
+	#undef	SIVNI_A5_FNx_BIT
 	#undef	SIVNI_A5_PIN_S
-	#undef	SIVNI_A5_PIN_BIT
+	#undef	SIVNI_A5_PINx_BIT
 	#undef	SIVNI_A5_REL_BIT
-	#undef	SIVNI_A5_PIN1_BIT
-	#undef	SIVNI_A5_PIN1_S
-	#undef	SIVNI_A5_FN1_BIT
-	#undef	SIVNI_A5_FN1_S
 
 #undef	zgitci_a4
