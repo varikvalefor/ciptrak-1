@@ -56,56 +56,74 @@ patton:	.word	1,	2,	3,	4, \
 */
 sanceListe: .word	0,	0,	0,	0
 
-cur: .word	-1,				/* 0 */ \
+cur: .word	-1, \
 	/* ^ .i temci namcu */ \
-	0,				/* 1 */ \
+	0, \
 	/* ^ .i .indika lo du'u ma kau me'oi .XOSC. snidu pe'a lo pu'u denpa fo tu'a la'o zoi. main_lupe .zoi. */ \
-	0,	0,	0,	0,	/* 5 */ \
+	0,	0,	0,	0, \
 	/* ^ .i .indika tu'a lo du'u ma kau snidu pe'a lo pu'u denpa */ \
-	0,	0,	0,	0,	/* 9 | ZT1 */ \
-	0,	0,	0,	0,	/* 13 / 0xD | ZT2 */ \
-	0,	0,	0,	0,	/* 17 / 0x11 | ZT3 */ \
-	0,	0,	0,	0,	/* 21 / 0x15 | ZT4 */ \
+	0,	0,	0,	0, /* ZT1 */ \
+	0,	0,	0,	0, /* ZT2 */ \
+	0,	0,	0,	0, /* ZT3 */ \
+	0,	0,	0,	0, /* ZT4 */ \
 	/* ^ .i le vo co'e cu jai .indika tu'a lo zgitci */ \
-	0,	0,	0,	0,	/* 25 / 0x19 | PTSZ */ \
+	0,	0,	0,	0, /* PTSZ */ \
 	/* ^ .i .indika lo du'u zvati pe'a ma kau poi ke'a pagbu lo me'oi .pattern. */ \
-	0,	0,	0,	0,	/* 29 / 0x1D | PTJD */ \
+	0,	0,	0,	0, /* PTJD */ \
 	/* ^ .i .indika lo du'u ma kau judri lo me'oi .pattern. */ \
-	0,	0,	0,	0,	/* 33 / 0x21 | SIDX */ \
+	0,	0,	0,	0, /* SIDX */ \
 	/* ^ .i co'e ja me'oi .sample. se zvati */ \
-	0,	0,	0,	0,	/* 37 / 0x25 | POCKET SAND */ \
+	0,	0,	0,	0,	/* POCKET SAND */ \
 	/* \
 	 * ^ .i me'oi .SHA256. ke cunso pe'a \
 	 * .i pilno la'oi .SHA256. jenai la'oi .TRNG. ki'u zo'e joi le su'u jinvi le du'u la'oi .SHA256. zmadu fi le ka ce'u jai zilsutra \
 	 * .i la .varik. na jinvi le du'u sarcu fa lo nu zmadu fi le ka ce'u cunso pe'a \
 	 * \
 	 */ \
-	0,	/* 38 / 0x29 | SHA_EN */ \
+	0,	/* SHA_EN */ \
 	/* ^ .i xu djica tu'a lo me'oi .SHA256. co'e */ \
-	0,	0,	0,	0,	/* 42 / 2A | SIVNI */ \
+	0,	0,	0,	0,	/* SIVNI */ \
 	/* ^ .i zgitci pe'a sivni datni */ \
 	/* ^ .i la .varik. cu zu'edji tu'a lo nu tarmi be lo me zo sivni datni cu jai steci lo porsi klesi */ \
-	0,	0,	0,	0	/* 46 / 2E | ZGITCI TEMCI */
+	0,	0,	0,	0	/* ZGITCI TEMCI */
 
-#define	CUR_TEMCI_OFFSET	4 * 0
-#define	CUR_XOSC_SNIDU_OFFSET	4 * 1
-#define	CUR_DENPA_INST_OFFSET	2
-#define	CUR_DENPA_INST(x)	4 * (CUR_DENPA_INST_OFFSET + x)
-#define	CUR_ZGITCI0_OFFSET	6
-#define	CUR_ZGITCI0(x)		4 * (CUR_ZGITCI0_OFFSET + 4 * x)
-#define	CUR_PATN_SEZVATI_OFFSET	22
-#define	CUR_PATN_SEZVATI(x)	4 * (CUR_PATN_SEZVATI_OFFSET + x)
-#define	CUR_PATN_JUDRI_OFFSET	26
-#define	CUR_PATN_JUDRI(x)	4 * (CUR_PATN_JUDRI_OFFSET + x)
-#define	CUR_ZGITCI_SAMP_IDX_OFFSET	30
-#define	CUR_ZGITCI_SAMP_IDX(x)	4 * (CUR_ZGITCI_SAMP_IDX_OFFSET + x)
-#define	CUR_SHA_OFFSET	4 * 34
-#define	CUR_SHA_EN_OFFSET	38
-#define	CUR_SHA_EN	4 * CUR_SHA_EN_OFFSET
-#define	CUR_ZGITCI_SIVNI_OFFSET	39
-#define	CUR_ZGITCI_SIVNI(x)	4 * (CUR_ZGITCI_SIVNI_OFFSET + x)
-#define	CUR_INCRI_IDX_OFFSET	43
-#define	CUR_INCRI_IDX(x)	4 * (CUR_INCRI_IDX_OFFSET + x)
+#define	ZGITCI_NILZILCMI	4
+#define	WSIZE	1
+// ^ .i morji le du'u du li vo  .i ku'i jinvi le du'u zukte tu'a li vo va'o lo nu zukte tu'a lo velski cmene  .i jinvi le du'u li vo na jai sarcu va'o tu'a le velcki
+// .i ku'i la .varik. cu radji'i le du'u vo'a na morji le du'u vo'a zukte lo cipra
+#define	ZGITCI_DATNI_SIZE_W	4
+// ^ .i xu lo me'oi .undef. co'e cu mapti
+
+#define	CUR_TEMCI_OFFSET	WSIZE * 0
+
+#define	CUR_XOSC_SNIDU_OFFSET	WSIZE + CUR_TEMCI_OFFSET
+
+#define	CUR_DENPA_INST_OFFSET	WSIZE + CUR_XOSC_SNIDU_OFFSET
+#define	CUR_DENPA_INST(x)	CUR_DENPA_INST_OFFSET + (WSIZE * x)
+
+#define	CUR_ZGITCI0_OFFSET	CUR_DENPA_INST(ZGITCI_NILZILCMI)
+#define	CUR_ZGITCI0(x)		CUR_ZGITCI0_OFFSET + (ZGITCI_DATNI_SIZE_W * WSIZE * x)
+
+#define	CUR_PATN_SEZVATI_OFFSET	CUR_ZGITCI0(ZGITCI_NILZILCMI)
+#define	CUR_PATN_SEZVATI(x)	CUR_PATN_SEZVATI_OFFSET + (WSIZE * x)
+
+#define	CUR_PATN_JUDRI_OFFSET	CUR_PATN_SEZVATI(ZGITCI_NILZILCMI)
+#define	CUR_PATN_JUDRI(x)	CUR_PATN_JUDRI_OFFSET + (WSIZE * x)
+
+#define	CUR_ZGITCI_SAMP_IDX_OFFSET	CUR_PATN_JUDRI(ZGITCI_NILZILCMI)
+#define	CUR_ZGITCI_SAMP_IDX(x)	CUR_ZGITCI_SAMP_IDX_OFFSET + (WSIZE * x)
+
+#define	CUR_SHA_OFFSET	CUR_ZGITCI_SAMP_IDX(ZGITCI_NILZILCMI)
+#define	CUR_SHA_SIZE_W	4
+
+#define	CUR_SHA_EN_OFFSET	CUR_SHA_OFFSET + (WSIZE * CUR_SHA_SIZE_W)
+#define	CUR_SHA_EN	CUR_SHA_EN_OFFSET
+
+#define	CUR_ZGITCI_SIVNI_OFFSET	WSIZE + CUR_SHA_EN_OFFSET
+#define	CUR_ZGITCI_SIVNI(x)	CUR_ZGITCI_SIVNI_OFFSET + (WSIZE * x)
+
+#define	CUR_INCRI_IDX_OFFSET	CUR_ZGITCI_SIVNI(ZGITCI_NILZILCMI)
+#define	CUR_INCRI_IDX(x)	CUR_INCRI_IDX_OFFSET + (WSIZE * x)
 
 .text
 
@@ -479,11 +497,11 @@ zgitci_frob_1_pwm_xu_akti:
 zgitci_frob_1_pwm_gpioctrl:
 	#define	gpio_ctrl_j_t0	t0
 	// se morji: IO_BANK0_GPIOx_CTRL(x)	0x004 + 0x008 * x
-	li	t0,	IO_BANK0_BASE // "
+	li	t0,	IO_BANK0_BASE // + 4 "
 	slli	t1,	pwm_slice_a5,	(1 + 3) # 8 * PIN = 16 * PWM
 	add	gpio_ctrl_j_t0,	t0,	t1
 	li	t1,	IO_BANK0_GPIO_CTRL_FUNCSEL_PWM_A_0
-	sw	t1,	(IO_BANK0_GPIOx_CTRL(0) - IO_BANK0_BASE)(gpio_ctrl_j_t0)
+	sw	t1,	(IO_BANK0_GPIOx_CTRL(0))(gpio_ctrl_j_t0)
 	#undef	gpio_ctrl_j_t0
 zgitci_frob_1_pwm_div:
 	/* DROP t[0-6] */
@@ -771,7 +789,7 @@ zgitci_frob_check_pio:
 	sh3add	gpio_ctrl_j_t0,	t1,	zgitci_a4	// DROP t1
 	BFEXTR(t1, a2, SIVNI_A2_PIOIDX_BIT, SIVNI_A2_PIOIDX_S)
 	addi	t1,	t1,	6	// p590 DS; pio0 = 6
-	sw	t1,	(IO_BANK0_GPIOx_CTRL(0) - IO_BANK0_BASE)(gpio_ctrl_j_t0)
+	sw	t1,	(IO_BANK0_GPIOx_CTRL(0))(gpio_ctrl_j_t0)
 	#undef	gpio_ctrl_j_t0
 
 	/* DROP t[01] */
@@ -1705,7 +1723,7 @@ vrici_frob_sio:
 	sh3add	gpio_j_t2,	t2,	pin_t0	// 8 = 1<<3
 	//
 	li	t5,	5	// SIO fn
-	sw	t5,	(IO_BANK0_GPIOx_CTRL(0) - IO_BANK0_BASE)(gpio_j_t2)
+	sw	t5,	(IO_BANK0_GPIOx_CTRL(0))(gpio_j_t2)
 	#undef	gpio_j_t2
 	#undef	pin_t0
 
@@ -1716,7 +1734,7 @@ vrici_frob_sio_post_init:
 	/* DROP t[02456] */
 
 	#define	isClr_t2	t2
-	binvi	isClr_t2,	a5,	SIVNI_VALUE_BIT
+	xori	isClr_t2,	a5,	(1<<SIVNI_VALUE_BIT)
 	sh3add	sio_j_t1,	sio_j_t1,	isClr_t2	// 8 = GPIO_OUT_CLR_OFFSET - GPIO_OUT_SET_OFFSET
 	#undef	isClr_t2
 
