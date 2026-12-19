@@ -1761,6 +1761,7 @@ vrici_frob_fnset:
 	#define	pin_t1	t1
 	// se morji:	IO_BANK0_GPIOx_CTRL(x)	0x004 + 0x008 * x
 	li	io_base_t2,	IO_BANK0_BASE // + 4	// mv raop66wx
+	// .i zukte tu'a la'oi .t2. lu'u jenai tu'a la'oi .t0. ki'u zo'e joi le su'u lo su'o nu zukte tu'a la'oi .0. cu jai rinka lo nu zi'o bixygau pe'a la'oi .a5. ce'o cu rapli zukte pe'a la'oi .0.
 0:
 	andi	pin_t1,	a5,	(1 << SIVNI_A5_PIN_S) - 1
 	sh3add	ctrl_j_t0,	io_base_t2,	pin_t1
