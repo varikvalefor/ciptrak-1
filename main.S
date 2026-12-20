@@ -938,7 +938,7 @@ zgitci_frob_c000_mv:
 	sw	cnino_sezvati_t0,	(4 * CUR_PATN_SEZVATI_OFFSET)(szx_j_a5)
 	#undef	cnino_sezvati_t0
 
-	// .i la .varik. cu jinvi le du'u na mpati fa lo nu bixygau pe'a lo judri namcu kei kei
+	// .i la .varik. cu jinvi le du'u na mapti fa lo nu bixygau pe'a lo judri namcu kei kei
 	// fo zo'e joi le su'u vo'a jinvi le du'u lo fanmo be lo me'oi .pattern. cu jai rinka
 	// lo nu rapli pe'a
 
