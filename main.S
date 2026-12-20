@@ -637,8 +637,8 @@ zgitci_frob_check_2:
 
 	#define	zts_sance_idx_t2	t2
 	// se morji: CUR_ZGITCI_SAMP_IDX(x)	(CUR_ZGITCI_SAMP_IDX_OFFSET + 4 * x)
-	addi	t2,	zgitci_a4,	CUR_ZGITCI_SAMP_IDX_OFFSET
-	slli	zts_sance_idx_t2,	t2,	2
+	sh2add	t2,	vrc_s0,	zgitci_a4
+	lw	zts_sance_idx_t2,	CUR_ZGITCI_SAMP_IDX_OFFSET(t2)
 
 	// do it now, kid
 	#define	pwmval_t0	t0
