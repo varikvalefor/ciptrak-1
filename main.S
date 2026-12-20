@@ -1690,7 +1690,7 @@ vrici_frob_denpaV:
 	sw	datni_a5,	(4 * CUR_DENPA_INST_OFFSET)(denpa_j_t0)
 
 	ret
-/* | ni'o la'o zoi. vrici_frob_denpaWfi .zoi. jai rinka lo nu denpa tu'a lo me'oi .interrupt. kei fo lo su'u rapli zukte pe'a la'o zoi. main_lupe .zoi. */
+/* ni'o la'o zoi. vrici_frob_denpaWfi .zoi. jai rinka lo nu denpa tu'a lo me'oi .interrupt. kei fo lo su'u rapli zukte pe'a la'o zoi. main_lupe .zoi. */
 vrici_frob_denpaWfi:
 	li	t1,	0x0001	// nop
 	la	t0,	main_lupe_reset_denpa
