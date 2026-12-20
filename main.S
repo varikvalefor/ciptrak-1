@@ -151,23 +151,23 @@ main_init_oe:
 	/* DROP t[01] */
 
 main_init_xosc:
-	#define	xosc_t2	t2	// .i pilno la'oi .t2. ki'u tu'a la'oi .resets_t0.
-	li	xosc_t2,	XOSC_BASE
+	#define	xosc_t0	t0	// .i pilno la'oi .t2. ki'u tu'a la'oi .resets_t0.
+	li	xosc_t0,	XOSC_BASE
 	# .i zu'edji lo ka ce'u pilno la'oi .XOSC. lo temci co'e
 	li	t1,	(XOSC_CTRL_ENABLE_BITS << XOSC_CTRL_ENABLE_BIT)
-	sw	t1,	XOSC_CTRL_OFFSET(xosc_t2)
+	sw	t1,	XOSC_CTRL_OFFSET(xosc_t0)
 
 	/* DROP t1 */
 
-	#define	resetsClr_t0	t0
+	#define	resetsClr_t2	t2
 
 .cipra_lupe:
-	lw	t1,	XOSC_STATUS_OFFSET(xosc_t2)
-	li	resetsClr_t0,	RESETS_BASE + REG_ALIAS_CLR_BITS	// ObBNIcCd.  lw opt; main_init_periph
+	lw	t1,	XOSC_STATUS_OFFSET(xosc_t0)
+	li	resetsClr_t2,	RESETS_BASE + REG_ALIAS_CLR_BITS	// ObBNIcCd.  lw opt; main_init_periph
 	bexti	t1,	t1,	XOSC_STATUS_ENABLED_BIT
 	beqz	t1,	.cipra_lupe
 
-	#undef	xosc_t2
+	#undef	xosc_t0
 
 	/* DROP t[12] */
 
@@ -177,10 +177,10 @@ main_init_periph:
 	 * cu zmadu fi le ka ce'u jai zilmasno */
 
 	#define	resetBits_t1	t1
-	// li	resetsClr_t0,	RESETS_BASE + RESETS_RESET_OFFSET + REG_ALIAS_CLR_BITS	// mv ObBNIcCd
+	// li	resetsClr_t2,	RESETS_BASE + RESETS_RESET_OFFSET + REG_ALIAS_CLR_BITS	// mv ObBNIcCd
 	li	resetBits_t1,	(1<<RESETS_SHA256_BIT) | (1<<RESETS_DMA_BIT) | (1<<RESETS_PWM_BIT) | (1<<RESETS_PADS_BANK0_BIT) | (1<<RESETS_IO_BANK0_BIT)
-	sw	resetBits_t1,	RESETS_RESET_OFFSET(resetsClr_t0)
-	#undef	resetsClr_t0
+	sw	resetBits_t1,	RESETS_RESET_OFFSET(resetsClr_t2)
+	#undef	resetsClr_t2
 
 	/* DROP t0 */
 
@@ -428,7 +428,6 @@ main_lupe_reset_denpa:
 	// | ni'o srana la'o zoi. vrici_frob_denpaWfi .zoi.
 	c.j	main_lupe_reset_denpa_prelupe	// 2B
 
-	li	t0,	XOSC_BASE
 main_lupe_reset_denpa_cumki_je_ke_wfi_interlude:
 	// | c.j	main_lupe_reset_denpa_prelupe
 	li	t1,	(101<<13) | (((2+4+2+4+2+4+4+2)/2)<<2) | (01<<0)	// (4 + 2)B; TODO: .i xu mapti
@@ -441,6 +440,7 @@ main_lupe_reset_denpa_cumki_je_ke_wfi_interlude:
 	// | .i denpa fi tu'a la'oi .XOSC.
 main_lupe_reset_denpa_prelupe:
 	lhu	t2,	(2 + CUR_XOSC_SNIDU_OFFSET)(vrc_s0)
+	li	t0,	XOSC_BASE
 	addi	t2,	t2,	1	// underflow
 main_lupe_reset_denpa_lupe:
 	lhu	t1,	XOSC_COUNT_OFFSET(t0)
