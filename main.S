@@ -1603,10 +1603,10 @@ vrici_frob_dispatch:
 	c.j	vrici_frob_sio
 vrici_frob_denpa:
 	#define	denpa_j_t0	t0
-	// se morji: CUR_DENPA_INST(x)	4 * (CUR_DENPA_INST_OFFSET + x)
+	// se morji: CUR_DENPA_INST(x)	(CUR_DENPA_INST_OFFSET + 4 * x)
 	sh2add	denpa_j_t0,	vrc_s0,	zgitci_a4
 
-	sw	datni_a5,	(4 * CUR_DENPA_INST_OFFSET)(denpa_j_t0)
+	sw	datni_a5,	(CUR_DENPA_INST_OFFSET)(denpa_j_t0)
 	#undef	denpa_j_t0
 
 	ret
