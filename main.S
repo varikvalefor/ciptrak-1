@@ -1328,7 +1328,7 @@ zgitci_frob_sutcmaci:
 	#define	judri_t4	t4
 	#define	sezvati_t5	t5
 	#define	cur_j_a1	a1
-	lw	judri_t4,	(4 * CUR_PATN_JUDRI_OFFSET)(vrcX_a0)
+	lw	judri_t4,	(CUR_PATN_JUDRI_OFFSET)(vrcX_a0)
 	lw	sezvati_t5,	(CUR_PATN_SEZVATI_OFFSET)(vrcX_a0)
 	add	cur_j_a1,	judri_t4,	sezvati_t5
 	#undef	vrcX_a0
