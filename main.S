@@ -707,7 +707,7 @@ zgitci_frob_damri:
 	bexti	t1,	a1,	A1_SIVNI_CNINO_BIT
 	beqz	t1,	zgitci_frob_damri_sezvati_incr
 zgitci_frob_damri_sezvati_reset:
-	sw	x0,	(CUR_ZGITCI_SAMP_IDX_OFFSET)(zgitci_t0)
+	sw	x0,	CUR_ZGITCI_SAMP_IDX_OFFSET(zgitci_t0)
 	j	zgitci_frob_damri_sezvati_incr_post
 zgitci_frob_damri_sezvati_incr:
 	addi	t2,	t2,	1
