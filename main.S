@@ -384,7 +384,7 @@ main_lupe_incri:
 		/* DROP t3 */\
 		sltu	lt_t1,	denpa_t1,	incri_t0;\
 		slli	t3,	lt_t1,	4;	/* 16; 4 * 4 */\
-		sh2add	sezvati_t2,	sezvati_t2,	t3;\
+		add	sezvati_t2,	sezvati_t2,	t3;\
 		/* DROP t3 */\
 		binvi	lt_t1,	lt_t1,	0	/* ...not */;\
 		mul	incri_t0,	incri_t0,	lt_t1;\
