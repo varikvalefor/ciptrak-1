@@ -1544,12 +1544,10 @@ zgitci_frob_dma_sync:
 
 	/* DROP a1 */
 .ctrl_trig:
-	#if	SIVNI_A3_DATA_SIZE_BIT == 2
-		andi	t0,	a3,	((1<<SIVNI_A3_DATA_SIZE_S) - 1) << SIVNI_A3_DATA_SIZE_BIT
-	#else
+	#if	SIVNI_A3_DATA_SIZE_BIT != 2
 		srli	t0,	a3,	SIVNI_A3_DATA_SIZE_BIT - 2
-		andi	t0,	t0,	((1<<SIVNI_A3_DATA_SIZE_S) - 1) << SIVNI_A3_DATA_SIZE_BIT
 	#endif
+	andi	t0,	t0,	((1<<SIVNI_A3_DATA_SIZE_S) - 1) << SIVNI_A3_DATA_SIZE_BIT
 	ori	t0,	t0,	1	// EN
 	sw	t0,	WOFF(DMA_CHx_CTRL_TRIG_OFFSET)
 	#undef	WOFF
