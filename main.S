@@ -390,7 +390,7 @@ main_lupe_incri:
 		lw	sezvati_t2,	(CUR_PATN_SEZVATI(x))(vrc_s0);\
 		sltu	lt_t1,	denpa_t1,	incri_t0;\
 		sh2add	sezvati_t2,	sezvati_t2,	lt_t1;\
-		/* | .i kraga'igau pe'a va'o lo nu dubjavmau */ \
+		/* | .i zi'o kraga'igau pe'a ri'a tu'a lo nu dubjavmau */ \
 		/* .i jinvi le du'u filri'a lo nu rapli pe'a fa lo pu'u denpa ce'o cu zengau pe'a */ \
 		binvi	lt_t1,	lt_t1,	0;	/* ...NOT! */\
 		mul	incri_t0,	incri_t0,	lt_t1;\
