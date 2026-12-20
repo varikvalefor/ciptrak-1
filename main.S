@@ -1545,7 +1545,7 @@ zgitci_frob_dma_sync:
 	/* DROP a1 */
 .ctrl_trig:
 	#if	SIVNI_A3_DATA_SIZE_BIT == 2
-		andi	t0,	a3,	0b1100
+		andi	t0,	a3,	((1<<SIVNI_A3_DATA_SIZE_S) - 1) << SIVNI_A3_DATA_SIZE_BIT
 	#else
 		srli	t0,	a3,	SIVNI_A3_DATA_SIZE_BIT - 2
 		andi	t0,	t0,	0b1100
