@@ -636,7 +636,7 @@ zgitci_frob_check_2:
 	sh2add	zts_j_t1,	t2,	zts_id_t0
 
 	#define	zts_sance_idx_t2	t2
-	// se morji: CUR_ZGITCI_SAMP_IDX(x)	4 * (CUR_ZGITCI_SAMP_IDX_OFFSET + x)
+	// se morji: CUR_ZGITCI_SAMP_IDX(x)	(CUR_ZGITCI_SAMP_IDX_OFFSET + 4 * x)
 	addi	t2,	zgitci_a4,	CUR_ZGITCI_SAMP_IDX_OFFSET
 	slli	zts_sance_idx_t2,	t2,	2
 
