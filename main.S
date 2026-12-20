@@ -834,14 +834,14 @@ zgitci_frob_c000_mv:
 	li	t0,	0xC0000001
 	bne	a0,	t0,	zgitci_frob_c000_sutra
 
-	// se morji:	CUR_PATN_SEZVATI(x)	4 * (CUR_PATN_SEZVATI_OFFSET + x)
-	//		CUR_PATN_JUDRI(x)	4 * (CUR_PATN_JUDRI_OFFSET + x)
+	// se morji:	CUR_PATN_SEZVATI(x)	(CUR_PATN_SEZVATI_OFFSET + 4 * x)
+	//		CUR_PATN_JUDRI(x)	(CUR_PATN_JUDRI_OFFSET + 4 * x)
 	#define	szx_j_a5	a5
 	sh2add	szx_j_a5,	vrc_s0,	zgitci_a4
 	#define	sezvati_t0	t0
 	#define	judri_t1	t1
-	lw	judri_t1,	(4 * CUR_PATN_JUDRI_OFFSET)(szx_j_a5)
-	lw	sezvati_t0,	(4 * CUR_PATN_SEZVATI_OFFSET)(szx_j_a5)
+	lw	judri_t1,	(CUR_PATN_JUDRI_OFFSET)(szx_j_a5)
+	lw	sezvati_t0,	(CUR_PATN_SEZVATI_OFFSET)(szx_j_a5)
 
 	#define	ctr_t2	t2
 	// | metfo: andi	ctr_t2,	a3,	0xFFFF
