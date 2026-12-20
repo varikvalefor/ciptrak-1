@@ -878,7 +878,7 @@ zgitci_frob_c000_mv:
 	bnez	ctr_t2,	.fanmo
 .cont:
 	sw	sezvati_a2,	(CUR_PATN_SEZVATI_OFFSET)(szx_j_a5)
-	sw	patn_a1,	(4 * CUR_PATN_JUDRI_OFFSET)(szx_j_a5)
+	sw	patn_a1,	(CUR_PATN_JUDRI_OFFSET)(szx_j_a5)
 
 	/* DROP t[01] */
 
