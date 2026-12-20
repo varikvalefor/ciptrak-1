@@ -367,7 +367,7 @@ main_lupe_tcidu_lupe_ld_cur:
 	sw	datni2_t4,	0xC(datni_cur_j_a2)
 main_lupe_tcidu_lupe_ld_cur_fanmo:
 	addi	judri_j_a1,	judri_j_a1,	4
-	// | se morji: CUR_ZGITCI0(x)	4 * (CUR_ZGITCI0_OFFSET + 4 * x)
+	// | se morji: CUR_ZGITCI0(x)	WSIZE * (CUR_ZGITCI0_OFFSET + 4 * x)
 	addi	datni_cur_j_a2,	datni_cur_j_a2,	4 * 4
 	bnez	ctr_a0,	main_lupe_tcidu_lupe_co_barda
 
