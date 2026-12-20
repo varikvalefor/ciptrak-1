@@ -446,18 +446,6 @@ main_lupe_zgike_l:
 
 	/* DROP s[12] */
 
-	SIVNI_IDX_LUPE_ZGIKE_F(0)
-	SIVNI_IDX_LUPE_ZGIKE_F(1)
-	SIVNI_IDX_LUPE_ZGIKE_F(2)
-	SIVNI_IDX_LUPE_ZGIKE_F(3)
-	// 6 by 6
-	// 7 by 7
-	// 8 by 8
-	// 9 by 9...
-
-	#undef	SIVNI_IDX_LUPE_ZGIKE
-	#undef	SIVNI_IDX_LUPE_ZGIKE_F
-
 main_lupe_reset_denpa:
 	/* DROP [at][0-7] */
 
