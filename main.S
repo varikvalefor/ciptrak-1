@@ -394,6 +394,7 @@ main_lupe_incri:
 		/* .i jinvi le du'u rinka lo nu rapli pe'a fa lo pu'u denpa ce'o cu zengau pe'a */ \
 		binvi	lt_t1,	lt_t1,	0;	/* ...NOT! */\
 		mul	incri_t0,	incri_t0,	lt_t1;\
+		\
 		sw	incri_t0,	(CUR_INCRI_IDX(x))(vrc_s0);\
 		sw	sezvati_t2,	(CUR_PATN_SEZVATI(x))(vrc_s0)
 
