@@ -1697,6 +1697,12 @@ vrici_frob_denpaWfi:
 	fence.i
 	ret
 /* [0x00][0xXXXX][0bX][init: 0bX][val: 0bX][pin: 0bXXXXX] */
+/*
+ * .i sa'u la'o zoi. vrici_frob_sio .zoi. jai rinka ga ce'o...
+ *
+ *	* ga jonai ga je la'oi .init. du li pa gi lo nu tolsti tu'a le me'oi .SIO. co'e be ko'a goi lo meirmoi be la'oi .pin. bei fo lo'i me'oi .GPIO. pagbu gi zi'o gi
+ *	* lo nu pe'a cusku fi lo me'oi .SIO. minji fe lo se du'u djica lo nu ko'a co'e ja du la'oi .val.
+ */
 vrici_frob_sio:
 	#define	SIVNI_VALUE_BIT	5
 	#define	SIVNI_INIT_BIT	(1 + SIVNI_VALUE_BIT)
