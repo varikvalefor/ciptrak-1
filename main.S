@@ -1760,7 +1760,7 @@ vrici_frob_fnset:
 	/* DROP t1 */
 
 	BFEXTR(t1, a5, SIVNI_A5_FNx_BIT(0), SIVNI_A5_FN_S)
-	sb	t1,	(IO_BANK0_GPIOx_CTRL(0))(ctrl_j_t0)
+	sb	t1,	(IO_BANK0_GPIOx_CTRL(0))(ctrl_j_t0)	// se morji:	IO_BANK0_GPIOx_CTRL(x)	0x004 + 0x008 * x
 	// ^ .i zukte tu'a la'oi .sb. ki'u zo'e joi le su'u jinvi fo tu'a le xa pa pa moi be lo'i pelji pe le velcki fe le du'u li vo cu bitni je le du'u pa moi lo'i pagbu be lo me'oi .CTRL. namcu
 	// .i ji'a la .varik. cu jinvi le du'u ternupcpe tu'a le srana je ke bitni jenai ke srana be lo me'oi .FUNCSEL.
 	// .i la .varik. cu jinvi le du'u zo'oi .sb. mapti
