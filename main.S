@@ -1384,7 +1384,7 @@ zgitci_frob_sutcmaci:
 	andn	t0,	t0,	clip_a5
 	or	t0,	t0,	t1
 	//
-	sw	t0,	(0)(swd_j_a1)
+	sw	t0,	0(swd_j_a1)
 
 	// add	lwd_j_a0,	lwd_j_a0,	diff_a4	// mv Hy2gMlny
 	add	swd_j_a1,	swd_j_a1,	diff_a4
