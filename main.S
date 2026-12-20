@@ -391,7 +391,7 @@ main_lupe_incri:
 	lw	denpa_t1,	0(denpa_j_a2)
 	lw	sezvati_t2,	0(sezvati_j_a3)
 	addi	t3,	incri_t0,	1
-	sw	t3,	(CUR_INCRI_IDX(x))(vrc_s0)
+	sw	t3,	0(incri_j_a1)
 	/* DROP t3 */
 	sltu	lt_t1,	denpa_t1,	incri_t0
 	slli	t3,	lt_t1,	4	/* 16; 4 * 4 */
