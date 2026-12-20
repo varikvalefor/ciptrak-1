@@ -436,7 +436,7 @@ main_lupe_zgike_l:
 	mv	a4,	zgitciIdx_s3
 	jal	zgitci_frob
 
-	addi	zgitciJ_s1,	4 * 4
+	addi	zgitciJ_s1,	zgitciJ_s1,	4 * 4
 	addi	zgitciIdx_s3,	zgitciIdx_s3,	1
 	blt	zgitciJ_s1,	traji_s2,	main_lupe_zgike_l
 
