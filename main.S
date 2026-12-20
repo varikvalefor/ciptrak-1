@@ -854,12 +854,10 @@ zgitci_frob_c000_mv:
 	#define	a3_vrici_t3	t3
 	#define	cnino_vrici_t3	t3
 	#define	ctr2_t4	t4
-	srli	a3_vrici_t3,	a3,	16
-	addi	t4,	ctr2_t4,	-1
-	// pack	t3,	a3_vrici_t3,	t4	// mv OIQqIiSz
-	//
 	add	t5,	judri_j_a1,	sezvati_a2
 	lw	note_j_t5,	(t5)
+	srli	a3_vrici_t3,	a3,	16
+	addi	t4,	ctr2_t4,	-1
 	pack	cnino_vrici_t3,	a3_vrici_t3,	ctr2_t4	// OIQqIiSz.  lw opt
 	#undef	a3_vrici_t3
 	#undef	ctr2_t4
