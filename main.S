@@ -858,7 +858,7 @@ zgitci_frob_c000_mv:
 	lw	note_j_t5,	(t5)
 	srli	a3_vrici_t3,	a3,	16
 	addi	t4,	ctr2_t4,	-1
-	pack	cnino_vrici_t3,	a3_vrici_t3,	ctr2_t4	// OIQqIiSz.  lw opt
+	pack	cnino_vrici_t3,	a3_vrici_t3,	ctr2_t4
 	#undef	a3_vrici_t3
 	#undef	ctr2_t4
 
