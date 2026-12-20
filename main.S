@@ -1623,7 +1623,7 @@ vrici_frob_j:
  * RUB ONE OUT
  */
 vrici_frob_0:
-	// se morji: CUR_PATN_SEZVATI(x)	4 * (CUR_PATN_SEZVATI_OFFSET + x)
+	// se morji: CUR_PATN_SEZVATI(x)	(CUR_PATN_SEZVATI_OFFSET + 4 * x)
 	//           CUR_PATN_JUDRI(x)	(CUR_PATN_JUDRI_OFFSET + 4 * x)
 	sh2add	t0,	vrc_s0,	zgitci_a4
 
