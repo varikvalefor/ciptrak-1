@@ -703,7 +703,7 @@ zgitci_frob_damri:
 	// se morji: CUR_ZGITCI_SAMP_IDX(x)	(CUR_ZGITCI_SAMP_IDX_OFFSET + 4 * x)
 	sh2add	zgitci_t0,	vrc_s0,	zgitci_a4
 
-	lw	t2,	(CUR_ZGITCI_SAMP_IDX_OFFSET)(zgitci_t0)
+	lw	t2,	CUR_ZGITCI_SAMP_IDX_OFFSET(zgitci_t0)
 	bexti	t1,	a1,	A1_SIVNI_CNINO_BIT
 	beqz	t1,	zgitci_frob_damri_sezvati_incr
 zgitci_frob_damri_sezvati_reset:
