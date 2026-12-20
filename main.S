@@ -384,8 +384,8 @@ main_lupe_incri:
 	addi	incri_j_a1,	vrc_s0,	(CUR_INCRI_IDX_OFFSET<<2)
 	addi	traji_j_a0,	x0,	4 * 3
 .clupa:
-	addi	denpa_j_a2,	incri_j_a1,	4 * (CUR_DENPA_INST_OFFSET - CUR_INCRI_IDX_OFFSET)
-	addi	sezvati_j_a3,	incri_j_a1,	4 * (CUR_PATN_SEZVATI_OFFSET - CUR_INCRI_IDX_OFFSET)
+	addi	denpa_j_a2,	incri_j_a1,	(CUR_DENPA_INST_OFFSET - CUR_INCRI_IDX_OFFSET)
+	addi	sezvati_j_a3,	incri_j_a1,	(CUR_PATN_SEZVATI_OFFSET - CUR_INCRI_IDX_OFFSET)
 	//
 	lw	incri_t0,	0(incri_j_a1)
 	lw	denpa_t1,	0(denpa_j_a2)
