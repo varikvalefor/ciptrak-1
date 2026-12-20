@@ -1548,7 +1548,7 @@ zgitci_frob_dma_sync:
 		srli	t0,	a3,	SIVNI_A3_DATA_SIZE_BIT - 2
 	#endif
 	andi	t0,	t0,	((1<<SIVNI_A3_DATA_SIZE_S) - 1) << SIVNI_A3_DATA_SIZE_BIT
-	ori	t0,	t0,	1	// EN
+	ori	t0,	t0,	(1 << DMA_CHx_CTRL_TRIG_EN_BIT)
 	sw	t0,	WOFF(DMA_CHx_CTRL_TRIG_OFFSET)
 	#undef	WOFF
 	#undef	dma_read_addr_j_a0	// .i jinvi le du'u pagbu le velcki be la'oi .WOFF.
