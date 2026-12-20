@@ -991,9 +991,9 @@ zgitci_frob_c000_sutra_post:
 	bexti	t0,	a1,	SIVNI_A1_JOG_BIT
 	beqz	t0,	zgitci_frob_c000_sutra_fanmo
 zgitci_frob_c000_sutra_rejgau:
-	// se morji: CUR_PATN_SEZVATI(x)	4 * (CUR_PATN_SEZVATI_OFFSET + x)
+	// se morji: CUR_PATN_SEZVATI(x)	(CUR_PATN_SEZVATI_OFFSET + 4 * x)
 	sh2add	t0,	vrc_s0,	zgitci_a4
-	sw	judri_s2,	(4 * CUR_PATN_SEZVATI_OFFSET)(t0)
+	sw	judri_s2,	(CUR_PATN_SEZVATI_OFFSET)(t0)
 zgitci_frob_c000_sutra_fanmo:
 	lw	ra,	0(sp)
 	lw	s2,	4(sp)
