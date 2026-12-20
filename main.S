@@ -189,10 +189,10 @@ main_init_periph:
 	/* TODO: .i xu sarcu fa lo nu denpa  .i jinvi le du'u barda fa lo pu'u skicu fi le me'oi .PWM. minji */
 	#define	resets_t0	t0
 	li      resets_t0,	RESETS_BASE
-.denpa:
+main_init_periph_denpa:
 	lw	t2,	RESETS_RESET_DONE_OFFSET(resets_t0)
 	and	t2,	t2,	resetBits_t1
-	bne	t2,	resetBits_t1,	.denpa
+	bne	t2,	resetBits_t1,	main_init_periph_denpa
 	#undef	resets_t0
 	#undef	resetBits_t1
 
