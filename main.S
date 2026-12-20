@@ -390,7 +390,7 @@ main_lupe_incri:
 		lw	sezvati_t2,	(CUR_PATN_SEZVATI(x))(vrc_s0);\
 		sltu	lt_t1,	denpa_t1,	incri_t0;\
 		sh2add	sezvati_t2,	sezvati_t2,	lt_t1;\
-		binvi	lt_t1,	lt_t1,	0	/* ...NOT! */;\
+		binvi	lt_t1,	lt_t1,	0	/* ...NOT!; .i rapli pe'a */;\
 		mul	incri_t0,	incri_t0,	lt_t1;\
 		sw	incri_t0,	(CUR_INCRI_IDX(x))(vrc_s0);\
 		sw	sezvati_t2,	(CUR_PATN_SEZVATI(x))(vrc_s0)
