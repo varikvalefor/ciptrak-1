@@ -913,10 +913,11 @@ zgitci_frob_c000_mv:
 
 	lw	szx_j_a5,	4(sp)
 .selidne:
+	lw	ra,	0(sp)	// NdICeQJh.  lw opt
+
 	#define	sezvati_t0	t0
 	#define	cnino_sezvati_t0	t0
 	lw	sezvati_t0,	(4 * CUR_PATN_SEZVATI_OFFSET)(szx_j_a5)
-	lw	ra,	0(sp)	// NdICeQJh.  lw opt
 	sltu	t1,	sezvati_t0,	famvla_t1
 	#undef	famvla_t1
 
