@@ -589,10 +589,10 @@ zgitci_frob_1_pwm_csr:
 	# ???
 
 zgitci_frob_1_sivni_incr:
-	// se morji: CUR_ZGITCI_SIVNI(x)	4 * (CUR_ZGITCI_SIVNI_OFFSET + x)
+	// se morji: CUR_ZGITCI_SIVNI(x)	(CUR_ZGITCI_SIVNI_OFFSET + 4 * x)
 	slli	t0,	zgitci_a4,	2
 	add	t0,	t0,	vrc_s0
-	#define	ZGITCI_SIVNI_J_T0	(4 * CUR_ZGITCI_SIVNI_OFFSET)(t0)
+	#define	ZGITCI_SIVNI_J_T0	(CUR_ZGITCI_SIVNI_OFFSET)(t0)
 	lw	t1,	ZGITCI_SIVNI_J_T0
 	addi	t1,	t1,	1
 	sw	t1,	ZGITCI_SIVNI_J_T0
