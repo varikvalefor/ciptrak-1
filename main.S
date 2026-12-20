@@ -701,7 +701,7 @@ zgitci_frob_damri_sezvati_reset:
 	j	zgitci_frob_damri_sezvati_incr_post
 zgitci_frob_damri_sezvati_incr:
 	addi	t2,	t2,	1
-	sw	t2,	(4 * CUR_ZGITCI_SAMP_IDX_OFFSET)(zgitci_t0)
+	sw	t2,	(CUR_ZGITCI_SAMP_IDX_OFFSET)(zgitci_t0)
 
 	/* DROP t0 */
 
