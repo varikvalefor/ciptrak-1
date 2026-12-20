@@ -412,10 +412,10 @@ main_lupe_zgike:
 
 	#define	SIVNI_IDX_LUPE_ZGIKE(x,z) (x + CUR_ZGITCI0(z))(vrc_s0)
 	#define	SIVNI_IDX_LUPE_ZGIKE_F(x) \
-		lw	a0,	SIVNI_IDX_LUPE_ZGIKE(0x0, x);\
-		lw	a1,	SIVNI_IDX_LUPE_ZGIKE(0x4, x);\
-		lw	a2,	SIVNI_IDX_LUPE_ZGIKE(0x8, x);\
-		lw	a3,	SIVNI_IDX_LUPE_ZGIKE(0xC, x);\
+		lw	a0,	SIVNI_IDX_LUPE_ZGIKE(4*0, x);\
+		lw	a1,	SIVNI_IDX_LUPE_ZGIKE(4*1, x);\
+		lw	a2,	SIVNI_IDX_LUPE_ZGIKE(4*2, x);\
+		lw	a3,	SIVNI_IDX_LUPE_ZGIKE(4*3, x);\
 		li	a4,	x;\
 		jal	zgitci_frob
 
