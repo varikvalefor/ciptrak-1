@@ -1652,7 +1652,7 @@ vrici_frob_jog:
 	 * metfo: swi	SEZVATI (+/-) datni_a5,	(SEZVATI_J)
 	 */
 	#define	sezvati_t2	t2
-	lw	sezvati_t2,	(4 * CUR_PATN_SEZVATI_OFFSET)(ztx_j_t0)
+	lw	sezvati_t2,	(CUR_PATN_SEZVATI_OFFSET)(ztx_j_t0)
 	slli	t1,	sign_t1,	1
 	addi	t1,	t1,	-1
 	mul	t1,	datni_a5,	t1	// s/add/sub/?
