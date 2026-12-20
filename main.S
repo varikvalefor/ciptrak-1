@@ -1133,10 +1133,10 @@ zgitci_frob_deaf_setsivni:
 
 	bexti	t0,	a1,	A1_SIVNI_ENABLE_BIT_0
 	beqz	t0,	zgitci_frob_deaf_setsivni_i2
-	// se morji: CUR_ZGITCI_SIVNI(x)	4 * (CUR_ZGITCI_SIVNI_OFFSET + x)
+	// se morji: CUR_ZGITCI_SIVNI(x)	(CUR_ZGITCI_SIVNI_OFFSET + 4 * x)
 	bexti	t0,	a1,	A1_SIVNI_OFFSET_BIT_0
 	sh2add	t0,	vrc_s0,	t0
-	sw	a2,	(4 * CUR_ZGITCI_SIVNI_OFFSET)(t0)
+	sw	a2,	(CUR_ZGITCI_SIVNI_OFFSET)(t0)
 zgitci_frob_deaf_setsivni_i2:
 	bexti	t0,	a1,	A1_SIVNI_ENABLE_BIT_1
 	beqz	t0,	zgitci_frob_deaf_setsivni_fanmo
