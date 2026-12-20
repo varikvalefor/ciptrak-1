@@ -450,17 +450,15 @@ main_lupe_reset_denpa_cumki_je_ke_wfi_interlude:
 
 // | ni'o denpa fi tu'a la'oi .XOSC.
 main_lupe_reset_denpa_prelupe:
-	lhu	t1,	XOSC_COUNT_OFFSET(xosc_t0)
-	#undef	xosc_t0
+	lhu	t2,	(2 + CUR_XOSC_SNIDU_OFFSET)(vrc_s0)
+	addi	t2,	t2,	1	// underflow
 main_lupe_reset_denpa_lupe:
-	addi	t1,	t1,	-1
+	lhu	t1,	XOSC_COUNT_OFFSET(xosc_t0)
 	bnez	t1,	main_lupe_reset_denpa_lupe
 main_lupe_reset_denpa_barda:
-	lhu	t0,	(2 + CUR_XOSC_SNIDU_OFFSET)(vrc_s0)
-	addi	t0,	t0,	1	// underflow
-main_lupe_reset_denpa_barda_lupe:
-	addi	t0,	t0,	-1
-	bnez	t0,	main_lupe_reset_denpa_barda_lupe
+	addi	t2,	t2,	-1
+	bnez	t2,	main_lupe_reset_denpa_lupe
+	#undef	xosc_t0
 
 	j	main_lupe
 
