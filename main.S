@@ -403,7 +403,7 @@ main_lupe_incri:
 	sw	sezvati_t2,	0(sezvati_j_a3)
 
 	addi	incri_j_a1,	incri_j_a1,	4
-	ble	incri_j_a1,	traji_j_a4,	.clupa
+	ble	incri_j_a1,	traji_j_a0,	.clupa
 
 	#undef	MAIN_LUPE_INCRI_F
 
