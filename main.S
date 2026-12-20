@@ -863,8 +863,7 @@ zgitci_frob_c000_mv:
 	#define	note_j_t5	t5
 
 	/*
-	 * metfo: t3 = [a3_vrici][ctr - 1]
-	 *        t5 = (judri + sezvati)
+	 * metfo: swi	[a3_vrici][ctr - 1],	(judri + sezvati + 0xC)
 	 */
 	#define	a3_vrici_t3	t3
 	#define	cnino_vrici_t3	t3
