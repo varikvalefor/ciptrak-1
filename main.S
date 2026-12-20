@@ -1143,9 +1143,8 @@ zgitci_frob_deaf_setsivni_i2:
 	// se morji: CUR_ZGITCI_SIVNI(x)	(CUR_ZGITCI_SIVNI_OFFSET + 4 * x)
 	bexti	t0,	a1,	A1_SIVNI_OFFSET_BIT_1
 	//
-	addi	t0,	t0,	CUR_ZGITCI_SIVNI_OFFSET + 2	// .i jinvi le du'u filri'a tu'a lo ci moi je lo vo moi
 	sh2add	t0,	vrc_s0,	t0
-	sw	a3,	(4 * (CUR_ZGITCI_SIVNI_OFFSET + 2))(t0)
+	sw	a3,	(CUR_ZGITCI_SIVNI_OFFSET + 2)(t0)	// .i jinvi le du'u filri'a tu'a lo ci moi je lo vo moi
 zgitci_frob_deaf_setsivni_fanmo:
 	ret
 
