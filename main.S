@@ -226,7 +226,7 @@ main_init_mtvec:
 
 	/* DROP t0 */
 
-	// TODO:
+	// TODO
 
 main_lupe_pre:
 	/*
