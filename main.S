@@ -222,7 +222,7 @@ main_init_pwm_en:
 
 main_init_mtvec:
 	la	t0,	trapvec
-	blcri	t0,	t0,	0
+	bclri	t0,	t0,	0
 	blcri	t0,	t0,	1
 	csrrw	x0,	0x305,	t0	// MTVEC
 
