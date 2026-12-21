@@ -1342,10 +1342,10 @@ zgitci_frob_sutcmaci:
 
 	/* DROP a0 t[245] */
 
-	#define	SIVNI_KANJI_DJ(destR,piljiR,offsetR,muvdu_bit,muvdu_s,dirbit) \
+	#define	SIVNI_KANJI_DJ(destR,piljiR,offsetR,muvdu_bit,muvdu_s,dir_bit) \
 		BFEXTR(offsetR, a3, muvdu_bit, muvdu_s);\
 		\
-		bexti	piljiR,	a2,	dirbit;\
+		bexti	piljiR,	a2,	dir_bit;\
 		slli	piljiR,	piljiR,	3;\
 		addi	piljiR,	piljiR,	-4;\
 		mul	offsetR,	offsetR,	piljiR;\
