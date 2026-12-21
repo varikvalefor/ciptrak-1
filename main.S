@@ -220,6 +220,14 @@ main_init_pwm_en:
 
 	/* DROP [as][0-7] t[0-6] */
 
+main_init_mtvec:
+	la	t0,	trapvec
+	csrrw	x0,	0x305,	t0	// MTVEC
+
+	/* DROP t0 */
+
+	// TODO:
+
 main_lupe_pre:
 	/*
 	 * ni'o la .varik. cu kajde fi zo'e joi le su'u vo'a jinvi le du'u so'i da poi ke'a porsi zo'u la'oi .s0. jai sarcu tu'a da
@@ -1789,3 +1797,5 @@ vrici_frob_fnset_fanmo:
 	#undef	SIVNI_A5_REL_BIT
 
 #undef	zgitci_a4
+
+trapvec:
