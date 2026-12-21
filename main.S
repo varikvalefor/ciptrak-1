@@ -384,7 +384,7 @@ main_lupe_incri:
 		/* DROP t3 */\
 		sltu	lt_t1,	denpa_t1,	incri_t0;\
 		slli	t3,	lt_t1,	4;	/* 16; 4 * 4 */\
-		sh2add	sezvati_t2,	sezvati_t2,	t3;\
+		add	sezvati_t2,	sezvati_t2,	t3;\
 		/* DROP t3 */\
 		binvi	lt_t1,	lt_t1,	0	/* ...not */;\
 		mul	incri_t0,	incri_t0,	lt_t1;\
@@ -862,19 +862,16 @@ zgitci_frob_mv:
 	#define	a3_vrici_t3	t3
 	#define	cnino_vrici_t3	t3
 	#define	ctr2_t4	t4
-	srli	a3_vrici_t3,	a3,	16
-	addi	t4,	ctr2_t4,	-1
-	// pack	t3,	a3_vrici_t3,	t4	// mv OIQqIiSz
-	//
 	add	t5,	judri_j_a1,	sezvati_a2
 	lw	note_j_t5,	(t5)
-	pack	cnino_vrici_t3,	a3_vrici_t3,	ctr2_t4	// OIQqIiSz.  lw opt
-	#undef	a3_vrici_t3
-	#undef	ctr2_t4
-
+	srli	a3_vrici_t3,	a3,	16
+	addi	t4,	ctr2_t4,	-1
+	pack	cnino_vrici_t3,	a3_vrici_t3,	ctr2_t4
 	sw	cnino_vrici_t3,	0xC(note_j_t5)
 	#undef	note_j_t5
 	#undef	cnino_vrici_t3
+	#undef	a3_vrici_t3
+	#undef	ctr2_t4
 
 	beqz	ctr_t2,	zgitci_frob_mv_cont
 	ret
