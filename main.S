@@ -1801,3 +1801,5 @@ vrici_frob_fnset_fanmo:
 
 trapvec:
 	// TODO
+
+	mret
