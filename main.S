@@ -223,7 +223,6 @@ main_init_pwm_en:
 main_init_mtvec:
 	la	t0,	trapvec
 	bclri	t0,	t0,	0
-	bclri	t0,	t0,	1
 	csrrw	x0,	MTVEC,	t0
 
 	/* DROP t0 */
