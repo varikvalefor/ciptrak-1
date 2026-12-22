@@ -877,7 +877,7 @@ zgitci_frob_c000_mv:
 	srli	a3_vrici_t3,	a3,	16
 	addi	t4,	ctr2_t4,	-1
 	pack	cnino_vrici_t3,	a3_vrici_t3,	ctr2_t4
-	sw	cnino_vrici_t3,	0xC(note_j_t5)
+	sw	cnino_vrici_t3,	(3 * 4)(note_j_t5)
 	#undef	note_j_t5
 	#undef	cnino_vrici_t3
 	#undef	a3_vrici_t3
