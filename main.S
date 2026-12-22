@@ -155,7 +155,7 @@ main_init_oe:
 main_init_xosc:
 	#define	xosc_t0	t0	// .i pilno la'oi .t2. ki'u tu'a la'oi .resets_t0.
 	li	xosc_t0,	XOSC_BASE
-	# .i zu'edji lo ka ce'u pilno la'oi .XOSC. lo temci co'e
+	// .i zu'edji lo ka ce'u pilno la'oi .XOSC. lo temci co'e
 	li	t1,	(XOSC_CTRL_ENABLE_BITS << XOSC_CTRL_ENABLE_BIT)
 	sw	t1,	XOSC_CTRL_OFFSET(xosc_t0)
 
