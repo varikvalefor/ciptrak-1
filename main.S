@@ -675,7 +675,7 @@ zgitci_frob_check_2:
 
 	// TODO: PWM crap
 
-	bexti	t1,	a1,	0
+	bexti	t1,	a1,	SIVNI_A1_BLACKOUT_BIT
 	addi	zts_a5,	zts_a5,	1
 	mul	zts_a5,	zts_a5,	t1 // commit f51350400945c75f36d95b19ed64b40ab9830d5b
 	sw	zts_a5,	(zts_sance_idx_t2)
