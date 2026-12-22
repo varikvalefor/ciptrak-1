@@ -638,7 +638,7 @@ zgitci_frob_check_2:
 
 	#define	SIVNI_A1_SID_BIT	0
 	#define	SIVNI_A1_SID_S	(4 * 3)
-	# todo	// TODO: .i cadga ma  .i na morji
+	// todo	// TODO: .i cadga ma  .i na morji
 	#define	zts_id_t0	t0
 	BFEXTR(zts_id_t0, a1, SIVNI_A1_SID_BIT, SIVNI_A1_SID_S)
 	#define	zts_j_t1	t1
