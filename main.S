@@ -902,7 +902,7 @@ zgitci_frob_mv_cont:
 
 	#define	SIVNI_A3_J_BIT	4 * 4
 	bexti	t0,	a3,	SIVNI_A3_J_BIT
-	bnez	t0,	zgitci_frob_mv_frob
+	bnez	t0,	.frob
 	ret
 .frob:
 	// If my calculations are correct, when this baby hits 88 miles per hour, you're going to see some serious shit.
