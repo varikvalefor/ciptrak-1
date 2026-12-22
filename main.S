@@ -1403,8 +1403,6 @@ zgitci_frob_sutcmaci:
  * .i ji'a na pilno  .i krinu la'e di'u fa zo'e joi le su'u jinvi le du'u mapti lo su'o co'e jenai ku'i cu jai sarcu
  * .i la .varik. cu jinvi le du'u filri'a fa tu'a la'oi .07666161de31f8ecad0550eb9e6de32d36f00076.
  *
- * 0xDEAF0005
- *
  * [judriP: 0xXXXXXXX][?: 0bXX][flash: 0bX][idx: 0bX]
  *
  * [zt1: 0xXXXXXXXX]
