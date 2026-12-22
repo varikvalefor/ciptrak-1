@@ -623,7 +623,7 @@ zgitci_frob_1_sivni_incr:
  *
  * [23]
  *
- * [?: 0xXXXXX][sid: 0xXXX]
+ * [?: 0xXXXX 0bXXX][blackout: 0bX][sid: 0xXXX]
  * ^ .i lo se pilno cu meirmoi lo me'oi .sid. lo co'e be la'oi .sanceListe.
  *
  * ?
@@ -639,6 +639,7 @@ zgitci_frob_check_2:
 
 	#define	SIVNI_A1_SID_BIT	0
 	#define	SIVNI_A1_SID_S	(4 * 3)
+	#define	SIVNI_A1_BLACKOUT_BIT	(3 * 4)
 	// todo	// TODO: .i cadga ma  .i na morji
 	#define	zts_id_t0	t0
 	BFEXTR(zts_id_t0, a1, SIVNI_A1_SID_BIT, SIVNI_A1_SID_S)
@@ -674,10 +675,11 @@ zgitci_frob_check_2:
 
 	// TODO: PWM crap
 
-	bexti	t1,	a0,	0
+	bexti	t1,	a1,	SIVNI_A1_BLACKOUT_BIT
 	addi	zts_a5,	zts_a5,	1
 	mul	zts_a5,	zts_a5,	t1 // commit f51350400945c75f36d95b19ed64b40ab9830d5b
 	sw	zts_a5,	(zts_sance_idx_t2)
+	#undef	SIVNI_A1_BLACKOUT_BIT
 zgitci_frob_check_2_fanmo:
 	ret
 /*
