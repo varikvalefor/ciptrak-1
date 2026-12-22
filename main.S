@@ -203,13 +203,15 @@ main_init_gpio:
 	#define	gpio_cfg_t1	t1
 	#define	gpio_cur_j_t0	t0
 	#define	PADSIZE	(PADS_BANK0_GPIOx_OFFSET(1) - PADS_BANK0_GPIOx_OFFSET(0))
+	#define	PAD_NILZILCMI	32
 	li	gpio_cfg_t1,	1 << PADS_BANK0_ISO_BIT
 	li	gpio_cur_j_t0,	(PADS_BANK0_BASE + PADS_BANK0_GPIOx_OFFSET(0) + REG_ALIAS_CLR_BITS)
-	addi	gpio_max_t2,	gpio_cur_j_t0,	PADSIZE * 32 - PADSIZE
+	addi	gpio_max_t2,	gpio_cur_j_t0,	PADSIZE * PAD_NILZILCMI - PADSIZE
 .lupe:
 	sw	gpio_cfg_t1,	0(gpio_cur_j_t0)
 	addi	gpio_cur_j_t0,	gpio_cur_j_t0,	PADSIZE
 	blt	gpio_cur_j_t0,	gpio_max_t2,	.lupe
+	#undef	PAD_NILZILCMI
 	#undef	PADDIFF
 	#undef	gpio_max_t2
 	#undef	gpio_cfg_t1
