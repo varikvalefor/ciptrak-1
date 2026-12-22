@@ -910,7 +910,7 @@ zgitci_frob_c000_mv:
 	#define	famvla_t1	t1
 	li	famvla_t1,	FAMVLA
 	beq	a0,	famvla_t1,	.selidne
-
+.frob_cont:
 	lw	a1,	0x4(t0)
 	lw	a2,	0x8(t0)
 	lw	a3,	0xC(t0)
