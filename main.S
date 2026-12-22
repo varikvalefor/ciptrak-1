@@ -1773,11 +1773,8 @@ vrici_frob_fnset:
 
 	/* DROP t0 */
 
-	// | TODO: .i co'e ja djica curmi lo nu vimcu pe'a lo me'oi .norvc. co'e... kei va'o lo da'i nu facki lo du'u la'oi .8af940e813a6a924f061a0e72ea5f5ea809358a5. tolmapti
-	.option	norvc
 	srli	a5,	a5,	SIVNI_A5_PINx_BIT(1)	// 4B
 	j	0b	// 4B
-	.option	rvc
 vrici_frob_fnset_fanmo:
 	/* DROP t2 */
 	ret
