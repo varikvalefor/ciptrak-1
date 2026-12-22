@@ -802,7 +802,7 @@ zgitci_frob_check_pio:
 	bclri	t0,	a0,	4*4
 	addi	t0,	t0,	-1
 	li	t1,	1
-	bgtu	t0,	t1,	zgitci_frob_c000_mv
+	bgtu	t0,	t1,	zgitci_frob_mv
 
 	#define	gpio_ctrl_j_t0	t0
 	// se morji:	IO_BANK0_GPIOx_CTRL(x)	0x004 + 0x008 * x
