@@ -451,9 +451,9 @@ main_lupe_reset_denpa:
 	li	xosc_t0,	XOSC_BASE
 main_lupe_reset_denpa_cumki_je_ke_wfi_interlude:
 	// | c.j	main_lupe_reset_denpa_prelupe
-	li	t1,	(101<<13) | (((2+(4+2)+4+2+4+4+2)/2)<<2) | (01<<0)	// (4 + 2)B; TODO: .i xu mapti
+	li	t1,	(101<<13) | (((2+(4+2)+4+4+4+4+2)/2)<<2) | (01<<0)	// (4 + 2)B; TODO: .i xu mapti
 	la	t2,	main_lupe_reset_denpa	// 4B
-	sh	t1,	0(t2)	// 2B
+	sh	t1,	0(t2)	// 4B
 	fence.i	// 4B
 	wfi	// 4B
 	j	main_lupe	// 2B
@@ -1788,11 +1788,8 @@ vrici_frob_fnset:
 
 	/* DROP t0 */
 
-	// | TODO: .i co'e ja djica curmi lo nu vimcu pe'a lo me'oi .norvc. co'e... kei va'o lo da'i nu facki lo du'u la'oi .8af940e813a6a924f061a0e72ea5f5ea809358a5. tolmapti
-	.option	norvc
 	srli	a5,	a5,	SIVNI_A5_PINx_BIT(1)	// 4B
 	j	0b	// 4B
-	.option	rvc
 vrici_frob_fnset_fanmo:
 	/* DROP t2 */
 	ret
