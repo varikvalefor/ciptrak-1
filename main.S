@@ -598,10 +598,10 @@ zgitci_frob_1_pwm_csr:
 	#define	SIVNI_CSR_OFFSET	0
 	// TODO
 
-	# PWM_CHx_CC_OFFSET
-	# ???
-	# TODO
-	# ???
+	// PWM_CHx_CC_OFFSET
+	// ???
+	// TODO
+	// ???
 
 zgitci_frob_1_sivni_incr:
 	// se morji: CUR_ZGITCI_SIVNI(x)	(CUR_ZGITCI_SIVNI_OFFSET + 4 * x)
