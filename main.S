@@ -1800,6 +1800,6 @@ vrici_frob_fnset_fanmo:
 #undef	zgitci_a4
 
 trapvec:
-	// TODO
+	// TODO: .i mapti lo me'oi .exception.
 
 	mret
