@@ -483,7 +483,7 @@ zgitci_frob:
  *
  * 0x1
  *
- * [?: 0xXXX][seslilu: 0xX][zenba/jdika: 0bXX][div: 0xXXX][slice: 0bXX]
+ * [?: 0xXX 0bXX][seslilu: 0xX][zenba/jdika: 0bXX][div: 0xXXX][slice: 0bXXXX]
  *
  * [?: 0xXXXX][top: 0xXXXX]
  *
@@ -499,8 +499,8 @@ zgitci_frob_1_pwm_xu_akti:
 	#define	pwm_base_a6	a6
 	li	pwm_base_a6,	PWM_BASE
 
-	#define	SIVNI_A1_SLICE_BITS	0b11
-	#define	SIVNI_A1_DIV_BIT	2
+	#define	SIVNI_A1_SLICE_BITS	0b1111
+	#define	SIVNI_A1_DIV_BIT	4
 	#define	SIVNI_A1_DIV_S	(3 * 4)
 	#define	SIVNI_A1_JDIKA_BIT	(SIVNI_A1_DIV_BIT + SIVNI_A1_DIV_S)
 	#define	SIVNI_A1_ZENBA_BIT	(1 + SIVNI_A1_JDIKA_BIT)
@@ -877,8 +877,8 @@ zgitci_frob_c000_mv:
 	lw	note_j_t5,	(t5)
 	srli	a3_vrici_t3,	a3,	16
 	addi	t4,	ctr2_t4,	-1
-	pack	cnino_vrici_t3,	a3_vrici_t3,	ctr2_t4
-	sw	cnino_vrici_t3,	0xC(note_j_t5)
+	pack	cnino_vrici_t3,	ctr2_t4,	a3_vrici_t3
+	sw	cnino_vrici_t3,	(3 * 4)(note_j_t5)
 	#undef	note_j_t5
 	#undef	cnino_vrici_t3
 	#undef	a3_vrici_t3
@@ -911,7 +911,7 @@ zgitci_frob_c000_mv:
 	#define	famvla_t1	t1
 	li	famvla_t1,	FAMVLA
 	beq	a0,	famvla_t1,	.selidne
-
+.frob_cont:
 	lw	a1,	0x4(t0)
 	lw	a2,	0x8(t0)
 	lw	a3,	0xC(t0)
