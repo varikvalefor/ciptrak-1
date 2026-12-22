@@ -1801,5 +1801,6 @@ vrici_frob_fnset_fanmo:
 
 trapvec:
 	// TODO: .i mapti lo me'oi .exception.
+	// TODO: .i mapti lo me'oi .interrupt.
 
 	mret
