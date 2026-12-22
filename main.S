@@ -1816,7 +1816,7 @@ vrici_frob_fnset_fanmo:
 #undef	zgitci_a4
 
 trapvec:
-	// TODO: .i mapti lo me'oi .exception.
+	// TODO: .i ma mapti lo me'oi .exception.
 	// TODO: .i mapti lo me'oi .interrupt.
 	// TODO: .i xu frica
 
