@@ -845,7 +845,7 @@ zgitci_frob_c000_mv:
 	#define	patn_a1	a1
 	#define	sezvati_a2	a2
 	li	t0,	0xC0000001
-	bne	a0,	t0,	zgitci_frob_c000_sutra
+	bne	a0,	t0,	zgitci_frob_sutra
 
 	// se morji:	CUR_PATN_SEZVATI(x)	(CUR_PATN_SEZVATI_OFFSET + 4 * x)
 	//		CUR_PATN_JUDRI(x)	(CUR_PATN_JUDRI_OFFSET + 4 * x)
@@ -963,7 +963,7 @@ zgitci_frob_c000_mv:
  *
  * ?
  */
-zgitci_frob_c000_sutra:
+zgitci_frob_sutra:
 	#define	SIVNI_A1_JOG_BIT	4 * 4
 	// se morji: t0 = 0xC0000000 + 1
 	addi	t0,	t0,	1	// 0xC0000002
@@ -979,7 +979,7 @@ zgitci_frob_c000_sutra:
 	mv	judri_s2,	a1
 	zext.h	t0,	a2
 	sh2add	max_s3,	judri_s2,	t0
-zgitci_frob_c000_sutra_lupe:
+zgitci_frob_sutra_lupe:
 	/* DROP t[0-7] */
 
 	/* TODO: .i xu cadga fa tu'a la'oi .FAMVLA. */
@@ -993,15 +993,15 @@ zgitci_frob_c000_sutra_lupe:
 	lw	a3,	0xC(t0)
 	jal	zgitci_frob
 
-	blt	judri_s2,	max_s3,	zgitci_frob_c000_sutra_lupe
-zgitci_frob_c000_sutra_post:
+	blt	judri_s2,	max_s3,	zgitci_frob_sutra_lupe
+zgitci_frob_sutra_post:
 	bexti	t0,	a1,	SIVNI_A1_JOG_BIT
-	beqz	t0,	zgitci_frob_c000_sutra_fanmo
-zgitci_frob_c000_sutra_rejgau:
+	beqz	t0,	zgitci_frob_sutra_fanmo
+zgitci_frob_sutra_rejgau:
 	// se morji: CUR_PATN_SEZVATI(x)	(CUR_PATN_SEZVATI_OFFSET + 4 * x)
 	sh2add	t0,	vrc_s0,	zgitci_a4
 	sw	judri_s2,	(CUR_PATN_SEZVATI_OFFSET)(t0)
-zgitci_frob_c000_sutra_fanmo:
+zgitci_frob_sutra_fanmo:
 	lw	ra,	0(sp)
 	lw	s2,	4(sp)
 	lw	s3,	8(sp)
