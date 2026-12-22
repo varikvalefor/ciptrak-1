@@ -660,13 +660,14 @@ zgitci_frob_check_2:
 	   .i xu zmadu fa lo nu zmiku pe'a lo nu se meirmoi muvgau pe'a
 	   TODO: FACKI */
 	lw	zts_a5,	(zts_j_t1)
-	li	a6,	PWM_BASE
+	li	a6,	PWM_BASE	// ZkpSV1O7.  lw opt
 	add	t0,	zts_a5,	zts_sance_idx_t2
 	lw	pwmval_t0,	(t0)
 
 	// se morji: PWM_CHx_CSR_OFFSET(x)	x * 0x14
 	li	t1,	0x14
 	mul	t1,	zgitci_a4,	t1
+	// li	a6,	PWM_BASE	// mv ZkpSV1O7
 	add	pwm_csr_a6,	a6,	t1
 
 	/* DROP t1 */
