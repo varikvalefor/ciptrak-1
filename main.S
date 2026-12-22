@@ -460,7 +460,7 @@ main_lupe_reset_denpa_cumki_je_ke_wfi_interlude:
 #define	xosc_t0	t0
 main_lupe_reset_denpa_prelupe:
 	lhu	t2,	(2 + CUR_XOSC_SNIDU_OFFSET)(vrc_s0)
-	li	t0,	XOSC_BASE
+	li	xosc_t0,	XOSC_BASE
 	addi	t2,	t2,	1	// underflow
 main_lupe_reset_denpa_lupe:
 	lhu	t1,	XOSC_COUNT_OFFSET(xosc_t0)
