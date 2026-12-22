@@ -38,7 +38,7 @@ ni'o la .varik. cu morji le du'u vo'a benji fi le co'e ja pendo be vo'a fa lo no
 #define	REG_ALIAS_SET_BITS	0x2000
 #define	REG_ALIAS_CLR_BITS	0x3000
 
-#define	FAMVLA	0xFFFFFFFF	# .i .indika lo du'u fanmo lo me'oi .pattern.  .i la .varik. cu jinvi le du'u mapti fa lo nu la'oi .FAMVLA. lamji je se se lidne lo pa moi be lo'i jai .indika pe lo me'oi .pattern.
+#define	FAMVLA	0xFFFFFFFF	// .i .indika lo du'u fanmo lo me'oi .pattern.  .i la .varik. cu jinvi le du'u mapti fa lo nu la'oi .FAMVLA. lamji je se se lidne lo pa moi be lo'i jai .indika pe lo me'oi .pattern.
 
 .data
 /* | TODO: .i xu frili cumki fa lo nu vimcu pe'a */
@@ -143,17 +143,19 @@ main_init:
 	// .i la .varik. cu jinvi le du'u na sarcu lo nu sutra kei fo zo'e joi le du'u na rapli pe'a noi vo'a jinvi ke'a
 main_init_oe:
 	// .i curmi tu'a lo dikca
-	// .i la .varik. cu morji jinvi le du'u mapti lo vo me'oi .PWM. minji
+	// .i la .varik. cu morji jinvi le du'u mapti lo vo me'oi .PWM. minji  .i la .varik. cu kanpe lo nu lo dubjavme'a be li ci cu traji le ka zukte tu'a lo me'oi .PWM. minji je ke meirmoi be ce'u
+	#define	PWMPIN(x)	(1<<(x * 2))
 	li	t0,	SIO_BASE
-	li	t1,	(1<<0) | (1<<2) | (1<<4) | (1<<6)
+	li	t1,	PWMPIN(0) | PWMPIN(1) | PWMPIN(2) | PWMPIN(3)
 	sw	t1,	GPIO_OE_SET_OFFSET(t0)
+	#undef	PWMPIN
 
 	/* DROP t[01] */
 
 main_init_xosc:
 	#define	xosc_t0	t0	// .i pilno la'oi .t2. ki'u tu'a la'oi .resets_t0.
 	li	xosc_t0,	XOSC_BASE
-	# .i zu'edji lo ka ce'u pilno la'oi .XOSC. lo temci co'e
+	// .i zu'edji lo ka ce'u pilno la'oi .XOSC. lo temci co'e
 	li	t1,	(XOSC_CTRL_ENABLE_BITS << XOSC_CTRL_ENABLE_BIT)
 	sw	t1,	XOSC_CTRL_OFFSET(xosc_t0)
 
@@ -163,7 +165,7 @@ main_init_xosc:
 
 .cipra_lupe:
 	lw	t1,	XOSC_STATUS_OFFSET(xosc_t0)
-	li	resetsClr_t2,	RESETS_BASE + REG_ALIAS_CLR_BITS	// ObBNIcCd.  lw opt; main_init_periph
+	li	resetsClr_t2,	RESETS_BASE + RESETS_RESET_OFFSET + REG_ALIAS_CLR_BITS	// ObBNIcCd.  lw opt; main_init_periph
 	bexti	t1,	t1,	XOSC_STATUS_ENABLED_BIT
 	beqz	t1,	.cipra_lupe
 
@@ -187,10 +189,10 @@ main_init_periph:
 	/* TODO: .i xu sarcu fa lo nu denpa  .i jinvi le du'u barda fa lo pu'u skicu fi le me'oi .PWM. minji */
 	#define	resets_t0	t0
 	li      resets_t0,	RESETS_BASE
-.denpa:
+main_init_periph_denpa:
 	lw	t2,	RESETS_RESET_DONE_OFFSET(resets_t0)
 	and	t2,	t2,	resetBits_t1
-	bne	t2,	resetBits_t1,	.denpa
+	bne	t2,	resetBits_t1,	main_init_periph_denpa
 	#undef	resets_t0
 	#undef	resetBits_t1
 
@@ -198,15 +200,21 @@ main_init_periph:
 
 main_init_gpio:
 	#define	gpio_max_t2	t2
+	#define	gpio_cfg_t1	t1
 	#define	gpio_cur_j_t0	t0
-	li	t1,	1 << PADS_BANK0_ISO_BIT
+	#define	PADSIZE	(PADS_BANK0_GPIOx_OFFSET(1) - PADS_BANK0_GPIOx_OFFSET(0))
+	#define	PAD_NILZILCMI	32
+	li	gpio_cfg_t1,	1 << PADS_BANK0_ISO_BIT
 	li	gpio_cur_j_t0,	(PADS_BANK0_BASE + PADS_BANK0_GPIOx_OFFSET(0) + REG_ALIAS_CLR_BITS)
-	addi	gpio_max_t2,	gpio_cur_j_t0,	4 * 32 - 4
+	addi	gpio_max_t2,	gpio_cur_j_t0,	PADSIZE * PAD_NILZILCMI - PADSIZE
 .lupe:
-	sw	t1,	0(gpio_cur_j_t0)
-	addi	gpio_cur_j_t0,	gpio_cur_j_t0,	4
+	sw	gpio_cfg_t1,	0(gpio_cur_j_t0)
+	addi	gpio_cur_j_t0,	gpio_cur_j_t0,	PADSIZE
 	blt	gpio_cur_j_t0,	gpio_max_t2,	.lupe
+	#undef	PAD_NILZILCMI
+	#undef	PADDIFF
 	#undef	gpio_max_t2
+	#undef	gpio_cfg_t1
 	#undef	gpio_cur_j_t0
 
 	/* DROP t[0-2] */
@@ -214,9 +222,11 @@ main_init_gpio:
 main_init_pwm_en:
 	// | ni'o xu dukse
 	// .i kanpe tu'a lo me'oi .PWM. minji  .i ku'i na jinvi le du'u ba'e sarcu fa lo nu pilno ro lo vo me'oi .PWM. co'e
+	#define	PWM_NILZILCMI	4
 	li	t0,	PWM_BASE
-	li	t1,	(1<<4) - 1
+	li	t1,	(1<<PWM_NILZILCMI) - 1
 	sw	t1,	PWM_EN_OFFSET(t0)
+	#undef	PWM_NILZILCMI
 
 	/* DROP [as][0-7] t[0-6] */
 
@@ -305,7 +315,6 @@ main_lupe_tcidu:
 	#define	datni_cur_j_a2	a2
 	#define	judri_t0	t0
 	#define	sezvati_t1	t1
-	#define	sivniP_t4	t4
 	li	ctr_a0,	-4
 	addi	judri_j_a1,	vrc_s0,	CUR_PATN_JUDRI(0)
 	addi	datni_cur_j_a2,	vrc_s0,	CUR_ZGITCI0(0)
@@ -340,11 +349,13 @@ main_lupe_tcidu_lupe_sivni0:
 	// se morji: CUR_ZGITCI_SIVNI(0)	(CUR_ZGITCI_SIVNI_OFFSET + x)
 	// .i vimcu ki'u zo'e joi le su'u steci tu'a lo zgitci pe'a
 	// .i ku'i la .varik. na ba'e birti lo du'u xu kau mapti
+	#define	sivniP_t4	t4
 	#define	sivni_t4	t4
 	addi	sivniP_t4,	ctr_a0,	(CUR_ZGITCI_SIVNI_OFFSET + 3)	// .i indika tu'a zoi zoi. ctr_a0 = 4 - CUR_ZGITCI .zoi.  .i la'oi .Maxima. jai .indika tu'a zoi zoi. (CUR_ZGITCI_SIVNI_OFFSET + 4) - (4 - x) = CUR_ZGITCI_SIVNI_OFFSET + x .zoi.
 	sh2add	sivni_t4,	vrc_s0,	sivniP_t4
 	sw	x0,	(sivni_t4)
 	#undef	sivni_t4
+	#undef	sivniP_t4
 main_lupe_tcidu_lupe_ld_cur:
 	#define	datni2_t4	t4
 	// lw	datni_t3,	0(datni_niho_j_t2)	// .i jinvi le du'u ronsa la'oi .zT9L5TrS.
@@ -358,8 +369,8 @@ main_lupe_tcidu_lupe_ld_cur:
 	sw	datni2_t4,	0xC(datni_cur_j_a2)
 main_lupe_tcidu_lupe_ld_cur_fanmo:
 	addi	judri_j_a1,	judri_j_a1,	4
-	// | se morji: CUR_ZGITCI0(x)	4 * (CUR_ZGITCI0_OFFSET + 4 * x)
-	addi	datni_cur_j_a2,	datni_cur_j_a2,	4 * 4
+	// | se morji: CUR_ZGITCI0(x)	WSIZE * (CUR_ZGITCI0_OFFSET + ZGITCI_DATNI_SIZE_W * x)
+	addi	datni_cur_j_a2,	datni_cur_j_a2,	WSIZE * ZGITCI_DATNI_SIZE_W
 	bnez	ctr_a0,	main_lupe_tcidu_lupe_co_barda
 
 	#undef	datni_t3
@@ -386,8 +397,11 @@ main_lupe_incri:
 		slli	t3,	lt_t1,	4;	/* 16; 4 * 4 */\
 		add	sezvati_t2,	sezvati_t2,	t3;\
 		/* DROP t3 */\
+		/* | .i zi'o kraga'igau pe'a ri'a tu'a lo nu dubjavmau */ \
+		/* .i jinvi le du'u rinka lo nu rapli pe'a fa lo pu'u denpa ce'o cu zengau pe'a */ \
 		binvi	lt_t1,	lt_t1,	0	/* ...not */;\
 		mul	incri_t0,	incri_t0,	lt_t1;\
+		\
 		sw	incri_t0,	(CUR_INCRI_IDX(x))(vrc_s0);\
 		sw	sezvati_t2,	(CUR_PATN_SEZVATI(x))(vrc_s0)
 
@@ -408,10 +422,10 @@ main_lupe_zgike:
 
 	#define	SIVNI_IDX_LUPE_ZGIKE(x,z) (x + CUR_ZGITCI0(z))(vrc_s0)
 	#define	SIVNI_IDX_LUPE_ZGIKE_F(x) \
-		lw	a0,	SIVNI_IDX_LUPE_ZGIKE(0x0, x);\
-		lw	a1,	SIVNI_IDX_LUPE_ZGIKE(0x4, x);\
-		lw	a2,	SIVNI_IDX_LUPE_ZGIKE(0x8, x);\
-		lw	a3,	SIVNI_IDX_LUPE_ZGIKE(0xC, x);\
+		lw	a0,	SIVNI_IDX_LUPE_ZGIKE(WSIZE*0, x);\
+		lw	a1,	SIVNI_IDX_LUPE_ZGIKE(WSIZE*1, x);\
+		lw	a2,	SIVNI_IDX_LUPE_ZGIKE(WSIZE*2, x);\
+		lw	a3,	SIVNI_IDX_LUPE_ZGIKE(WSIZE*3, x);\
 		li	a4,	x;\
 		jal	zgitci_frob
 
@@ -435,24 +449,26 @@ main_lupe_reset_denpa:
 
 main_lupe_reset_denpa_cumki_je_ke_wfi_interlude:
 	// | c.j	main_lupe_reset_denpa_prelupe
-	li	t1,	(101<<13) | (((2+4+2+4+2+4+4+2)/2)<<2) | (01<<0)	// (4 + 2)B; TODO: .i xu mapti
+	li	t1,	(101<<13) | (((2+(4+2)+4+4+4+4+2)/2)<<2) | (01<<0)	// (4 + 2)B; TODO: .i xu mapti
 	la	t2,	main_lupe_reset_denpa	// 4B
-	sh	t1,	0(t2)	// 2B
+	sh	t1,	0(t2)	// 4B
 	fence.i	// 4B
 	wfi	// 4B
 	j	main_lupe	// 2B
 
-	// | .i denpa fi tu'a la'oi .XOSC.
+// | ni'o denpa fi tu'a la'oi .XOSC.
+#define	xosc_t0	t0
 main_lupe_reset_denpa_prelupe:
 	lhu	t2,	(2 + CUR_XOSC_SNIDU_OFFSET)(vrc_s0)
-	li	t0,	XOSC_BASE
+	li	xosc_t0,	XOSC_BASE
 	addi	t2,	t2,	1	// underflow
 main_lupe_reset_denpa_lupe:
-	lhu	t1,	XOSC_COUNT_OFFSET(t0)
+	lhu	t1,	XOSC_COUNT_OFFSET(xosc_t0)
 	bnez	t1,	main_lupe_reset_denpa_lupe
 main_lupe_reset_denpa_barda:
 	addi	t2,	t2,	-1
 	bnez	t2,	main_lupe_reset_denpa_lupe
+	#undef	xosc_t0
 
 	j	main_lupe
 
@@ -516,7 +532,7 @@ zgitci_frob_1_pwm_gpioctrl:
 	#define	gpio_ctrl_j_t0	t0
 	// se morji: IO_BANK0_GPIOx_CTRL(x)	0x004 + 0x008 * x
 	li	t0,	IO_BANK0_BASE // + 4 "
-	slli	t1,	pwm_slice_a5,	(1 + 3) # 8 * PIN = 16 * PWM
+	slli	t1,	pwm_slice_a5,	(1 + 3) // 8 * PIN = 16 * PWM
 	add	gpio_ctrl_j_t0,	t0,	t1
 	li	t1,	IO_BANK0_GPIO_CTRL_FUNCSEL_PWM_A_0
 	sw	t1,	(IO_BANK0_GPIOx_CTRL(0))(gpio_ctrl_j_t0)
@@ -603,10 +619,10 @@ zgitci_frob_1_pwm_csr:
 	#define	SIVNI_CSR_OFFSET	0
 	// TODO
 
-	# PWM_CHx_CC_OFFSET
-	# ???
-	# TODO
-	# ???
+	// PWM_CHx_CC_OFFSET
+	// ???
+	// TODO
+	// ???
 
 zgitci_frob_1_sivni_incr:
 	// se morji: CUR_ZGITCI_SIVNI(x)	(CUR_ZGITCI_SIVNI_OFFSET + 4 * x)
@@ -637,13 +653,9 @@ zgitci_frob_check_2:
 	#define	SIVNI_A1_SID_BIT	0
 	#define	SIVNI_A1_SID_S	(4 * 3)
 	#define	SIVNI_A1_BLACKOUT_BIT	(SIVNI_A1_SID_BIT + SIVNI_A1_SID_S)
-	# todo	// TODO: .i cadga ma  .i na morji
+	// todo	// TODO: .i cadga ma  .i na morji
 	#define	zts_id_t0	t0
-	// | metfo: andi t0,	a1,	0xFFF
-	//
-	// li	t0,	0xFFF	// 2c
-	// andi	zts_id_t0,	a1,	0xFFF	// 1c
-	BFEXTR(zts_id_t0, a1, SIVNI_A1_SID_BIT, SIVNI_A1_SID_S) // (1 + 1)c
+	BFEXTR(zts_id_t0, a1, SIVNI_A1_SID_BIT, SIVNI_A1_SID_S)
 	#define	zts_j_t1	t1
 	la	t2,	sanceListe
 	sh2add	zts_j_t1,	t2,	zts_id_t0
@@ -856,8 +868,7 @@ zgitci_frob_mv:
 	#define	note_j_t5	t5
 
 	/*
-	 * metfo: t3 = [a3_vrici][ctr - 1]
-	 *        t5 = (judri + sezvati)
+	 * metfo: swi	[a3_vrici][ctr - 1],	(judri + sezvati + 0xC)
 	 */
 	#define	a3_vrici_t3	t3
 	#define	cnino_vrici_t3	t3
@@ -879,7 +890,7 @@ zgitci_frob_mv_cont:
 	/* DROP t[345] */
 
 	bnez	ctr_t2,	.fanmo
-.cont:
+.tolcru_lo_suhu_rapli:
 	sw	sezvati_a2,	(CUR_PATN_SEZVATI_OFFSET)(szx_j_a5)
 	sw	patn_a1,	(CUR_PATN_JUDRI_OFFSET)(szx_j_a5)
 
@@ -932,9 +943,7 @@ zgitci_frob_mv_cont:
 	sw	cnino_sezvati_t0,	(CUR_PATN_SEZVATI_OFFSET)(szx_j_a5)
 	#undef	cnino_sezvati_t0
 
-	// .i la .varik. cu jinvi le du'u na mpati fa lo nu bixygau pe'a lo judri namcu kei kei
-	// fo zo'e joi le su'u vo'a jinvi le du'u lo fanmo be lo me'oi .pattern. cu jai rinka
-	// lo nu rapli pe'a
+	// .i la .varik. cu jinvi le du'u na mapti fa lo nu bixygau pe'a lo judri namcu kei kei fo zo'e joi le su'u vo'a jinvi le du'u lo fanmo be lo me'oi .pattern. cu jai rinka lo nu rapli pe'a
 
 	// lw	ra,	0(sp)	// mv NdICeQJh
 	addi	sp,	sp,	8
@@ -1257,8 +1266,7 @@ zgitci_frob_sutcmaci:
 	#define SIVNI_A2_BIT_NIBARDA_S	(4 + 1)
 	#define	SIVNI_A2_DIFF_BIT	(SIVNI_A2_BIT_NIBARDA_BIT + SIVNI_A2_BIT_NIBARDA_S)
 	#define	SIVNI_A2_DIFF_S	2
-	#define	SIVNI_A2_DIR0_BIT	(SIVNI_A2_DIFF_BIT + SIVNI_A2_DIFF_S)
-	#define	SIVNI_A2_DIR1_BIT	(1 + SIVNI_A2_DIR0_BIT)
+	#define	SIVNI_A2_DIRx_BIT(x)	(x + SIVNI_A2_DIFF_BIT + SIVNI_A2_DIFF_S)
 
 	la	t1,	.s_ops
 	sh2add	t0,	t1,	sectaipe_t0
@@ -1303,10 +1311,10 @@ zgitci_frob_sutcmaci:
 
 	/* DROP a0 t[245] */
 
-	#define	SIVNI_KANJI_DJ(destR,piljiR,offsetR,muvdu_bit,muvdu_s,dirbit) \
+	#define	SIVNI_KANJI_DJ(destR,piljiR,offsetR,muvdu_bit,muvdu_s,dir_bit) \
 		BFEXTR(offsetR, a3, muvdu_bit, muvdu_s);\
 		\
-		bexti	piljiR,	a2,	dirbit;\
+		bexti	piljiR,	a2,	dir_bit;\
 		slli	piljiR,	piljiR,	3;\
 		addi	piljiR,	piljiR,	-4;\
 		mul	offsetR,	offsetR,	piljiR;\
@@ -1315,9 +1323,10 @@ zgitci_frob_sutcmaci:
 	#define	lwd_j_a0	a0
 	#define	swd_j_a1	a1
 
-	SIVNI_KANJI_DJ(lwd_j_a0, t2, t4, SIVNI_A3_TEMUVDU_BIT, SIVNI_A3_TEMUVDU_S, SIVNI_A2_DIR0_BIT)
-	SIVNI_KANJI_DJ(swd_j_a1, t2, t4, SIVNI_A3_SEMUVDU_BIT, SIVNI_A3_SEMUVDU_S, SIVNI_A2_DIR1_BIT)
+	SIVNI_KANJI_DJ(lwd_j_a0, t2, t4, SIVNI_A3_TEMUVDU_BIT, SIVNI_A3_TEMUVDU_S, SIVNI_A2_DIRx_BIT(0))
+	SIVNI_KANJI_DJ(swd_j_a1, t2, t4, SIVNI_A3_SEMUVDU_BIT, SIVNI_A3_SEMUVDU_S, SIVNI_A2_DIRx_BIT(1))
 
+	#undef	SIVNI_A2_DIRx_BIT
 	#undef	SIVNI_KANJI_DJ
 	#undef	cur_j_a1
 
@@ -1342,8 +1351,7 @@ zgitci_frob_sutcmaci:
 .sumji_lupe:
 	lw	t0,	0(lwd_j_a0)
 
-	add	lwd_j_a0,	lwd_j_a0,	diff_a4
-	add	swd_j_a1,	swd_j_a1,	diff_a4
+	add	lwd_j_a0,	lwd_j_a0,	diff_a4	// Hy2gMlny.  lw opt
 
 .sumji_lupe_op:
 	.option norvc
@@ -1353,7 +1361,10 @@ zgitci_frob_sutcmaci:
 	andn	t0,	t0,	clip_a5
 	or	t0,	t0,	t1
 	//
-	sw	t0,	(-4)(swd_j_a1)
+	sw	t0,	0(swd_j_a1)
+
+	// add	lwd_j_a0,	lwd_j_a0,	diff_a4	// mv Hy2gMlny
+	add	swd_j_a1,	swd_j_a1,	diff_a4
 
 	blt	lwd_j_a0,	max_a3,	.sumji_lupe
 
@@ -1496,13 +1507,11 @@ zgitci_frob_dma_sync:
 
 	/* DROP a1 */
 .ctrl_trig:
-	#if	SIVNI_A3_DATA_SIZE_BIT == 2
-		andi	t0,	a3,	0b1100
-	#else
+	#if	SIVNI_A3_DATA_SIZE_BIT != 2
 		srli	t0,	a3,	SIVNI_A3_DATA_SIZE_BIT - 2
-		andi	t0,	t0,	0b1100
 	#endif
-	ori	t0,	t0,	1	// EN
+	andi	t0,	t0,	((1 << SIVNI_A3_DATA_SIZE_S) - 1) << SIVNI_A3_DATA_SIZE_BIT
+	ori	t0,	t0,	(1 << DMA_CHx_CTRL_TRIG_EN_BIT)
 	sw	t0,	WOFF(DMA_CHx_CTRL_TRIG_OFFSET)
 	#undef	WOFF
 	#undef	dma_read_addr_j_a0	// .i jinvi le du'u pagbu le velcki be la'oi .WOFF.
@@ -1513,6 +1522,7 @@ zgitci_frob_dma_sync:
 /*
  * VRICI
  * .i pilno lo me'oi .a5... tu'a lo vrici  .i go'i
+ * .i sa'u nai ru'e la .varik. cu jinvi le du'u la'o zoi. vrici_frob .zoi. jai filri'a lo nu lo baitni be li vo cu jai rinka lo vrici noi mupli tu'a ke'a fa lo nu .akti fa lo me'oi .SIO. co'e
  *
  * [?: 0xXXXXXX][klesi: 0xFF]
  *
@@ -1521,7 +1531,7 @@ zgitci_frob_dma_sync:
 vrici_frob:
 	#define	SIVNI_A5_KLESI_S	(2 * 4)
 	#define	SIVNI_A5_DATNI_BIT	SIVNI_A5_KLESI_S
-	#define	SIVNI_NILZILCMI	8
+	#define	SIVNI_NILZILCMI	9
 
 	#define	klesi_t0	t0
 	andi	klesi_t0,	a5,	(1 << SIVNI_A5_KLESI_S) - 1
@@ -1554,6 +1564,7 @@ vrici_frob_dispatch:
 	c.j	vrici_frob_denpaV
 	c.j	vrici_frob_denpaWfi
 	c.j	vrici_frob_sio
+	c.j	vrici_frob_fnset
 vrici_frob_denpa:
 	#define	denpa_j_t0	t0
 	// se morji: CUR_DENPA_INST(x)	(CUR_DENPA_INST_OFFSET + 4 * x)
@@ -1626,7 +1637,7 @@ vrici_frob_denpaV:
 	#define	SIVNI_IDX_BIT_0	(2 + 5 * 4)
 	#define	SIVNI_IDX_BIT_1	(1 + SIVNI_IDX_BIT_0)
 	#define	zt_idx_t0	t0
-	srli	zt_idx_t0,	datni_a5,	SIVNI_IDX_BIT_0	// b[23], b[22]
+	srli	zt_idx_t0,	datni_a5,	SIVNI_IDX_BIT_0
 	bclri	datni_a5,	datni_a5,	SIVNI_IDX_BIT_1
 	bclri	datni_a5,	datni_a5,	SIVNI_IDX_BIT_0
 
@@ -1637,6 +1648,7 @@ vrici_frob_denpaV:
 	sw	datni_a5,	(CUR_DENPA_INST_OFFSET)(denpa_j_t0)
 
 	ret
+/* ni'o la'o zoi. vrici_frob_denpaWfi .zoi. jai rinka lo nu denpa tu'a lo me'oi .interrupt. kei fo lo su'u rapli zukte pe'a la'o zoi. main_lupe .zoi. */
 vrici_frob_denpaWfi:
 	li	t1,	0x0001	// nop
 	la	t0,	main_lupe_reset_denpa
@@ -1644,6 +1656,12 @@ vrici_frob_denpaWfi:
 	fence.i
 	ret
 /* [0x00][0xXXXX][0bX][init: 0bX][val: 0bX][pin: 0bXXXXX] */
+/*
+ * .i sa'u la'o zoi. vrici_frob_sio .zoi. jai rinka ga ce'o...
+ *
+ *	* ga jonai ga je la'oi .init. du li pa gi lo nu tolsti tu'a le me'oi .SIO. co'e be ko'a goi lo meirmoi be la'oi .pin. bei fo lo'i me'oi .GPIO. pagbu gi zi'o gi
+ *	* lo nu pe'a cusku fi lo me'oi .SIO. minji fe lo se du'u djica lo nu ko'a co'e ja du la'oi .val.
+ */
 vrici_frob_sio:
 	#define	SIVNI_VALUE_BIT	5
 	#define	SIVNI_INIT_BIT	(1 + SIVNI_VALUE_BIT)
@@ -1672,7 +1690,6 @@ vrici_frob_sio:
 	// se morji:	IO_BANK0_GPIOx_CTRL(x)	0x004 + 0x008 * x
 	li	t2,	IO_BANK0_BASE
 	sh3add	gpio_j_t2,	t2,	pin_t0	// 8 = 1<<3
-	//
 	li	t5,	5	// SIO fn
 	sw	t5,	(IO_BANK0_GPIOx_CTRL(0))(gpio_j_t2)
 	#undef	gpio_j_t2
@@ -1696,5 +1713,50 @@ vrici_frob_sio_post_init:
 	#undef	pinmask_t3
 
 	ret
+/* [0xXX][?: 0bXX][fn1: 0xX 0bX][pin1: 0xX 0bX][rel: 0bX][fn: 0xX 0bX][pin: 0xX 0bX] */
+vrici_frob_fnset:
+	#define	SIVNI_A5_PINx_BIT(x)	0 + (11 * x)
+	#define	SIVNI_A5_PIN_S	(1 + 4)
+	#define	SIVNI_A5_FNx_BIT(x)	(SIVNI_A5_PINx_BIT(0) + SIVNI_A5_PIN_S) + (11 * x)
+	#define	SIVNI_A5_FN_S	(1 + 4)
+	#define	SIVNI_A5_REL_BIT	(SIVNI_A5_FNx_BIT(0) + SIVNI_A5_FN_S)
+
+	#define	io_base_t2	t2
+	#define	ctrl_j_t0	t0
+	#define	pin_t1	t1
+	li	io_base_t2,	IO_BANK0_BASE
+	// .i zukte tu'a la'oi .t2. lu'u jenai tu'a la'oi .t0. ki'u zo'e joi le su'u lo su'o nu zukte tu'a la'oi .0. cu jai rinka lo nu zi'o bixygau pe'a la'oi .a5. ce'o cu rapli zukte pe'a la'oi .0.
+0:
+	andi	pin_t1,	a5,	(1 << SIVNI_A5_PIN_S) - 1
+	sh3add	ctrl_j_t0,	io_base_t2,	pin_t1
+	#undef	pin_t1
+
+	/* DROP t1 */
+
+	BFEXTR(t1, a5, SIVNI_A5_FNx_BIT(0), SIVNI_A5_FN_S)
+	sb	t1,	(IO_BANK0_GPIOx_CTRL(0))(ctrl_j_t0)	// se morji:	IO_BANK0_GPIOx_CTRL(x)	0x004 + 0x008 * x
+	// ^ .i zukte tu'a la'oi .sb. ki'u zo'e joi le su'u jinvi fo tu'a le xa pa pa moi be lo'i pelji pe le velcki fe le du'u li vo cu bitni je le du'u pa moi lo'i pagbu be lo me'oi .CTRL. namcu
+	// .i ji'a la .varik. cu jinvi le du'u ternupcpe tu'a le srana je ke bitni jenai ke srana be lo me'oi .FUNCSEL.
+	// .i la .varik. cu jinvi le du'u zo'oi .sb. mapti
+	#undef	ctrl_j_t0
+
+	/* DROP t[01] */
+
+	bexti	t0,	a5,	SIVNI_A5_REL_BIT
+	beqz	t0,	vrici_frob_fnset_fanmo	// TODO: .i xu la'oi .8af940e813a6a924f061a0e72ea5f5ea809358a5. mapti
+
+	/* DROP t0 */
+
+	srli	a5,	a5,	SIVNI_A5_PINx_BIT(1)	// 4B
+	j	0b	// 4B
+vrici_frob_fnset_fanmo:
+	/* DROP t2 */
+	ret
+
+	#undef	SIVNI_A5_FN_S
+	#undef	SIVNI_A5_FNx_BIT
+	#undef	SIVNI_A5_PIN_S
+	#undef	SIVNI_A5_PINx_BIT
+	#undef	SIVNI_A5_REL_BIT
 
 #undef	zgitci_a4
