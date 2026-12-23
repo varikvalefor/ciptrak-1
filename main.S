@@ -451,13 +451,18 @@ main_lupe_reset_denpa:
 	c.j	main_lupe_reset_denpa_prelupe	// 2B
 
 main_lupe_reset_denpa_cumki_je_ke_wfi_interlude:
+	// | c.j X
+	#define	INS_CJ(x)	(0b101 << 13) | 0b01 << 0 | ?
+
 	// | c.j	main_lupe_reset_denpa_prelupe
-	li	t1,	(101<<13) | (((2+(4+2)+4+4+4+4+2)/2)<<2) | (01<<0)	// (4 + 2)B; TODO: .i xu mapti
+	li	t1,	INS_CJ((2+(4+2)+4+4+4+4+2)/2)
 	la	t2,	main_lupe_reset_denpa	// 4B
 	sh	t1,	0(t2)	// 4B
 	fence.i	// 4B
 	wfi	// 4B
 	j	main_lupe	// 2B
+
+	#undef	INS_CJ
 
 // | ni'o denpa fi tu'a la'oi .XOSC.
 #define	xosc_t0	t0
