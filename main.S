@@ -271,7 +271,7 @@ main_lupe_sha:
 	li	sha256_a0,	SHA256_BASE
 
 	#define	sha_akti_t0	t0
-	li	sha_akti_t0,	1
+	li	sha_akti_t0,	1 << SHA256_CSR_START_BIT
 	sw	sha_akti_t0,	SHA256_CSR_OFFSET(sha256_a0)
 	#undef	sha_akti_t0
 
@@ -287,7 +287,7 @@ main_lupe_sha:
 	sw	t0,	(DMA_CHx_WRITE_ADDR_OFFSET(0))(dma_base_a1)
 	li	t0,	(512 / 32)
 	sw	t0,	(DMA_CHx_TRANS_COUNT_OFFSET(0))(dma_base_a1)
-	li	t0,	1 | (0x2 << 2)
+	li	t0,	(1 << DMA_CHx_CTRL_TRIG_EN_BIT) | (0x2 << DMA_CHx_CTRL_TRIG_DATA_SIZE_BIT)	// SIZE_WORD = 0x2
 	sw	t0,	(DMA_CHx_CTRL_TRIG_OFFSET(0))(dma_base_a1)
 
 	addi	t1,	vrc_s0,	CUR_SHA_OFFSET
@@ -297,6 +297,8 @@ main_lupe_sha:
 	li	t1,	4
 	sw	t1,	(DMA_CHx_TRANS_COUNT_OFFSET(1))(dma_base_a1)
 	sw	t0,	(DMA_CHx_CTRL_TRIG_OFFSET(1))(dma_base_a1) // hack hack hack
+
+	/* DROP [at][01] */
 
 	#undef	dma_base_a1
 	#undef	sha256_a0
@@ -315,7 +317,7 @@ main_lupe_tcidu:
 	#define	datni_cur_j_a2	a2
 	#define	judri_t0	t0
 	#define	sezvati_t1	t1
-	li	ctr_a0,	-4
+	li	ctr_a0,	-ZGITCI_NILZILCMI
 	addi	judri_j_a1,	vrc_s0,	CUR_PATN_JUDRI(0)
 	addi	datni_cur_j_a2,	vrc_s0,	CUR_ZGITCI0(0)
 main_lupe_tcidu_lupe_co_barda:
@@ -473,8 +475,12 @@ main_lupe_reset_denpa_barda:
 	j	main_lupe
 
 #define	zgitci_a4	a4
-/* TODO: .i xu cadga fa lo nu bixygau pe'a fi lo me'oi .switch. co'e  .i la .varik. cu jinvi le du'u zmadu fi le ka ce'u mapti tu'a lo so'i co'e... kei jenai ku'i le ka ce'u mapti tu'a lo ke jai .indika ke'e namcu */
+/* ZGITCI FROB
+ *
+ * DROP [at][0-7]
+ */
 zgitci_frob:
+	/* TODO: .i xu cadga fa lo nu bixygau pe'a fi lo me'oi .switch. co'e  .i la .varik. cu jinvi le du'u zmadu fi le ka ce'u mapti tu'a lo so'i co'e... kei jenai ku'i le ka ce'u mapti tu'a lo ke jai .indika ke'e namcu */
 	bnez	a0,	zgitci_frob_1_pwm
 	ret
 
@@ -792,9 +798,10 @@ zgitci_frob_check_pio:
 	// | metfo: addi	t0,	a0,	-0x00010001
 	bclri	t0,	a0,	4*4
 	addi	t0,	t0,	-1
+	// ^ metfo fanmo
 	li	t1,	1
 	bgtu	t0,	t1,	zgitci_frob_c000_mv
-
+zgitci_frob_check_pio_cont:
 	#define	gpio_ctrl_j_t0	t0
 	// se morji:	IO_BANK0_GPIOx_CTRL(x)	0x004 + 0x008 * x
 	li	t1,	IO_BANK0_BASE
@@ -828,7 +835,7 @@ zgitci_frob_check_pio_gpio_post:
 
 	/* DROP a1 */
 
-	li	t1,	1 | (1<<2)
+	li	t1,	(1 << DMA_CHx_CTRL_TRIG_EN_BIT) | (1 << DMA_CHx_CTRL_TRIG_DATA_SIZE_BIT)
 	sw	t1,	(DMA_CHx_CTRL_TRIG_OFFSET(2))(dma_t0)
 
 	#undef	dma_t0
@@ -1573,13 +1580,14 @@ zgitci_frob_nope:
  * .i pilno lo me'oi .a5... tu'a lo vrici  .i go'i
  * .i sa'u nai ru'e la .varik. cu jinvi le du'u la'o zoi. vrici_frob .zoi. jai filri'a lo nu lo baitni be li vo cu jai rinka lo vrici noi mupli tu'a ke'a fa lo nu .akti fa lo me'oi .SIO. co'e
  *
- * [?: 0xXXXXXX][klesi: 0xFF]
+ * [jaisteci: 0xXXXXXX][klesi: 0xFF]
  *
  * DROP t[0-7] a5
  */
 vrici_frob:
+	#define	SIVNI_A5_KLESI_BIT	0
 	#define	SIVNI_A5_KLESI_S	(2 * 4)
-	#define	SIVNI_A5_DATNI_BIT	SIVNI_A5_KLESI_S
+	#define	SIVNI_A5_DATNI_BIT	SIVNI_A5_KLESI_S + SIVNI_A5_KLESI_BIT
 	#define	SIVNI_NILZILCMI	9
 
 	#define	klesi_t0	t0
@@ -1634,32 +1642,38 @@ vrici_frob_j:
 
 /*
  * RUB ONE OUT
+ *
+ * metfo: sw	x0,	(SEZVATI + JUDRI + (a5 << 2))
  */
 vrici_frob_0:
-	// se morji: CUR_PATN_SEZVATI(x)	(CUR_PATN_SEZVATI_OFFSET + 4 * x)
-	//           CUR_PATN_JUDRI(x)	(CUR_PATN_JUDRI_OFFSET + 4 * x)
-	sh2add	t0,	vrc_s0,	zgitci_a4
+	#define	sezvati_t0,	t0
+	#define	judri_t1,	t1
+	sh2add	t0,	vrc_s0,	zgitci_a4	// .i filri'a lo nu facki lo du'u ma kau srana lo zgtici je cu namcu
 
-	lw	t1,	(CUR_PATN_JUDRI_OFFSET)(t0)
-	lw	t0,	(CUR_PATN_SEZVATI_OFFSET)(t0)
+	lw	judri_t1,	(CUR_PATN_JUDRI_OFFSET)(t0)
+	lw	sezvati_t0,	(CUR_PATN_SEZVATI_OFFSET)(t0)
 
-	sh2add	t1,	t1,	datni_a5
-	add	t0,	t0,	t1
+	sh2add	judri_t1,	judri_t1,	datni_a5
+	add	t0,	sezvati_t0,	judri_t1
 
 	sw	x0,	(t0)
 
 	ret
+	#undef	judri_t1
+	#undef	sezvati_t0
 /* | [0x00][sign: 0bX] [rJudri: 0bXXX 0xXXXXX] */
 vrici_frob_jog:
 	#define	SIVNI_A5_RJUDRI_S	(3 + 5 * 4)
 	#define	SIVNI_SIGN_BIT	SIVNI_A5_RJUDRI_S
 	#define	ztx_j_t0	t0
-	// se morji: CUR_PATN_SEZVATI(x)	(CUR_PATN_SEZVATI_OFFSET + 4 * x)
 	sh2add	ztx_j_t0,	vrc_s0,	zgitci_a4
 
+	// .i la .varik. cu jinvi le du'u frili cumki fa lo nu muvgau pe'a fi le me'oi .sw. pagbu
+	// .i ku'i la .varik. cu jinvi lo nu bitmu cu zmadu fi le ka frili fa lo nu sutra jimpe fi ce'u
 	#define	sign_t1	t1
 	bexti	sign_t1,	datni_a5,	SIVNI_SIGN_BIT
 	bclri	datni_a5,	datni_a5,	SIVNI_SIGN_BIT
+	#undef	SIVNI_SIGN_BIT
 
 	/*
 	 * metfo: swi	SEZVATI (+/-) datni_a5,	(SEZVATI_J)
@@ -1669,12 +1683,15 @@ vrici_frob_jog:
 	slli	t1,	sign_t1,	1
 	addi	t1,	t1,	-1
 	mul	t1,	datni_a5,	t1	// s/add/sub/?
+	/* DROP a5 */
 	add	sezvati_t2,	sezvati_t2,	t1
 	sw	sezvati_t2,	(CUR_PATN_SEZVATI_OFFSET)(ztx_j_t0)
 	#undef	sezvati_t2
 	#undef	sign_t1
 
 	ret
+	#undef	SIVNI_A5_RJUDRI_S
+	#undef	ztx_j_t0
 // | TODO: .i xu mapti
 vrici_frob_sivni:
 	// se morji: CUR_ZGITCI_SIVNI(x)	(CUR_ZGITCI_SIVNI_OFFSET + 4 * x)
