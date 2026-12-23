@@ -827,7 +827,7 @@ zgitci_frob_check_pio_gpio_post:
 
 	/* DROP a1 */
 
-	li	t1,	1 | (1<<2)
+	li	t1,	(1 << DMA_CHx_CTRL_TRIG_EN_BIT) | (1<<2)
 	sw	t1,	(DMA_CHx_CTRL_TRIG_OFFSET(2))(dma_t0)
 
 	#undef	dma_t0
