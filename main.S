@@ -1569,7 +1569,7 @@ zgitci_frob_nope:
  * .i pilno lo me'oi .a5... tu'a lo vrici  .i go'i
  * .i sa'u nai ru'e la .varik. cu jinvi le du'u la'o zoi. vrici_frob .zoi. jai filri'a lo nu lo baitni be li vo cu jai rinka lo vrici noi mupli tu'a ke'a fa lo nu .akti fa lo me'oi .SIO. co'e
  *
- * [?: 0xXXXXXX][klesi: 0xFF]
+ * [jaisteci: 0xXXXXXX][klesi: 0xFF]
  *
  * DROP t[0-7] a5
  */
