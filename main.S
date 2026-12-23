@@ -287,7 +287,7 @@ main_lupe_sha:
 	sw	t0,	(DMA_CHx_WRITE_ADDR_OFFSET(0))(dma_base_a1)
 	li	t0,	(512 / 32)
 	sw	t0,	(DMA_CHx_TRANS_COUNT_OFFSET(0))(dma_base_a1)
-	li	t0,	(1 << DMA_CHx_CTRL_TRIG_EN_BIT) | (0x2 << 2)	// EN; SIZE_WORD
+	li	t0,	(1 << DMA_CHx_CTRL_TRIG_EN_BIT) | (0x2 << DMA_CHx_CTRL_TRIG_DATA_SIZE_BIT)	// EN; SIZE_WORD
 	sw	t0,	(DMA_CHx_CTRL_TRIG_OFFSET(0))(dma_base_a1)
 
 	addi	t1,	vrc_s0,	CUR_SHA_OFFSET
