@@ -1634,8 +1634,6 @@ vrici_frob_j:
  * metfo: sw	x0,	(SEZVATI + JUDRI + (a5 << 2))
  */
 vrici_frob_0:
-	// se morji: CUR_PATN_SEZVATI(x)	(CUR_PATN_SEZVATI_OFFSET + 4 * x)
-	//           CUR_PATN_JUDRI(x)	(CUR_PATN_JUDRI_OFFSET + 4 * x)
 	#define	sezvati_t0,	t0
 	#define	judri_t1,	t1
 	sh2add	t0,	vrc_s0,	zgitci_a4
