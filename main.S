@@ -1656,6 +1656,8 @@ vrici_frob_jog:
 	#define	ztx_j_t0	t0
 	sh2add	ztx_j_t0,	vrc_s0,	zgitci_a4
 
+	// .i la .varik. cu jinvi le du'u frili cumki fa lo nu muvgau pe'a fi le me'oi .sw. pagbu
+	// .i ku'i la .varik. cu jinvi lo nu bitmu cu zmadu fi le ka frili fa lo nu sutra jimpe fi ce'u
 	#define	sign_t1	t1
 	bexti	sign_t1,	datni_a5,	SIVNI_SIGN_BIT
 	bclri	datni_a5,	datni_a5,	SIVNI_SIGN_BIT
