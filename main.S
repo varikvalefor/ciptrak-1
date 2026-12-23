@@ -298,6 +298,8 @@ main_lupe_sha:
 	sw	t1,	(DMA_CHx_TRANS_COUNT_OFFSET(1))(dma_base_a1)
 	sw	t0,	(DMA_CHx_CTRL_TRIG_OFFSET(1))(dma_base_a1) // hack hack hack
 
+	/* DROP [at][01] */
+
 	#undef	dma_base_a1
 	#undef	sha256_a0
 
