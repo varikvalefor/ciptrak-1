@@ -1676,6 +1676,7 @@ vrici_frob_jog:
 	#undef	sign_t1
 
 	ret
+	#undef	SIVNI_SIGN_BIT
 // | TODO: .i xu mapti
 vrici_frob_sivni:
 	// se morji: CUR_ZGITCI_SIVNI(x)	(CUR_ZGITCI_SIVNI_OFFSET + 4 * x)
