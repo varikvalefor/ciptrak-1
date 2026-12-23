@@ -1578,8 +1578,9 @@ zgitci_frob_nope:
  * DROP t[0-7] a5
  */
 vrici_frob:
+	#define	SIVNI_A5_KLESI_BIT	0
 	#define	SIVNI_A5_KLESI_S	(2 * 4)
-	#define	SIVNI_A5_DATNI_BIT	SIVNI_A5_KLESI_S
+	#define	SIVNI_A5_DATNI_BIT	SIVNI_A5_KLESI_S + SIVNI_A5_KLESI_BIT
 	#define	SIVNI_NILZILCMI	9
 
 	#define	klesi_t0	t0
