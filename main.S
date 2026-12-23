@@ -811,7 +811,7 @@ zgitci_frob_check_pio_gpio_post:
 
 	BFEXTR(t2, a2, SIVNI_A2_PIOIDX_BIT, SIVNI_A2_PIOIDX_S)
 	slli	t2,	t2,	20	// 0x00100000 = PIOx_BASE(1) - PIOx_BASE(0)
-	li	t1,	PIO_BASE + PIO_INSTR_MEMx_OFFSET(0)
+	li	t1,	PIOx_BASE(0) + PIO_INSTR_MEMx_OFFSET(0)
 	add	t1,	t2,	t1
 	sw	t1	(DMA_CHx_WRITE_ADDR_OFFSET(2))(dma_t0)
 
