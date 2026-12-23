@@ -271,7 +271,7 @@ main_lupe_sha:
 	li	sha256_a0,	SHA256_BASE
 
 	#define	sha_akti_t0	t0
-	li	sha_akti_t0,	1
+	li	sha_akti_t0,	1 << SHA256_CSR_START_BIT
 	sw	sha_akti_t0,	SHA256_CSR_OFFSET(sha256_a0)
 	#undef	sha_akti_t0
 
