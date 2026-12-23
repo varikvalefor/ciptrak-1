@@ -816,10 +816,13 @@ zgitci_frob_check_pio_gpio_post:
 	#define	dma_t0	t0
 	li	dma_t0,	DMA_BASE
 
-	li	t1,	PIO_BASE + PIO_INSTR_MEM0_OFFSET
-	sw	t1	(DMA_CHx_WRITE_ADDR_OFFSET(2))(dma_t0)
+	BFEXTR(t2, a2, SIVNI_A2_PIOIDX_BIT, SIVNI_A2_PIOIDX_S)
+	slli	t2,	t2,	20	// 0x00100000 = PIOx_BASE(1) - PIOx_BASE(0)
+	li	t1,	PIOx_BASE(0) + PIO_INSTR_MEMx_OFFSET(0)
+	add	t1,	t2,	t1
+	sw	t1,	(DMA_CHx_WRITE_ADDR_OFFSET(2))(dma_t0)
 
-	/* DROP t1 */
+	/* DROP t[1-2] */
 
 	#define	max_t1	t1
 	andi	max_t1,	a2,	(1 << SIVNI_A2_NIBARDA_S) - 1	// .i la .varik. cu jinvi fo tu'a le velcki fe le du'u li ci re cu nilzilcmi lo'i me'oi .PIO. midnoi pe'a
