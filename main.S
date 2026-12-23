@@ -294,7 +294,7 @@ main_lupe_sha:
 	sw	t1,	(DMA_CHx_WRITE_ADDR_OFFSET(1))(dma_base_a1)
 	addi	t1,	sha256_a0,	SHA256_SUMx_OFFSET(0)
 	sw	t1,	(DMA_CHx_READ_ADDR_OFFSET(1))(dma_base_a1)
-	li	t1,	4
+	li	t1,	CUR_SHA_SIZE_W
 	sw	t1,	(DMA_CHx_TRANS_COUNT_OFFSET(1))(dma_base_a1)
 	sw	t0,	(DMA_CHx_CTRL_TRIG_OFFSET(1))(dma_base_a1) // hack hack hack
 
