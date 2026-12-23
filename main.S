@@ -1634,17 +1634,19 @@ vrici_frob_j:
 vrici_frob_0:
 	// se morji: CUR_PATN_SEZVATI(x)	(CUR_PATN_SEZVATI_OFFSET + 4 * x)
 	//           CUR_PATN_JUDRI(x)	(CUR_PATN_JUDRI_OFFSET + 4 * x)
+	#define	sezvati_t0,	t0
 	sh2add	t0,	vrc_s0,	zgitci_a4
 
 	lw	t1,	(CUR_PATN_JUDRI_OFFSET)(t0)
-	lw	t0,	(CUR_PATN_SEZVATI_OFFSET)(t0)
+	lw	sezvati_t0,	(CUR_PATN_SEZVATI_OFFSET)(t0)
 
 	sh2add	t1,	t1,	datni_a5
-	add	t0,	t0,	t1
+	add	t0,	sezvati_t0,	t1
 
 	sw	x0,	(t0)
 
 	ret
+	#undef	sezvati_t0
 /* | [0x00][sign: 0bX] [rJudri: 0bXXX 0xXXXXX] */
 vrici_frob_jog:
 	#define	SIVNI_A5_RJUDRI_S	(3 + 5 * 4)
