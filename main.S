@@ -1630,6 +1630,8 @@ vrici_frob_j:
 
 /*
  * RUB ONE OUT
+ *
+ * metfo: sw	x0,	(SEZVATI + JUDRI + (a5 << 2))
  */
 vrici_frob_0:
 	// se morji: CUR_PATN_SEZVATI(x)	(CUR_PATN_SEZVATI_OFFSET + 4 * x)
