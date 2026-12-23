@@ -797,7 +797,7 @@ zgitci_frob_check_pio:
 	// ^ metfo fanmo
 	li	t1,	1
 	bgtu	t0,	t1,	zgitci_frob_c000_mv
-
+zgitci_frob_check_pio_cont:
 	#define	gpio_ctrl_j_t0	t0
 	// se morji:	IO_BANK0_GPIOx_CTRL(x)	0x004 + 0x008 * x
 	li	t1,	IO_BANK0_BASE
