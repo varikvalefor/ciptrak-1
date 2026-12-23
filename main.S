@@ -325,10 +325,10 @@ main_lupe_tcidu_lupe_co_barda:
 
 	lw	judri_t0,	(judri_j_a1)
 	lw	sezvati_t1,	(CUR_PATN_SEZVATI(0) - CUR_PATN_JUDRI(0))(judri_j_a1)
-main_lupe_tcidu_lupe_co_barda_post_svlw:
-	#define	cur_sectaipe_t5	t5
 	#define	datni_niho_j_t2	t2
 	add	datni_niho_j_t2,	judri_t0,	sezvati_t1
+main_lupe_tcidu_lupe_co_barda_post_svlw:
+	#define	cur_sectaipe_t5	t5
 	#define	datni_t3	t3
 	lw	datni_t3,	0(datni_niho_j_t2)	// zT9L5TrS.
 	lw	cur_sectaipe_t5,	(datni_cur_j_a2)
@@ -343,7 +343,7 @@ main_lupe_tcidu_lupe_co_barda_post_svlw:
 	/* DROP t[56] */
 
 	sw	x0,	(CUR_PATN_SEZVATI(0) - CUR_PATN_JUDRI(0))(judri_j_a1)
-	mv	sezvati_t1,	x0
+	mv	datni_niho_j_t2,	judri_t0
 	j	main_lupe_tcidu_lupe_co_barda_post_svlw
 main_lupe_tcidu_lupe_sivni0:
 	// se morji: CUR_ZGITCI_SIVNI(0)	(CUR_ZGITCI_SIVNI_OFFSET + x)
@@ -818,7 +818,8 @@ zgitci_frob_check_pio_gpio_post:
 	#define	dma_t0	t0
 	li	dma_t0,	DMA_BASE
 
-	sw	t1,	(DMA_CHx_WRITE_ADDR_OFFSET(2))(dma_t0)
+	li	t1,	PIO_BASE + PIO_INSTR_MEM0_OFFSET
+	sw	t1	(DMA_CHx_WRITE_ADDR_OFFSET(2))(dma_t0)
 
 	/* DROP t1 */
 
