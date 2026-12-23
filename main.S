@@ -809,7 +809,7 @@ zgitci_frob_check_pio_gpio_post:
 	#define	dma_t0	t0
 	li	dma_t0,	DMA_BASE
 
-	sw	t1,	(DMA_CHx_WRITE_ADDR_OFFSET(2))(dma_t0)
+	sw	?,	(DMA_CHx_WRITE_ADDR_OFFSET(2))(dma_t0)
 
 	/* DROP t1 */
 
