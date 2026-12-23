@@ -327,19 +327,19 @@ main_lupe_tcidu_lupe_co_barda:
 
 	lw	judri_t0,	(judri_j_a1)
 	lw	sezvati_t1,	(CUR_PATN_SEZVATI(0) - CUR_PATN_JUDRI(0))(judri_j_a1)
-	lw	cur_sectaipe_t5,	(datni_cur_j_a2)	// SxkjkPIw.  lw opt
+	li	t6,	FAMVLA	// SxkjkPIw.  lw opt
 	#define	datni_niho_j_t2	t2
 	add	datni_niho_j_t2,	judri_t0,	sezvati_t1
 main_lupe_tcidu_lupe_co_barda_post_svlw:
 	#define	cur_sectaipe_t5	t5
 	#define	datni_t3	t3
 	lw	datni_t3,	0(datni_niho_j_t2)	// zT9L5TrS.
-	// lw	cur_sectaipe_t5,	(datni_cur_j_a2)	// mv SxkjkPIw
+	lw	cur_sectaipe_t5,	(datni_cur_j_a2)
 	beqz	datni_t3,	main_lupe_tcidu_lupe_ld_cur_fanmo
 
 	beq	cur_sectaipe_t5,	datni_t3,	main_lupe_tcidu_lupe_ld_cur
 
-	li	t6,	FAMVLA
+	// li	t6,	FAMVLA	// mv SxkjkPIw
 	bne	cur_sectaipe_t5,	t6,	main_lupe_tcidu_lupe_sivni0
 	#undef	cur_sectaipe_t5
 
