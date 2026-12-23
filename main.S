@@ -795,6 +795,7 @@ zgitci_frob_check_pio:
 	bclri	t0,	a0,	4*4
 	addi	t0,	t0,	-1
 	li	t1,	1
+	// ^ metfo fanmo
 	bgtu	t0,	t1,	zgitci_frob_c000_mv
 
 	#define	gpio_ctrl_j_t0	t0
