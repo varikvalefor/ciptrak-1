@@ -811,7 +811,7 @@ zgitci_frob_check_pio_cont:
 	sw	t2,	(IO_BANK0_GPIOx_CTRL(0))(gpio_ctrl_j_t0)
 	#undef	gpio_ctrl_j_t0
 
-	/* DROP t[01] */
+	/* DROP t[0] */
 zgitci_frob_check_pio_gpio_post:
 	#define	dma_t0	t0
 	li	dma_t0,	DMA_BASE
