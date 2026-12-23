@@ -1661,6 +1661,7 @@ vrici_frob_jog:
 	#define	sign_t1	t1
 	bexti	sign_t1,	datni_a5,	SIVNI_SIGN_BIT
 	bclri	datni_a5,	datni_a5,	SIVNI_SIGN_BIT
+	#undef	SIVNI_SIGN_BIT
 
 	/*
 	 * metfo: swi	SEZVATI (+/-) datni_a5,	(SEZVATI_J)
@@ -1676,7 +1677,6 @@ vrici_frob_jog:
 	#undef	sign_t1
 
 	ret
-	#undef	SIVNI_SIGN_BIT
 	#undef	SIVNI_A5_RJUDRI_S
 	#undef	ztx_j_t0
 // | TODO: .i xu mapti
