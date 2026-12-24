@@ -164,11 +164,13 @@ main_init_xosc:
 	#define	resetsClr_t2	t2
 
 .cipra_lupe:
-	lw	t1,	XOSC_STATUS_OFFSET(xosc_t0)
+	#define	xosc_status_t1	t1
+	lw	xosc_status_t1,	XOSC_STATUS_OFFSET(xosc_t0)
 	li	resetsClr_t2,	RESETS_BASE + RESETS_RESET_OFFSET + REG_ALIAS_CLR_BITS	// ObBNIcCd.  lw opt; main_init_periph
-	bexti	t1,	t1,	XOSC_STATUS_ENABLED_BIT
+	bexti	t1,	xosc_status_t1,	XOSC_STATUS_ENABLED_BIT
 	beqz	t1,	.cipra_lupe
 
+	#undef	xosc_status_t1
 	#undef	xosc_t0
 
 	/* DROP t[12] */
