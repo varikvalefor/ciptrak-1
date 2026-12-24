@@ -1724,6 +1724,7 @@ vrici_frob_denpaV:
 
 	ret
 	#undef	SIVNI_IDX_BIT_1
+	#undef	SIVNI_IDX_BIT_0
 	#undef	SIVNI_DATNI_S
 	#undef	SIVNI_DATNI_B
 /* ni'o la'o zoi. vrici_frob_denpaWfi .zoi. jai rinka lo nu denpa tu'a lo me'oi .interrupt. kei fo lo su'u rapli zukte pe'a la'o zoi. main_lupe .zoi. */
