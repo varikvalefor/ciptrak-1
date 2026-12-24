@@ -456,7 +456,7 @@ main_lupe_reset_denpa_cumki_je_ke_wfi_interlude:
 	#define	INS_CJ(x)	(0b101 << 13) | 0b01 << 0 | (BITS(x,5,1) << 2) | (BITS(x,1,3) << 3) | (BITS(x,7,1) << 6) | (BITS(x,6,1) << 7) | (BITS(x,10,1) << 8) | (BITS(x,8,2) << 9) | (BITS(x,4,1) << 11) | (BITS(x,11,1) << 12)
 
 	// | c.j	main_lupe_reset_denpa_prelupe
-	li	t1,	INS_CJ((2+(4+2)+4+4+4+4+2))
+	li	t1,	INS_CJ(2+(4+2)+4+4+4+4+2)
 	la	t2,	main_lupe_reset_denpa	// 4B
 	sh	t1,	0(t2)	// 4B
 	fence.i	// 4B
