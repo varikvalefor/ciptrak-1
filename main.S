@@ -450,6 +450,7 @@ main_lupe_reset_denpa:
 	/* DROP [at][0-7] */
 
 	// | ni'o srana la'o zoi. vrici_frob_denpaWfi .zoi.
+	// .i jinvi le du'u la'o zoi. c.nop .zoi. jai filri'a tu'a la'oi .wfi.
 	c.j	main_lupe_reset_denpa_prelupe	// 2B
 
 main_lupe_reset_denpa_cumki_je_ke_wfi_interlude:
