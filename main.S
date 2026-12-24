@@ -1721,13 +1721,11 @@ vrici_frob_denpaV:
 	ret
 /* ni'o la'o zoi. vrici_frob_denpaWfi .zoi. jai rinka lo nu denpa tu'a lo me'oi .interrupt. kei fo lo su'u rapli zukte pe'a la'o zoi. main_lupe .zoi. */
 vrici_frob_denpaWfi:
-	#define	INS_C_NOP	0x0001
 	li	t1,	INS_C_NOP
 	la	t0,	main_lupe_reset_denpa
 	sh	t1,	0(t0)
 	fence.i
 	ret
-	#undef	INS_C_NOP
 /* [0x00][0xXXXX][0bX][init: 0bX][val: 0bX][pin: 0bXXXXX] */
 /*
  * .i sa'u la'o zoi. vrici_frob_sio .zoi. jai rinka ga ce'o...
