@@ -1705,7 +1705,9 @@ vrici_frob_sivni:
 	ret
 /* | [0x00][idx: 0bXX][datni: 0bXX + 0xXXXXX] */
 vrici_frob_denpaV:
-	#define	SIVNI_IDX_BIT_0	(2 + 5 * 4)
+	#define	SIVNI_DATNI_B	0
+	#define	SIVNI_DATNI_S	(2 + 5 * 4)
+	#define	SIVNI_IDX_BIT_0	(SIVNI_DATNI_S + SIVNI_DATNI_B)
 	#define	SIVNI_IDX_BIT_1	(1 + SIVNI_IDX_BIT_0)
 	#define	zt_idx_t0	t0
 	srli	zt_idx_t0,	datni_a5,	SIVNI_IDX_BIT_0
@@ -1719,6 +1721,8 @@ vrici_frob_denpaV:
 	sw	datni_a5,	(CUR_DENPA_INST_OFFSET)(denpa_j_t0)
 
 	ret
+	#undef	SIVNI_DATNI_S
+	#undef	SIVNI_DATNI_B
 /* ni'o la'o zoi. vrici_frob_denpaWfi .zoi. jai rinka lo nu denpa tu'a lo me'oi .interrupt. kei fo lo su'u rapli zukte pe'a la'o zoi. main_lupe .zoi. */
 vrici_frob_denpaWfi:
 	li	t1,	INS_C_NOP
