@@ -1659,7 +1659,7 @@ vrici_frob_0:
 	sh2add	t0,	vrc_s0,	zgitci_a4	// .i filri'a lo nu facki lo du'u ma kau srana lo zgtici je cu namcu
 
 	lw	judri_t1	(CUR_PATN_JUDRI_OFFSET)(t0)
-	lw	sezvati_t0,	(CUR_PATN_SEZVATI_OFFSET)(t0)
+	lw	sezvati_t0	(CUR_PATN_SEZVATI_OFFSET)(t0)
 
 	sh2add	judri_t1,	judri_t1,	datni_a5
 	add	t0,	sezvati_t0,	judri_t1
