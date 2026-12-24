@@ -1654,7 +1654,7 @@ vrici_frob_j:
  * metfo: sw	x0,	(SEZVATI + JUDRI + (a5 << 2))
  */
 vrici_frob_0:
-	#define	sezvati_t0,	t0
+	#define	sezvati_t0	t0
 	#define	judri_t1,	t1
 	sh2add	t0,	vrc_s0,	zgitci_a4	// .i filri'a lo nu facki lo du'u ma kau srana lo zgtici je cu namcu
 
