@@ -322,8 +322,7 @@ main_lupe_tcidu:
 	#define	sezvati_t1	t1
 	li	ctr_a0,	-ZGITCI_NILZILCMI
 	addi	judri_j_a1,	vrc_s0,	CUR_PATN_JUDRI(0)	// .i jmina pe'a pu lo nu rapli pe'a
-	// | "
-	addi	datni_cur_j_a2,	vrc_s0,	CUR_ZGITCI0(0)
+	addi	datni_cur_j_a2,	vrc_s0,	CUR_ZGITCI0(0)	// "
 main_lupe_tcidu_lupe_co_barda:
 	/* DROP t[0-6] */
 
