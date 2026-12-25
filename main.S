@@ -819,7 +819,7 @@ zgitci_frob_check_pio:
 	// ^ metfo fanmo
 	li	t1,	1
 	bgtu	t0,	t1,	zgitci_frob_mv
-
+zgitci_frob_check_pio_cont:
 	#define	gpio_ctrl_j_t0	t0
 	// se morji:	IO_BANK0_GPIOx_CTRL(x)	0x004 + 0x008 * x
 	li	t1,	IO_BANK0_BASE
@@ -1746,7 +1746,8 @@ vrici_frob_sio_post_init:
 	/* DROP t[02456] */
 
 	#define	isClr_t2	t2
-	binvi	isClr_t2,	a5,	SIVNI_VALUE_BIT
+	bexti	t2,	a5,	SIVNI_VALUE_BIT
+	xori	isClr_t2,	t2,	1
 	sh3add	sio_j_t1,	sio_j_t1,	isClr_t2	// 8 = GPIO_OUT_CLR_OFFSET - GPIO_OUT_SET_OFFSET
 	#undef	isClr_t2
 
