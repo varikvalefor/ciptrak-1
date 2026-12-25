@@ -308,7 +308,7 @@ main_lupe_sha:
 
 	sw	x0,	CUR_SHA_EN(vrc_s0)
 
-	/* DROP [at][01234567] */
+	/* DROP [at][0-7] */
 
 main_lupe_tcidu:
 	/* ni'o la .varik. cu jinvi le du'u racli fa lo nu sruma lo du'u lo ro co'e cu srana lo zgitci */
