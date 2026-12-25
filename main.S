@@ -1332,6 +1332,10 @@ zgitci_frob_sutcmaci:
 	#define	slli_t0	t0
 	andi	slli_t0,	a2,	(1 << SIVNI_A2_SLLI_S) - 1
 
+	/*
+	 * metfo:	NIBARDA = popcnt	clip_a5
+	 *              2 ^ (8 * WSIZE) - NIBARDA = clz	clip_a5
+	 */
 	#define	bit_nibarda_a5	a5
 	BFEXTR(bit_nibarda_a5, a2, SIVNI_A2_BIT_NIBARDA_BIT, SIVNI_A2_BIT_NIBARDA_S)
 	addi	a5,	bit_nibarda_a5,	1	// .i mapti tu'a li no
