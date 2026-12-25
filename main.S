@@ -353,7 +353,7 @@ main_lupe_tcidu_lupe_co_barda_post_svlw:
 	j	main_lupe_tcidu_lupe_co_barda_post_svlw
 main_lupe_tcidu_lupe_sivni0:
 	// se morji: CUR_ZGITCI_SIVNI(0)	(CUR_ZGITCI_SIVNI_OFFSET + x)
-	// .i vimcu ki'u zo'e joi le su'u steci tu'a lo zgitci pe'a
+	// .i vimcu pe'a ki'u zo'e joi le su'u steci tu'a lo zgitci pe'a
 	// .i ku'i la .varik. na ba'e birti lo du'u xu kau mapti
 	#define	sivniP_t4	t4
 	#define	sivni_t4	t4
