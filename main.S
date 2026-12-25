@@ -364,7 +364,7 @@ main_lupe_tcidu_lupe_sivni0:
 	#undef	sivniP_t4
 main_lupe_tcidu_lupe_ld_cur:
 	#define	datni2_t4	t4
-	#define	PAGBU_N_CNINO(n)	((WSIZE * n)(datni_niho_j_t2))
+	#define	PAGBU_N_CNINO(n)	(WSIZE * n)(datni_niho_j_t2)
 	#define	PAGBU_N_CUR(n)	((WSIZE * n)(datni_cur_j_a2))
 	// lw	datni_t3,	PAGBU_N_CNINO(0)	// .i jinvi le du'u ronsa la'oi .zT9L5TrS.
 	lw	datni2_t4,	PAGBU_N_CNINO(1)
