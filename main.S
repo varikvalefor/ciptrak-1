@@ -400,7 +400,7 @@ main_lupe_incri:
 		sw	t3,	(CUR_INCRI_IDX(x))(vrc_s0);\
 		/* DROP t3 */\
 		sltu	lt_t1,	denpa_t1,	incri_t0;\
-		slli	t3,	lt_t1,	4;	/* 16; 4 * 4 */\
+		slli	t3,	lt_t1,	4;	/* 16; 4 * 4; WSIZE * ZGITCI_DATNI_SIZE_W */\
 		add	sezvati_t2,	sezvati_t2,	t3;\
 		/* DROP t3 */\
 		/* | .i zi'o kraga'igau pe'a ri'a tu'a lo nu dubjavmau */ \
