@@ -468,8 +468,8 @@ main_lupe_reset_denpa_cumki_je_ke_wfi_interlude:
 	j	main_lupe	// 2B
 
 // | ni'o denpa fi tu'a la'oi .XOSC.
-#define	xosc_t0	t0
 main_lupe_reset_denpa_prelupe:
+	#define	xosc_t0	t0
 	lhu	t2,	(2 + CUR_XOSC_SNIDU_OFFSET)(vrc_s0)
 	li	xosc_t0,	XOSC_BASE
 	addi	t2,	t2,	1	// underflow
