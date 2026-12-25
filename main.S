@@ -1723,7 +1723,7 @@ vrici_frob_denpaV:
 	sh2add	denpa_j_t0,	vrc_s0,	zt_idx_t0
 
 	sw	datni_a5,	(CUR_DENPA_INST_OFFSET)(denpa_j_t0)
-	
+
 	#undef	zt_idx_t0
 
 	ret
