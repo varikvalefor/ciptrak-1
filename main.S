@@ -1368,7 +1368,7 @@ zgitci_frob_sutcmaci:
 		\
 		bexti	piljiR,	a2,	dir_bit;\
 		slli	piljiR,	piljiR,	3;\
-		addi	piljiR,	piljiR,	-4;\
+		addi	piljiR,	piljiR,	-4;	/* .du li vo ja li ni'u vo */ \
 		mul	offsetR,	offsetR,	piljiR;\
 		add	destR,	cur_j_a1,	offsetR
 
