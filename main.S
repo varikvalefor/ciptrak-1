@@ -364,15 +364,17 @@ main_lupe_tcidu_lupe_sivni0:
 	#undef	sivniP_t4
 main_lupe_tcidu_lupe_ld_cur:
 	#define	datni2_t4	t4
-	// lw	datni_t3,	0(datni_niho_j_t2)	// .i jinvi le du'u ronsa la'oi .zT9L5TrS.
-	lw	datni2_t4,	4(datni_niho_j_t2)
+	#define	PAGBU_N_CNINO(n)	((4 * n)(datni_niho_j_t2))
+	// lw	datni_t3,	PAGBU_N_CNINO(0)	// .i jinvi le du'u ronsa la'oi .zT9L5TrS.
+	lw	datni2_t4,	PAGBU_N_CNINO(1)
 	sw	datni_t3,	0(datni_cur_j_a2)
 	sw	datni2_t4,	4(datni_cur_j_a2)
 
-	lw	datni_t3,	8(datni_niho_j_t2)
-	lw	datni2_t4,	0xC(datni_niho_j_t2)
+	lw	datni_t3,	PAGBU_N_CNINO(2)
+	lw	datni2_t4,	PAGBU_N_CNINO(3)
 	sw	datni_t3,	8(datni_cur_j_a2)
 	sw	datni2_t4,	0xC(datni_cur_j_a2)
+	#undef	PAGBU_N_CNINO
 main_lupe_tcidu_lupe_ld_cur_fanmo:
 	addi	judri_j_a1,	judri_j_a1,	CUR_PATN_JUDRI(1) - CUR_PATN_JUDRI(0)
 	addi	datni_cur_j_a2,	datni_cur_j_a2,	CUR_ZGITCI0(1) - CUR_ZGITCI0(0)
