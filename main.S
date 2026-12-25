@@ -1832,7 +1832,7 @@ vrici_frob_fnset_ciksi:
 	#undef	ctrl_j_t0
 
 	/* DROP t[01] */
-
+vrici_frob_fnset_rapliP:
 	bexti	t0,	a5,	SIVNI_A5_REL_BIT
 	beqz	t0,	vrici_frob_fnset_fanmo	// TODO: .i xu la'oi .8af940e813a6a924f061a0e72ea5f5ea809358a5. mapti
 
