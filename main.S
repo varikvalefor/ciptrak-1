@@ -377,6 +377,7 @@ main_lupe_tcidu_lupe_ld_cur:
 	sw	datni2_t4,	PAGBU_N_CUR(3)
 	#undef	PAGBU_N_CUR
 	#undef	PAGBU_N_CNINO
+	#undef	datni_t3
 
 	/* DROP t[34] */
 main_lupe_tcidu_lupe_ld_cur_fanmo:
@@ -384,7 +385,6 @@ main_lupe_tcidu_lupe_ld_cur_fanmo:
 	addi	datni_cur_j_a2,	datni_cur_j_a2,	CUR_ZGITCI0(1) - CUR_ZGITCI0(0)
 	bnez	ctr_a0,	main_lupe_tcidu_lupe_co_barda
 
-	#undef	datni_t3
 	#undef	datni_niho_j_t2
 
 main_lupe_incri:
