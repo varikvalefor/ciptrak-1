@@ -1779,7 +1779,7 @@ vrici_frob_sio:
 	// se morji:	IO_BANK0_GPIOx_CTRL(x)	0x004 + 0x008 * x
 	li	t2,	IO_BANK0_BASE
 	sh3add	gpio_j_t2,	t2,	pin_t0	// 8 = 1<<3
-	li	t5,	IO_BANK0_GPIO_CTRL_FUNCSEL_SIO_0	// SIO fn
+	li	t5,	IO_BANK0_GPIO_CTRL_FUNCSEL_SIO_0
 	sw	t5,	(IO_BANK0_GPIOx_CTRL(0))(gpio_j_t2)
 	#undef	gpio_j_t2
 	#undef	pin_t0
