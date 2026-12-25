@@ -321,6 +321,7 @@ main_lupe_tcidu:
 	#define	judri_t0	t0
 	#define	sezvati_t1	t1
 	li	ctr_a0,	-ZGITCI_NILZILCMI
+	// | .i jmina pe'a pu lo nu rapli pe'a
 	addi	judri_j_a1,	vrc_s0,	CUR_PATN_JUDRI(0)
 	addi	datni_cur_j_a2,	vrc_s0,	CUR_ZGITCI0(0)
 main_lupe_tcidu_lupe_co_barda:
