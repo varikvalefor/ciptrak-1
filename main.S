@@ -1837,7 +1837,7 @@ vrici_frob_fnset:
 	/* DROP t0 */
 
 	srli	a5,	a5,	SIVNI_A5_PINx_BIT(1)
-	j	0b	// 4B
+	j	0b
 vrici_frob_fnset_fanmo:
 	/* DROP t2 */
 	ret
