@@ -650,7 +650,7 @@ zgitci_frob_check_2:
 	// | (a0 `elem` [2,3])?
 	addi	t0,	a0,	-2
 	li	t1,	1
-	bgeu	t0,	t1,	zgitci_frob_c000_mv
+	bgeu	t0,	t1,	zgitci_frob_mv
 
 	#define	SIVNI_A1_SID_BIT	0
 	#define	SIVNI_A1_SID_S	(4 * 3)
@@ -809,7 +809,7 @@ zgitci_frob_check_pio:
 	addi	t0,	t0,	-1
 	// ^ metfo fanmo
 	li	t1,	1
-	bgtu	t0,	t1,	zgitci_frob_c000_mv
+	bgtu	t0,	t1,	zgitci_frob_mv
 zgitci_frob_check_pio_cont:
 	#define	gpio_ctrl_j_t0	t0
 	// se morji:	IO_BANK0_GPIOx_CTRL(x)	0x004 + 0x008 * x
@@ -862,7 +862,7 @@ zgitci_frob_check_pio_gpio_post:
  *
  * [?: 0xXXX 0bXXX][j: 0bX][ctr: 0xXXXX]
  */
-zgitci_frob_c000_mv:
+zgitci_frob_mv:
 	#define	patn_a1	a1
 	#define	sezvati_a2	a2
 	li	t0,	0xC0000001
