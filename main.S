@@ -362,6 +362,8 @@ main_lupe_tcidu_lupe_sivni0:
 	sw	x0,	(sivni_t4)
 	#undef	sivni_t4
 	#undef	sivniP_t4
+
+	/* DROP t4 */
 main_lupe_tcidu_lupe_ld_cur:
 	#define	datni2_t4	t4
 	#define	PAGBU_N_CNINO(n)	(WSIZE * n)(datni_niho_j_t2)
