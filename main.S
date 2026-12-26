@@ -90,6 +90,7 @@ cur: .word	-1, \
 
 // | .i ma nilzilcmi lo'i ro co'e ja zgitci pe la'oi .CIPTRAK.
 #define	ZGITCI_NILZILCMI	4
+// | ni'o se baitni lo me'oi .word.  .i jinvi le du'u filri'a lo nu ciksi fo lo jai frili
 #define	WSIZE	4
 #define	ZGITCI_DATNI_SIZE_W	4
 // ^ .i xu lo me'oi .undef. co'e cu mapti
