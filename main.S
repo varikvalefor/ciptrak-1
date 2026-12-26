@@ -88,6 +88,7 @@ cur: .word	-1, \
 	/* ^ .i la .varik. cu zu'edji tu'a lo nu tarmi be lo me zo sivni datni cu jai steci lo porsi klesi */ \
 	0,	0,	0,	0	/* ZGITCI TEMCI */
 
+// | .i ma nilzilcmi lo'i ro co'e ja zgitci pe la'oi .CIPTRAK.
 #define	ZGITCI_NILZILCMI	4
 #define	WSIZE	4
 #define	ZGITCI_DATNI_SIZE_W	4
