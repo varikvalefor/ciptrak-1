@@ -92,6 +92,7 @@ cur: .word	-1, \
 #define	ZGITCI_NILZILCMI	4
 // | ni'o se baitni lo me'oi .word.  .i jinvi le du'u filri'a lo nu ciksi fo lo jai frili
 #define	WSIZE	4
+// | ni'o ni me'oi .word. barda fa lo datni pe lo zgitci ge'u poi ke'a jai .indika zo'e je lo du'u co'e ja ctaipe ma kau
 #define	ZGITCI_DATNI_SIZE_W	4
 // ^ .i xu lo me'oi .undef. co'e cu mapti
 
