@@ -1372,6 +1372,7 @@ zgitci_frob_sutcmaci:
 	#undef	vrcX_a0
 	#undef	judri_t4
 	#undef	sezvati_t5
+	// ^ TODO: .i xu frili cumki fa tu'a lo nu lo su'o co'e cu bitmu le me'oi .lw. pagbu je le me'oi .add. pagbu
 
 	/* DROP a0 t[245] */
 
