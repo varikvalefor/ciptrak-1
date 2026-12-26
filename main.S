@@ -1373,6 +1373,7 @@ zgitci_frob_sutcmaci:
 	#undef	judri_t4
 	#undef	sezvati_t5
 	// ^ TODO: .i xu frili cumki fa tu'a lo nu lo su'o co'e cu bitmu le me'oi .lw. pagbu je le me'oi .add. pagbu
+	//         .i xu frili fa tu'a zoi zoi. srli	a3,	a3,	SIVNI_A3_NIBARDA_BIT .zoi.
 
 	/* DROP a0 t[245] */
 
