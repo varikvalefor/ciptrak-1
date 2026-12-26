@@ -1331,6 +1331,7 @@ zgitci_frob_sutcmaci:
 	la	t1,	.s_ops
 	sh2add	t0,	t1,	sectaipe_t0
 	lw	t1,	0(t0)
+	//
 	la	t0,	.sumji_lupe_op
 	sw	t1,	0(t0)
 	fence.i
