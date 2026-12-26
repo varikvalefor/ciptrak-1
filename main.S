@@ -1334,6 +1334,7 @@ zgitci_frob_sutcmaci:
 	//
 	la	t0,	.sumji_lupe_op
 	sw	t1,	0(t0)
+	//
 	fence.i
 
 	/* DROP t[01] */
