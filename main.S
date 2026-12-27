@@ -244,8 +244,6 @@ main_init_mtvec:
 
 	/* DROP t0 */
 
-	// TODO
-
 main_lupe_pre:
 	/*
 	 * ni'o la .varik. cu kajde fi zo'e joi le su'u vo'a jinvi le du'u so'i da poi ke'a porsi zo'u la'oi .s0. jai sarcu tu'a da
