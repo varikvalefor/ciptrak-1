@@ -1879,9 +1879,16 @@ trapvec:
 	// TODO: .i ma mapti lo me'oi .interrupt.
 	//       * .i la .varik. cu jinvi le du'u mapti fa lo nu retsku pe'a fi lo me'oi .DMA. minji va'o zo'e
 	// TODO: .i xu frica
-	addi	sp,	sp,	1 * WSIZE
+	addi	sp,	sp,	2 * WSIZE
 	sw	s0,	(0 * WSIZE)(sp)
+	sw	s1,	(1 * WSIZE)(sp)
+
+	csrr	s0,	MCAUSE
+	bexti	s1,	s0,	MCAUSE_INTERRUPT_BIT
+	beqz	s1,	trapvec_post_interrupt
+trapvec_post_interrupt:
 trapvec_fanmo:
+	lw	s1,	(1 * WSIZE)(sp)
 	lw	s0,	(0 * WSIZE)(sp)
 	addi	sp,	sp,	1 * WSIZE
 	mret
