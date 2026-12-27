@@ -1877,6 +1877,7 @@ vrici_frob_fnset_fanmo:
 trapvec:
 	// TODO: .i ma mapti lo me'oi .exception.
 	// TODO: .i ma mapti lo me'oi .interrupt.
+	//       * .i la .varik. cu jinvi le du'u mapti fa lo nu retsku pe'a fi lo me'oi .DMA. minji va'o zo'e
 	// TODO: .i xu frica
 trapvec_fanmo:
 	mret
