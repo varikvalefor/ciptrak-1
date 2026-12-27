@@ -1881,9 +1881,7 @@ trapvec:
 	// TODO: .i xu frica
 	addi	sp,	sp,	1 * WSIZE
 	sw	s0,	(0 * WSIZE)(sp)
-	mv	s0,	t0
 trapvec_fanmo:
-	mv	t0,	s0
 	lw	s0,	(0 * WSIZE)(sp)
 	addi	sp,	sp,	1 * WSIZE
 	mret
