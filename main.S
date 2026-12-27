@@ -1878,5 +1878,5 @@ trapvec:
 	// TODO: .i ma mapti lo me'oi .exception.
 	// TODO: .i ma mapti lo me'oi .interrupt.
 	// TODO: .i xu frica
-
+trapvec_fanmo:
 	mret
