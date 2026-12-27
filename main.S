@@ -1890,7 +1890,7 @@ trapvec:
 	csrr	s0,	MSIP
 	bexti	s1,	s0,	MIP_MSIP_BIT
 	bne	s1,	?
-	bexti	s1,	s0,	MIP_MTP_BIT
+	bexti	s1,	s0,	MIP_MTIP_BIT
 	bne	s1,	?
 	bexti	s1,	s0,	MIP_MEIP_BIT
 	bne	s1,	?
