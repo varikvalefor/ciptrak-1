@@ -520,8 +520,6 @@ zgitci_frob:
  *
  * ?
  *
- * ?
- *
  */
 zgitci_frob_1_pwm:
 	li	t0,	1
