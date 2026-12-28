@@ -473,7 +473,7 @@ main_lupe_reset_denpa_cumki_je_ke_wfi_interlude:
 	sh	t1,	0(t2)	// 4B
 	fence.i	// 4B
 	wfi	// 4B
-	j	main_lupe	// 2B
+	c.j	main_lupe	// 2B
 
 // | ni'o denpa fi tu'a la'oi .XOSC.
 main_lupe_reset_denpa_prelupe:
