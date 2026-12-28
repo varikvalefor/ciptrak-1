@@ -475,6 +475,8 @@ main_lupe_reset_denpa_cumki_je_ke_wfi_interlude:
 	wfi	// 4B
 	c.j	main_lupe	// 2B
 
+	/* DROP t[12] */
+
 // | ni'o denpa fi tu'a la'oi .XOSC.
 main_lupe_reset_denpa_prelupe:
 	#define	xosc_t0	t0
