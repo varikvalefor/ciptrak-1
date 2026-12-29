@@ -1141,6 +1141,7 @@ zgitci_frob_deaf_bixygau:
 zgitci_frob_deaf_bixygau_fanmo:
 	ret
 	#undef	A1_SIVNI_REMOI_BIT
+	#undef	A1_SIVNI_FLASH_BIT
 
 /*
  * SET SIVNI
