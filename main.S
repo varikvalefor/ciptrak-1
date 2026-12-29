@@ -1265,6 +1265,8 @@ zgitci_frob_sw:
 	#undef	judri_a1
 	#undef	data_a2
 
+	// | TODO: ni'o xu mapti fa lo nu co'e ja sruma lo du'u na datnyvau li no
+	// .i la .varik. na kanpe lo nu zukte tu'a la'o zoi. zgitci_frob_sw .zoi. va'o tu'a li no
 	beqz	a3,	zgitci_frob_sw_post
 	mv	a5,	a3
 	jal	vrici_frob
