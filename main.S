@@ -1143,6 +1143,7 @@ zgitci_frob_deaf_bixygau_fanmo:
 	#undef	A1_SIVNI_REMOI_BIT
 	#undef	A1_SIVNI_FLASH_BIT
 	#undef	A1_SIVNI_JUDRIP_S
+	#undef	A1_SIVNI_JUDRIP_BIT
 
 /*
  * SET SIVNI
