@@ -919,8 +919,8 @@ zgitci_frob_mv:
 	addi	sp,	sp,	-(2 * WSIZE)	// 5P2V2ym7 + BcDSLCtQ
 
 	add	t0,	sezvati_a2,	patn_a1
-	#define	ZT_DATNI(n)	(WSIZE * n)(t0)
-	lw	a0,	ZT_DATNI(0)
+	#define	ZT_DATNI_T0(n)	(WSIZE * n)(t0)
+	lw	a0,	ZT_DATNI_T0(0)
 	#undef	sezvati_a2
 	#undef	patn_a1
 
@@ -929,10 +929,10 @@ zgitci_frob_mv:
 	li	famvla_t1,	FAMVLA
 	beq	a0,	famvla_t1,	.selidne
 .frob_cont:
-	lw	a1,	ZT_DATNI(1)
-	lw	a2,	ZT_DATNI(2)
-	lw	a3,	ZT_DATNI(3)
-	#undef	ZT_DATNI
+	lw	a1,	ZT_DATNI_T0(1)
+	lw	a2,	ZT_DATNI_T0(2)
+	lw	a3,	ZT_DATNI_T0(3)
+	#undef	ZT_DATNI_T0
 
 	/* DROP t0 */
 
