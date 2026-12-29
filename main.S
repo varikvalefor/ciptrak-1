@@ -934,6 +934,8 @@ zgitci_frob_mv:
 	lw	a3,	ZT_DATNI(3)
 	#undef	ZT_DATNI
 
+	/* DROP t0 */
+
 	// pt. deux
 	// .i muvgau pe'a ki'u zo'e joi le su'u jinvi le du'u na sarcu fa lo nu rejgau pe'a va'o tu'a lo fanmo be lo porsi
 	sw	szx_j_a5,	WSIZE(sp)	// BcDSLCtQ.
