@@ -962,6 +962,7 @@ zgitci_frob_mv:
 	#undef	famvla_t1
 
 	mul	cnino_sezvati_t0,	sezvati_t0,	t1
+	#undef	sezvati_t0
 
 	/* DROP t1 */
 
