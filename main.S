@@ -942,7 +942,7 @@ zgitci_frob_mv:
 	jal	zgitci_frob
 
 	lw	ra,	0(sp)	// NdICeQJh.  lw opt
-	lw	szx_j_a5,	4(sp)
+	lw	szx_j_a5,	WSIZE(sp)
 .selidne:
 
 	#define	sezvati_t0	t0
