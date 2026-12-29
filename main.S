@@ -863,6 +863,7 @@ zgitci_frob_check_pio_gpio_post:
 zgitci_frob_mv:
 	#define	patn_a1	a1
 	#define	sezvati_a2	a2
+	#define	SIVNI_A3_J_BIT	4 * 4
 	li	t0,	0xC0000001
 	bne	a0,	t0,	zgitci_frob_sutra
 
@@ -910,7 +911,6 @@ zgitci_frob_mv:
 
 	/* DROP t[01] */
 
-	#define	SIVNI_A3_J_BIT	4 * 4
 	bexti	t0,	a3,	SIVNI_A3_J_BIT
 	beqz	t0,	.fanmo
 .frob:
