@@ -1052,9 +1052,8 @@ zgitci_frob_c000_denpa:
 	jal	vrici_frob
 	// .i jinvi le du'u la'oi .sw. na jai sarcu kei fo zo'e joi le du'u la'oi .vrici_frob. na jai rinka tu'a la'oi .a3.
 	mv	a5,	a3
-	jal	vrici_frob
+	j	vrici_frob
 
-	ret
 /*
  * XOSC BIXYGAU PE'A
  *
