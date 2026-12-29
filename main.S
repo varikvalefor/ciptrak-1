@@ -932,12 +932,12 @@ zgitci_frob_mv:
 	// pt. deux
 	// .i muvgau pe'a ki'u zo'e joi le su'u jinvi le du'u na sarcu fa lo nu rejgau pe'a va'o tu'a lo fanmo be lo porsi
 	sw	szx_j_a5,	4(sp)	// BcDSLCtQ.
-
 	sw	ra,	0(sp)	// 5P2V2ym7.
+
 	jal	zgitci_frob
 
-	lw	szx_j_a5,	4(sp)
 	lw	ra,	0(sp)	// NdICeQJh.  lw opt
+	lw	szx_j_a5,	4(sp)
 .selidne:
 
 	#define	sezvati_t0	t0
