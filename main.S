@@ -965,6 +965,7 @@ zgitci_frob_mv:
 	addi	sp,	sp,	2 * WSIZE
 .fanmo:
 	ret
+	#undef	SIVNI_A3_J_BIT
 
 /*
  * SUTRA
