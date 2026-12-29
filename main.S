@@ -961,7 +961,7 @@ zgitci_frob_mv:
 	sltu	t1,	sezvati_t0,	famvla_t1
 	#undef	famvla_t1
 
-	mul	cnino_sezvati_t0,	cnino_sezvati_t0,	t1
+	mul	cnino_sezvati_t0,	sezvati_t0,	t1
 
 	/* DROP t1 */
 
