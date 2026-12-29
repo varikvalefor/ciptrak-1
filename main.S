@@ -1140,6 +1140,7 @@ zgitci_frob_deaf_bixygau:
 	sw	a3,	4(judri0_t0)
 zgitci_frob_deaf_bixygau_fanmo:
 	ret
+	#undef	A1_SIVNI_REMOI_BIT
 
 /*
  * SET SIVNI
