@@ -878,6 +878,7 @@ zgitci_frob_mv:
 
 	#define	ctr_t2	t2
 	// | metfo: andi	ctr_t2,	a3,	0xFFFF
+	//   SE MORJI: .i la'oi .ctr. bitni le tenfa be li re bei le pilji be li vo bei li vo
 	zext.h	ctr_t2,	a3
 .cont_cnino_ctr:
 	// .i rinka lo nu binxo pe'a fa lo me'oi .note. fe lo mleca be fi tu'a lo namcu co su'u rapli
