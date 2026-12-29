@@ -919,7 +919,8 @@ zgitci_frob_mv:
 	addi	sp,	sp,	-8	// 5P2V2ym7 + BcDSLCtQ
 
 	add	t0,	sezvati_a2,	patn_a1
-	lw	a0,	0x0(t0)
+	#define	ZT_DATNI(n)	(WSIZE * n)(t0)
+	lw	a0,	ZT_DATNI(0)
 	#undef	sezvati_a2
 	#undef	patn_a1
 
@@ -928,9 +929,10 @@ zgitci_frob_mv:
 	li	famvla_t1,	FAMVLA
 	beq	a0,	famvla_t1,	.selidne
 .frob_cont:
-	lw	a1,	0x4(t0)
-	lw	a2,	0x8(t0)
-	lw	a3,	0xC(t0)
+	lw	a1,	ZT_DATNI(1)
+	lw	a2,	ZT_DATNI(2)
+	lw	a3,	ZT_DATNI(3)
+	#undef	ZT_DATNI
 
 	// pt. deux
 	// .i muvgau pe'a ki'u zo'e joi le su'u jinvi le du'u na sarcu fa lo nu rejgau pe'a va'o tu'a lo fanmo be lo porsi
