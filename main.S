@@ -1251,8 +1251,15 @@ zgitci_frob_sw:
 	#undef	data_a2
 
 	beqz	a3,	zgitci_frob_sw_post
+
+	addi	sp,	sp,	(1 * WSIZE)
+	sw	ra,	0(sp)
+
 	mv	a5,	a3
 	jal	vrici_frob
+
+	lw	ra,	0(sp)
+	addi	sp,	sp,	-(1 * WSIZE)
 zgitci_frob_sw_post:
 	ret
 
