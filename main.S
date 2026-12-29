@@ -1025,7 +1025,7 @@ zgitci_frob_sutra_fanmo:
 	lw	ra,	0(sp)
 	lw	s2,	4(sp)
 	lw	s3,	8(sp)
-	addi	sp,	sp,	(3*4)
+	addi	sp,	sp,	(3*WSIZE)
 	ret
 
 /*
