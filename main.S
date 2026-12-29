@@ -916,7 +916,7 @@ zgitci_frob_mv:
 .frob:
 	// If my calculations are correct, when this baby hits 88 miles per hour, you're going to see some serious shit.
 
-	addi	sp,	sp,	-8	// 5P2V2ym7 + BcDSLCtQ
+	addi	sp,	sp,	-(2 * WSIZE)	// 5P2V2ym7 + BcDSLCtQ
 
 	add	t0,	sezvati_a2,	patn_a1
 	#define	ZT_DATNI(n)	(WSIZE * n)(t0)
@@ -962,7 +962,7 @@ zgitci_frob_mv:
 	// .i la .varik. cu jinvi le du'u na mapti fa lo nu bixygau pe'a lo judri namcu kei kei fo zo'e joi le su'u vo'a jinvi le du'u lo fanmo be lo me'oi .pattern. cu jai rinka lo nu rapli pe'a
 
 	// lw	ra,	0(sp)	// mv NdICeQJh
-	addi	sp,	sp,	8
+	addi	sp,	sp,	2 * WSIZE
 .fanmo:
 	ret
 
