@@ -1245,6 +1245,7 @@ zgitci_frob_slurp:
 	sw	t1,	(DMA_CHx_CTRL_TRIG_OFFSET(0) - DMA_CHx_READ_ADDR_OFFSET(0))(dma_read_j_t0)
 
 	ret
+	#undef	A2_SIVNI_NIBARDA_BIT
 
 /*
  * SW
