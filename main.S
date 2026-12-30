@@ -416,7 +416,7 @@ main_lupe_incri:
 		add	sezvati_t2,	sezvati_t2,	t3;\
 		/* DROP t3 */\
 		/* | .i zi'o kraga'igau pe'a ri'a tu'a lo nu dubjavmau */\
-		/* .i jinvi le du'u rinka lo nu rapli pe'a fa lo pu'u denpa ce'o cu zengau pe'a */ \
+		/* .i jinvi le du'u rinka lo nu rapli pe'a fa lo pu'u denpa ce'o cu zengau pe'a */\
 		binvi	lt_t1,	lt_t1,	0	/* ...NOT! */;\
 		mul	incri_t0,	incri_t0,	lt_t1;\
 		\
