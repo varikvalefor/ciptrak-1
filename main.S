@@ -1005,6 +1005,7 @@ zgitci_frob_sutra:
 	mv	judri_s2,	a1
 	zext.h	t0,	a2	// nibarda
 	sh2add	max_s3,	judri_s2,	t0
+	/* DROP t0 */
 zgitci_frob_sutra_lupe:
 	/* DROP t[0-7] */
 
