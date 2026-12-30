@@ -1021,6 +1021,8 @@ zgitci_frob_sutra_lupe:
 	jal	zgitci_frob
 
 	blt	judri_s2,	max_s3,	zgitci_frob_sutra_lupe
+
+	#undef	judri_s2
 zgitci_frob_sutra_post:
 	bexti	t0,	a1,	SIVNI_A1_JOG_BIT
 	beqz	t0,	zgitci_frob_sutra_fanmo
