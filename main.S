@@ -1004,6 +1004,7 @@ zgitci_frob_sutra:
 	#define	judri_s2	s2
 	mv	judri_s2,	a1
 	zext.h	t0,	a2	// nibarda
+	slli	t0,	t0,	4	// 16; 4 * 4; ZGITCI_NILZILCMI * ZGITCI_DATNI_SIZE_W
 	sh2add	max_s3,	judri_s2,	t0
 	/* DROP t0 */
 zgitci_frob_sutra_lupe:
@@ -1012,7 +1013,7 @@ zgitci_frob_sutra_lupe:
 	/* TODO: .i xu cadga fa tu'a la'oi .FAMVLA. */
 
 	lw	t0,	(judri_s2)
-	addi	judri_s2,	judri_s2,	4	// TODO: .i xu lo me'oi .SEZVATI. cu zmadu fi le ka ce'u mapti  .i ji'a na jinvi le du'u li vo mapti
+	addi	judri_s2,	judri_s2,	ZGITCI_NILZILCMI * ZGITCI_DATNI_SIZE_W	// TODO: .i xu lo me'oi .SEZVATI. cu zmadu fi le ka ce'u mapti
 
 	lw	a0,	0x0(t0)
 	lw	a1,	0x4(t0)
