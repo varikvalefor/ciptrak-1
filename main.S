@@ -574,7 +574,7 @@ zgitci_frob_1_pwm_div_slilu:
 	#define	sivni_j_t1	t1
 	#define	div0_t4	t4
 
-	// se morji: CUR_ZGITCI_SIVNI(x)	(CUR_ZGITCI_SIVNI_OFFSET + 4 * x)
+	// se morji: CUR_ZGITCI_SIVNI(x)	(CUR_ZGITCI_SIVNI_OFFSET + WSIZE * x)
 	sh2add	sivni_j_t1,	vrc_s0,	zgitci_a4
 	lw	t2,	(CUR_ZGITCI_SIVNI_OFFSET)(sivni_j_t1)
 
