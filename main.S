@@ -1246,6 +1246,7 @@ zgitci_frob_slurp:
 
 	ret
 	#undef	A2_SIVNI_NIBARDA_BIT
+	#undef	A2_SIVNI_NIBARDA_S
 
 /*
  * SW
