@@ -376,7 +376,7 @@ main_lupe_tcidu_lupe_ld_cur:
 	#define	PAGBU_N_CUR(n)	(WSIZE * n)(datni_cur_j_a2)
 	// lw	datni_t3,	PAGBU_N_CNINO(0)	// .i jinvi le du'u ronsa la'oi .zT9L5TrS.
 	lw	datni2_t4,	PAGBU_N_CNINO(1)
-	sw	datni_t3,	PAGBU_N_CUR(0)	// TODO: .i jinvi le du'u tolmapti ni'i zo'e joi le su'u rinka lo nu datnyvau li no jenai lo jai .indika be tu'a lo zgitci
+	sw	datni_t3,	PAGBU_N_CUR(0)
 	sw	datni2_t4,	PAGBU_N_CUR(1)
 
 	lw	datni_t3,	PAGBU_N_CNINO(2)
