@@ -1501,7 +1501,7 @@ zgitci_frob_handoff:
 	addi	t0,	t0,	2
 	bne	t0,	a0,	zgitci_frob_dma_sync
 
-	addi	sp,	sp,	-4
+	addi	sp,	sp,	-WSIZE
 	sw	ra,	0(sp)
 
 	jalr	a3
