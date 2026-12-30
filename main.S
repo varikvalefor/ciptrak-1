@@ -346,7 +346,7 @@ main_lupe_tcidu_lupe_co_barda_post_svlw:
 
 	beq	cur_sectaipe_t5,	datni_t3,	main_lupe_tcidu_lupe_ld_cur
 
-	li	t6,	FAMVLA
+	li	t6,	FAMVLA	// TODO: .i xu cadga fa lo nu muvgau pe'a fi le rapli pe'a pagbu  .i jinvi le du'u zmadu fi le ka ce'u jai zilsutra... kei kei jenai ku'i le ka frili fa lo nu jimpe fi ce'u
 	bne	cur_sectaipe_t5,	t6,	main_lupe_tcidu_lupe_sivni0
 	#undef	cur_sectaipe_t5
 
@@ -415,8 +415,8 @@ main_lupe_incri:
 		slli	t3,	lt_t1,	4;	/* 16; 4 * 4; WSIZE * ZGITCI_DATNI_SIZE_W */\
 		add	sezvati_t2,	sezvati_t2,	t3;\
 		/* DROP t3 */\
-		/* | .i zi'o kraga'igau pe'a ri'a tu'a lo nu dubjavmau */ \
-		/* .i jinvi le du'u rinka lo nu rapli pe'a fa lo pu'u denpa ce'o cu zengau pe'a */ \
+		/* | .i zi'o kraga'igau pe'a ri'a tu'a lo nu dubjavmau */\
+		/* .i jinvi le du'u rinka lo nu rapli pe'a fa lo pu'u denpa ce'o cu zengau pe'a */\
 		binvi	lt_t1,	lt_t1,	0	/* ...NOT! */;\
 		mul	incri_t0,	incri_t0,	lt_t1;\
 		\
@@ -539,6 +539,7 @@ zgitci_frob_1_pwm_gpioctrl:
 	li	t0,	IO_BANK0_BASE // + 4 "
 	slli	t1,	pwm_slice_a5,	(1 + 3) // 8 * PIN = 16 * PWM
 	add	gpio_ctrl_j_t0,	t0,	t1
+
 	li	t1,	IO_BANK0_GPIO_CTRL_FUNCSEL_PWM_A_0
 	sw	t1,	(IO_BANK0_GPIOx_CTRL(0))(gpio_ctrl_j_t0)
 	#undef	gpio_ctrl_j_t0
@@ -573,7 +574,7 @@ zgitci_frob_1_pwm_div_slilu:
 	#define	sivni_j_t1	t1
 	#define	div0_t4	t4
 
-	// se morji: CUR_ZGITCI_SIVNI(x)	(CUR_ZGITCI_SIVNI_OFFSET + 4 * x)
+	// se morji: CUR_ZGITCI_SIVNI(x)	(CUR_ZGITCI_SIVNI_OFFSET + WSIZE * x)
 	sh2add	sivni_j_t1,	vrc_s0,	zgitci_a4
 	lw	t2,	(CUR_ZGITCI_SIVNI_OFFSET)(sivni_j_t1)
 
@@ -1225,7 +1226,8 @@ zgitci_frob_slurp:
 	BFEXTR(dma_idx_t1, a3, A2_SIVNI_DMA_BIT, A2_SIVNI_DMA_S)
 	li	t0,	DMA_BASE
 	// se morji: DMA_CHx_READ_ADDR_OFFSET(x)	0x000 + 0x40 * x
-	slli	t1,	dma_idx_t1,	6	// * 64 = * 0x40
+	//           1 << 6 = 0x40
+	slli	t1,	dma_idx_t1,	6
 	add	dma_read_j_t0,	t0,	t1
 	#undef	dma_idx_t1
 
@@ -1240,11 +1242,16 @@ zgitci_frob_slurp:
 	BFEXTR(t1, a3, A2_SIVNI_NIBARDA_BIT, A2_SIVNI_NIBARDA_S)
 	sw	t1,	(DMA_CHx_TRANS_COUNT_OFFSET(0) - DMA_CHx_READ_ADDR_OFFSET(0))(dma_read_j_t0)
 
-	#define	DMA_CTRL_DATA_SIZE_WORD	(0x2 << 2)
+	#define	DMA_CTRL_DATA_SIZE_WORD	(0x2 << DMA_CHx_CTRL_TRIG_DATA_SIZE_BIT)
 	li	t1,	1 | DMA_CTRL_DATA_SIZE_WORD
 	sw	t1,	(DMA_CHx_CTRL_TRIG_OFFSET(0) - DMA_CHx_READ_ADDR_OFFSET(0))(dma_read_j_t0)
+	#undef	DMA_CTRL_DATA_SIZE_WORD
 
 	ret
+	#undef	A2_SIVNI_NIBARDA_BIT
+	#undef	A2_SIVNI_NIBARDA_S
+	#undef	A2_SIVNI_DMA_BIT
+	#undef	A2_SIVNI_DMA_S
 
 /*
  * SW
@@ -1501,13 +1508,13 @@ zgitci_frob_handoff:
 	addi	t0,	t0,	2
 	bne	t0,	a0,	zgitci_frob_dma_sync
 
-	addi	sp,	sp,	-4
+	addi	sp,	sp,	-WSIZE
 	sw	ra,	0(sp)
 
 	jalr	a3
 
 	lw	ra,	0(sp)
-	addi	sp,	sp,	4
+	addi	sp,	sp,	WSIZE
 
 	ret
 
@@ -1576,7 +1583,7 @@ zgitci_frob_dma_sync:
 	addi	trcnt_mode_t0,	x0,	0xF
 .p2align 2	// p300 DS
 .trans_count_post_0xF:
-	slli	trans_count_out_a1,	trcnt_mode_t0,	28	// DMA TRANS_COUNT MODE
+	slli	trans_count_out_a1,	trcnt_mode_t0,	DMA_CHx_TRANS_COUNT_MODE_BIT
 	#undef	trcnt_mode_t0
 	/* DROP t0 */
 
