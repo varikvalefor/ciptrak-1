@@ -1507,7 +1507,7 @@ zgitci_frob_handoff:
 	jalr	a3
 
 	lw	ra,	0(sp)
-	addi	sp,	sp,	4
+	addi	sp,	sp,	WSIZE
 
 	ret
 
