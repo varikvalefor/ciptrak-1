@@ -332,11 +332,11 @@ main_lupe_tcidu_lupe_co_barda:
 
 	#define	famvla_t6	t6
 
-	// addi	ctr_a0,	ctr_a0,	1	// mv oe9WcM1Q
+	// addi	ctr_a0,	ctr_a0,	1	// mv yL4R56an
 
 	lw	judri_t0,	(judri_j_a1)
 	lw	sezvati_t1,	(CUR_PATN_SEZVATI(0) - CUR_PATN_JUDRI(0))(judri_j_a1)
-	addi	ctr_a0,	ctr_a0,	1	// oe9WcM1Q.  lw opt
+	addi	ctr_a0,	ctr_a0,	1	// yL4R56an.  lw opt
 	#define	datni_niho_j_t2	t2
 	add	datni_niho_j_t2,	judri_t0,	sezvati_t1
 main_lupe_tcidu_lupe_co_barda_post_svlw:
