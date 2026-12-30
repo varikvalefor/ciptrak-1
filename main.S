@@ -346,7 +346,7 @@ main_lupe_tcidu_lupe_co_barda_post_svlw:
 
 	beq	cur_sectaipe_t5,	datni_t3,	main_lupe_tcidu_lupe_ld_cur
 
-	li	t6,	FAMVLA
+	li	t6,	FAMVLA	// TODO: .i xu cadga fa lo nu muvgau pe'a fi le rapli pe'a pagbu  .i jinvi le du'u zmadu fi le ka ce'u jai zilsutra... kei kei jenai ku'i le ka frili fa lo nu jimpe fi ce'u
 	bne	cur_sectaipe_t5,	t6,	main_lupe_tcidu_lupe_sivni0
 	#undef	cur_sectaipe_t5
 
