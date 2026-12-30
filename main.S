@@ -1033,6 +1033,7 @@ zgitci_frob_sutra_fanmo:
 	lw	s3,	(2 * WSIZE)(sp)
 	addi	sp,	sp,	(3 * WSIZE)
 	ret
+	#undef	SIVNI_A1_JOG_BIT
 
 /*
  * DENPA BIXYGAU PE'A
