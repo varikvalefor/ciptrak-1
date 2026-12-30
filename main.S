@@ -1576,7 +1576,7 @@ zgitci_frob_dma_sync:
 	addi	trcnt_mode_t0,	x0,	0xF
 .p2align 2	// p300 DS
 .trans_count_post_0xF:
-	slli	trans_count_out_a1,	trcnt_mode_t0,	DMA_CHx_TRANS_COUNT_MODE_BIT	// DMA TRANS_COUNT MODE
+	slli	trans_count_out_a1,	trcnt_mode_t0,	DMA_CHx_TRANS_COUNT_MODE_BIT
 	#undef	trcnt_mode_t0
 	/* DROP t0 */
 
