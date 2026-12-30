@@ -341,7 +341,7 @@ main_lupe_tcidu_lupe_co_barda_post_svlw:
 	#define	cur_sectaipe_t5	t5
 	#define	datni_t3	t3
 	lw	datni_t3,	(WSIZE * 0)(datni_niho_j_t2)	// zT9L5TrS.
-	lw	cur_sectaipe_t5,	(datni_cur_j_a2)
+	lw	cur_sectaipe_t5,	(WSIZE * 0)(datni_cur_j_a2)
 	beqz	datni_t3,	main_lupe_tcidu_lupe_ld_cur_fanmo
 
 	beq	cur_sectaipe_t5,	datni_t3,	main_lupe_tcidu_lupe_ld_cur
@@ -361,7 +361,9 @@ main_lupe_tcidu_lupe_sivni0:
 	// .i ku'i la .varik. na ba'e birti lo du'u xu kau mapti
 	#define	sivniP_t4	t4
 	#define	sivni_t4	t4
-	addi	sivniP_t4,	ctr_a0,	(CUR_ZGITCI_SIVNI_OFFSET + 3)	// .i indika tu'a zoi zoi. ctr_a0 = 4 - CUR_ZGITCI .zoi.  .i la'oi .Maxima. jai .indika tu'a zoi zoi. (CUR_ZGITCI_SIVNI_OFFSET + 4) - (4 - x) = CUR_ZGITCI_SIVNI_OFFSET + x .zoi.  .i morji le du'u la'o zoi. ctr_a0 .zoi. vasru pe'a li ni'u ci ca le pa moi
+	// | .i indika tu'a zoi zoi. ctr_a0 = 4 - CUR_ZGITCI .zoi.  .i la'oi .Maxima. jai .indika tu'a zoi zoi. (CUR_ZGITCI_SIVNI_OFFSET + 4) - (4 - x) = CUR_ZGITCI_SIVNI_OFFSET + x .zoi.
+	// .i morji le du'u la'o zoi. ctr_a0 .zoi. vasru pe'a li ni'u ci ca le pa moi
+	addi	sivniP_t4,	ctr_a0,	(CUR_ZGITCI_SIVNI_OFFSET + 3)
 	sh2add	sivni_t4,	vrc_s0,	sivniP_t4
 	sw	x0,	(sivni_t4)
 	#undef	sivni_t4
@@ -374,7 +376,7 @@ main_lupe_tcidu_lupe_ld_cur:
 	#define	PAGBU_N_CUR(n)	(WSIZE * n)(datni_cur_j_a2)
 	// lw	datni_t3,	PAGBU_N_CNINO(0)	// .i jinvi le du'u ronsa la'oi .zT9L5TrS.
 	lw	datni2_t4,	PAGBU_N_CNINO(1)
-	sw	datni_t3,	PAGBU_N_CUR(0)
+	sw	datni_t3,	PAGBU_N_CUR(0)	// TODO: .i jinvi le du'u tolmapti ni'i zo'e joi le su'u rinka lo nu datnyvau li no jenai lo jai .indika be tu'a lo zgitci
 	sw	datni2_t4,	PAGBU_N_CUR(1)
 
 	lw	datni_t3,	PAGBU_N_CNINO(2)
@@ -466,12 +468,14 @@ main_lupe_reset_denpa:
 
 main_lupe_reset_denpa_cumki_je_ke_wfi_interlude:
 	// | c.j	main_lupe_reset_denpa_prelupe
-	li	t1,	INS_C_J(2+(4+2)+4+4+4+4+2)
+	li	t1,	INS_C_J(2+(4+2)+4+4+4+4+2)	// (4+2)B
 	la	t2,	main_lupe_reset_denpa	// 4B
 	sh	t1,	0(t2)	// 4B
 	fence.i	// 4B
 	wfi	// 4B
-	j	main_lupe	// 2B
+	c.j	main_lupe	// 2B
+
+	/* DROP t[12] */
 
 // | ni'o denpa fi tu'a la'oi .XOSC.
 main_lupe_reset_denpa_prelupe:
@@ -811,17 +815,16 @@ zgitci_frob_check_pio_cont:
 	li	t1,	IO_BANK0_BASE
 	sh3add	gpio_ctrl_j_t0,	t1,	zgitci_a4	// DROP t1
 	BFEXTR(t1, a2, SIVNI_A2_PIOIDX_BIT, SIVNI_A2_PIOIDX_S)
-	addi	t1,	t1,	6	// p590 DS; pio0 = 6
-	sw	t1,	(IO_BANK0_GPIOx_CTRL(0))(gpio_ctrl_j_t0)
+	addi	t2,	t1,	6	// p590 DS; pio0 = 6
+	sw	t2,	(IO_BANK0_GPIOx_CTRL(0))(gpio_ctrl_j_t0)
 	#undef	gpio_ctrl_j_t0
 
-	/* DROP t[01] */
+	/* DROP t[0] */
 zgitci_frob_check_pio_gpio_post:
 	#define	dma_t0	t0
 	li	dma_t0,	DMA_BASE
 
-	BFEXTR(t2, a2, SIVNI_A2_PIOIDX_BIT, SIVNI_A2_PIOIDX_S)
-	slli	t2,	t2,	20	// 0x00100000 = PIOx_BASE(1) - PIOx_BASE(0)
+	slli	t2,	t1,	20	// 0x00100000 = PIOx_BASE(1) - PIOx_BASE(0)
 	li	t1,	PIOx_BASE(0) + PIO_INSTR_MEMx_OFFSET(0)
 	add	t1,	t2,	t1
 	sw	t1,	(DMA_CHx_WRITE_ADDR_OFFSET(2))(dma_t0)
@@ -860,6 +863,7 @@ zgitci_frob_check_pio_gpio_post:
 zgitci_frob_mv:
 	#define	patn_a1	a1
 	#define	sezvati_a2	a2
+	#define	SIVNI_A3_J_BIT	4 * 4
 	li	t0,	0xC0000001
 	bne	a0,	t0,	zgitci_frob_sutra
 
@@ -874,6 +878,7 @@ zgitci_frob_mv:
 
 	#define	ctr_t2	t2
 	// | metfo: andi	ctr_t2,	a3,	0xFFFF
+	//   SE MORJI: .i la'oi .ctr. bitni le tenfa be li re bei le pilji be li vo bei li vo
 	zext.h	ctr_t2,	a3
 .cont_cnino_ctr:
 	// .i rinka lo nu binxo pe'a fa lo me'oi .note. fe lo mleca be fi tu'a lo namcu co su'u rapli
@@ -907,17 +912,16 @@ zgitci_frob_mv:
 
 	/* DROP t[01] */
 
-	#define	SIVNI_A3_J_BIT	4 * 4
 	bexti	t0,	a3,	SIVNI_A3_J_BIT
 	beqz	t0,	.fanmo
 .frob:
 	// If my calculations are correct, when this baby hits 88 miles per hour, you're going to see some serious shit.
 
-	addi	sp,	sp,	-8	// 5P2V2ym7 + BcDSLCtQ
-	sw	ra,	0(sp)	// 5P2V2ym7.
+	addi	sp,	sp,	-(2 * WSIZE)	// 5P2V2ym7 + BcDSLCtQ
 
 	add	t0,	sezvati_a2,	patn_a1
-	lw	a0,	0x0(t0)
+	#define	ZT_DATNI_T0(n)	(WSIZE * n)(t0)
+	lw	a0,	ZT_DATNI_T0(0)
 	#undef	sezvati_a2
 	#undef	patn_a1
 
@@ -926,19 +930,23 @@ zgitci_frob_mv:
 	li	famvla_t1,	FAMVLA
 	beq	a0,	famvla_t1,	.selidne
 .frob_cont:
-	lw	a1,	0x4(t0)
-	lw	a2,	0x8(t0)
-	lw	a3,	0xC(t0)
+	lw	a1,	ZT_DATNI_T0(1)
+	lw	a2,	ZT_DATNI_T0(2)
+	lw	a3,	ZT_DATNI_T0(3)
+	#undef	ZT_DATNI_T0
+
+	/* DROP t0 */
 
 	// pt. deux
 	// .i muvgau pe'a ki'u zo'e joi le su'u jinvi le du'u na sarcu fa lo nu rejgau pe'a va'o tu'a lo fanmo be lo porsi
-	sw	szx_j_a5,	4(sp)	// BcDSLCtQ.
+	sw	szx_j_a5,	WSIZE(sp)	// BcDSLCtQ.
+	sw	ra,	0(sp)	// 5P2V2ym7.
 
 	jal	zgitci_frob
 
-	lw	szx_j_a5,	4(sp)
-.selidne:
 	lw	ra,	0(sp)	// NdICeQJh.  lw opt
+	lw	szx_j_a5,	WSIZE(sp)
+.selidne:
 
 	#define	sezvati_t0	t0
 	#define	cnino_sezvati_t0	t0
@@ -946,7 +954,8 @@ zgitci_frob_mv:
 	sltu	t1,	sezvati_t0,	famvla_t1
 	#undef	famvla_t1
 
-	mul	cnino_sezvati_t0,	cnino_sezvati_t0,	t1
+	mul	cnino_sezvati_t0,	sezvati_t0,	t1
+	#undef	sezvati_t0
 
 	/* DROP t1 */
 
@@ -956,9 +965,10 @@ zgitci_frob_mv:
 	// .i la .varik. cu jinvi le du'u na mapti fa lo nu bixygau pe'a lo judri namcu kei kei fo zo'e joi le su'u vo'a jinvi le du'u lo fanmo be lo me'oi .pattern. cu jai rinka lo nu rapli pe'a
 
 	// lw	ra,	0(sp)	// mv NdICeQJh
-	addi	sp,	sp,	8
+	addi	sp,	sp,	2 * WSIZE
 .fanmo:
 	ret
+	#undef	SIVNI_A3_J_BIT
 
 /*
  * SUTRA
@@ -1021,7 +1031,7 @@ zgitci_frob_sutra_fanmo:
 	lw	ra,	0(sp)
 	lw	s2,	4(sp)
 	lw	s3,	8(sp)
-	addi	sp,	sp,	(3*4)
+	addi	sp,	sp,	(3*WSIZE)
 	ret
 
 /*
@@ -1052,9 +1062,8 @@ zgitci_frob_c000_denpa:
 	jal	vrici_frob
 	// .i jinvi le du'u la'oi .sw. na jai sarcu kei fo zo'e joi le du'u la'oi .vrici_frob. na jai rinka tu'a la'oi .a3.
 	mv	a5,	a3
-	jal	vrici_frob
+	j	vrici_frob
 
-	ret
 /*
  * XOSC BIXYGAU PE'A
  *
@@ -1131,6 +1140,10 @@ zgitci_frob_deaf_bixygau:
 	sw	a3,	4(judri0_t0)
 zgitci_frob_deaf_bixygau_fanmo:
 	ret
+	#undef	A1_SIVNI_REMOI_BIT
+	#undef	A1_SIVNI_FLASH_BIT
+	#undef	A1_SIVNI_JUDRIP_S
+	#undef	A1_SIVNI_JUDRIP_BIT
 
 /*
  * SET SIVNI
@@ -1250,6 +1263,8 @@ zgitci_frob_sw:
 	#undef	judri_a1
 	#undef	data_a2
 
+	// | TODO: ni'o xu mapti fa lo nu co'e ja sruma lo du'u na datnyvau li no
+	// .i la .varik. na kanpe lo nu zukte tu'a la'o zoi. zgitci_frob_sw .zoi. va'o tu'a li no
 	beqz	a3,	zgitci_frob_sw_post
 
 	mv	a5,	a3
