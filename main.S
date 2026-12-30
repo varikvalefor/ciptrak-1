@@ -995,7 +995,7 @@ zgitci_frob_sutra:
 	addi	t0,	t0,	1	// 0xC0000002
 	bne	a0,	t0,	zgitci_frob_c000_denpa
 
-	addi	sp,	sp,	-(3*4)
+	addi	sp,	sp,	-(3*WSIZE)
 	sw	ra,	0(sp)
 	sw	s2,	4(sp)
 	sw	s3,	8(sp)
