@@ -539,6 +539,7 @@ zgitci_frob_1_pwm_gpioctrl:
 	li	t0,	IO_BANK0_BASE // + 4 "
 	slli	t1,	pwm_slice_a5,	(1 + 3) // 8 * PIN = 16 * PWM
 	add	gpio_ctrl_j_t0,	t0,	t1
+
 	li	t1,	IO_BANK0_GPIO_CTRL_FUNCSEL_PWM_A_0
 	sw	t1,	(IO_BANK0_GPIOx_CTRL(0))(gpio_ctrl_j_t0)
 	#undef	gpio_ctrl_j_t0
