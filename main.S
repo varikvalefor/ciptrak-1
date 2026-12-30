@@ -998,7 +998,7 @@ zgitci_frob_sutra:
 	addi	sp,	sp,	-(3 * WSIZE)
 	sw	ra,	0(sp)
 	sw	s2,	WSIZE(sp)
-	sw	s3,	8(sp)
+	sw	s3,	(2 * WSIZE)(sp)
 
 	#define	max_s3	s3
 	#define	judri_s2	s2
