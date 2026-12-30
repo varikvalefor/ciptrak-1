@@ -995,23 +995,24 @@ zgitci_frob_sutra:
 	addi	t0,	t0,	1	// 0xC0000002
 	bne	a0,	t0,	zgitci_frob_c000_denpa
 
-	addi	sp,	sp,	-(3*4)
+	addi	sp,	sp,	-(3 * WSIZE)
 	sw	ra,	0(sp)
-	sw	s2,	4(sp)
-	sw	s3,	8(sp)
+	sw	s2,	WSIZE(sp)
+	sw	s3,	(2 * WSIZE)(sp)
 
 	#define	max_s3	s3
 	#define	judri_s2	s2
 	mv	judri_s2,	a1
-	zext.h	t0,	a2
+	zext.h	t0,	a2	// nibarda
 	sh2add	max_s3,	judri_s2,	t0
+	/* DROP t0 */
 zgitci_frob_sutra_lupe:
 	/* DROP t[0-7] */
 
 	/* TODO: .i xu cadga fa tu'a la'oi .FAMVLA. */
 
 	lw	t0,	(judri_s2)
-	addi	judri_s2,	judri_s2,	4
+	addi	judri_s2,	judri_s2,	4	// TODO: .i xu lo me'oi .SEZVATI. cu zmadu fi le ka ce'u mapti  .i ji'a na jinvi le du'u li vo mapti
 
 	lw	a0,	0x0(t0)
 	lw	a1,	0x4(t0)
@@ -1020,6 +1021,9 @@ zgitci_frob_sutra_lupe:
 	jal	zgitci_frob
 
 	blt	judri_s2,	max_s3,	zgitci_frob_sutra_lupe
+
+	#undef	judri_s2
+	#undef	max_s3
 zgitci_frob_sutra_post:
 	bexti	t0,	a1,	SIVNI_A1_JOG_BIT
 	beqz	t0,	zgitci_frob_sutra_fanmo
@@ -1029,10 +1033,11 @@ zgitci_frob_sutra_rejgau:
 	sw	judri_s2,	(CUR_PATN_SEZVATI_OFFSET)(t0)
 zgitci_frob_sutra_fanmo:
 	lw	ra,	0(sp)
-	lw	s2,	4(sp)
-	lw	s3,	8(sp)
-	addi	sp,	sp,	(3*WSIZE)
+	lw	s2,	WSIZE(sp)
+	lw	s3,	(2 * WSIZE)(sp)
+	addi	sp,	sp,	(3 * WSIZE)
 	ret
+	#undef	SIVNI_A1_JOG_BIT
 
 /*
  * DENPA BIXYGAU PE'A
