@@ -1029,7 +1029,7 @@ zgitci_frob_sutra_rejgau:
 	sw	judri_s2,	(CUR_PATN_SEZVATI_OFFSET)(t0)
 zgitci_frob_sutra_fanmo:
 	lw	ra,	0(sp)
-	lw	s2,	4(sp)
+	lw	s2,	WSIZE(sp)
 	lw	s3,	8(sp)
 	addi	sp,	sp,	(3*WSIZE)
 	ret
