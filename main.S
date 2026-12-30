@@ -1023,7 +1023,6 @@ zgitci_frob_sutra_lupe:
 
 	blt	judri_s2,	max_s3,	zgitci_frob_sutra_lupe
 
-	#undef	judri_s2
 	#undef	max_s3
 zgitci_frob_sutra_post:
 	bexti	t0,	a1,	SIVNI_A1_JOG_BIT
@@ -1032,6 +1031,7 @@ zgitci_frob_sutra_rejgau:
 	// se morji: CUR_PATN_SEZVATI(x)	(CUR_PATN_SEZVATI_OFFSET + 4 * x)
 	sh2add	t0,	vrc_s0,	zgitci_a4
 	sw	judri_s2,	(CUR_PATN_SEZVATI_OFFSET)(t0)
+	#undef	judri_s2
 zgitci_frob_sutra_fanmo:
 	lw	ra,	0(sp)
 	lw	s2,	WSIZE(sp)
