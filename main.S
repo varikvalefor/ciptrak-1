@@ -348,7 +348,7 @@ main_lupe_tcidu_lupe_co_barda_post_svlw:
 
 	beq	cur_sectaipe_t5,	datni_t3,	main_lupe_tcidu_lupe_ld_cur
 
-	// li	t6,	FAMVLA	// mv SxkjkPIw
+	// li	famvla_t6,	FAMVLA	// mv SxkjkPIw
 	bne	cur_sectaipe_t5,	famvla_t6,	main_lupe_tcidu_lupe_sivni0
 	#undef	cur_sectaipe_t5
 	#undef	famvla_t6
