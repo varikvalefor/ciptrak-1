@@ -330,8 +330,6 @@ main_lupe_tcidu:
 main_lupe_tcidu_lupe_co_barda:
 	/* DROP t[0-6] */
 
-	#define	famvla_t6	t6
-
 	// addi	ctr_a0,	ctr_a0,	1	// mv yL4R56an
 
 	lw	judri_t0,	(judri_j_a1)
@@ -348,6 +346,7 @@ main_lupe_tcidu_lupe_co_barda_post_svlw:
 
 	beq	cur_sectaipe_t5,	datni_t3,	main_lupe_tcidu_lupe_ld_cur
 
+	#define	famvla_t6	t6
 	li	famvla_t6,	FAMVLA
 	bne	cur_sectaipe_t5,	famvla_t6,	main_lupe_tcidu_lupe_sivni0
 	#undef	cur_sectaipe_t5
