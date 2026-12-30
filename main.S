@@ -1243,6 +1243,7 @@ zgitci_frob_slurp:
 	#define	DMA_CTRL_DATA_SIZE_WORD	(0x2 << DMA_CHx_CTRL_TRIG_DATA_SIZE_BIT)
 	li	t1,	1 | DMA_CTRL_DATA_SIZE_WORD
 	sw	t1,	(DMA_CHx_CTRL_TRIG_OFFSET(0) - DMA_CHx_READ_ADDR_OFFSET(0))(dma_read_j_t0)
+	#undef	DMA_CTRL_DATA_SIZE_WORD
 
 	ret
 	#undef	A2_SIVNI_NIBARDA_BIT
