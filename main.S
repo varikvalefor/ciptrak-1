@@ -1571,7 +1571,7 @@ zgitci_frob_dma_sync:
 	#define	trcnt_mode_t0	t0
 	andi	t0,	a3,	BITMASKL_I(SIVNI_A3_TRCNT_MODE_S)
 	addi	t1,	x0,	0x2
-	bne	t0,	t1,	.trans_count_post_0xF
+	bge	t0,	t1,	.trans_count_post_0xF
 	/* DROP t1 */
 	addi	trcnt_mode_t0,	x0,	0xF
 .p2align 2	// p300 DS
