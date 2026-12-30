@@ -1030,7 +1030,7 @@ zgitci_frob_sutra_rejgau:
 zgitci_frob_sutra_fanmo:
 	lw	ra,	0(sp)
 	lw	s2,	WSIZE(sp)
-	lw	s3,	8(sp)
+	lw	s3,	(2 * WSIZE)(sp)
 	addi	sp,	sp,	(3*WSIZE)
 	ret
 
