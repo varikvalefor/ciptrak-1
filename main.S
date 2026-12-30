@@ -1011,7 +1011,7 @@ zgitci_frob_sutra_lupe:
 	/* TODO: .i xu cadga fa tu'a la'oi .FAMVLA. */
 
 	lw	t0,	(judri_s2)
-	addi	judri_s2,	judri_s2,	4
+	addi	judri_s2,	judri_s2,	4	// TODO: .i xu lo me'oi .SEZVATI. cu zmadu fi le ka ce'u mapti
 
 	lw	a0,	0x0(t0)
 	lw	a1,	0x4(t0)
