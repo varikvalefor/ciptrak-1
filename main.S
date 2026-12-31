@@ -149,7 +149,7 @@ main_init:
 main_init_oe:
 	// .i curmi tu'a lo dikca
 	// .i la .varik. cu morji jinvi le du'u mapti lo vo me'oi .PWM. minji  .i la .varik. cu kanpe lo nu lo dubjavme'a be li ci cu traji le ka zukte tu'a lo me'oi .PWM. minji je ke meirmoi be ce'u
-	#define	PWMPIN(x)	(1<<(x * 2))
+	#define	PWMPIN(x)	(1 << (x * 2))
 	li	t0,	SIO_BASE
 	li	t1,	PWMPIN(0) | PWMPIN(1) | PWMPIN(2) | PWMPIN(3)
 	sw	t1,	GPIO_OE_SET_OFFSET(t0)
@@ -213,7 +213,7 @@ main_init_gpio:
 	#define	PAD_NILZILCMI	32
 	li	gpio_cfg_t1,	1 << PADS_BANK0_ISO_BIT
 	li	gpio_cur_j_t0,	(PADS_BANK0_BASE + PADS_BANK0_GPIOx_OFFSET(0) + REG_ALIAS_CLR_BITS)
-	addi	gpio_max_t2,	gpio_cur_j_t0,	PADSIZE * PAD_NILZILCMI - PADSIZE
+	addi	gpio_max_t2,	gpio_cur_j_t0,	PADSIZE * (PAD_NILZILCMI - 1)
 .lupe:
 	sw	gpio_cfg_t1,	0(gpio_cur_j_t0)
 	addi	gpio_cur_j_t0,	gpio_cur_j_t0,	PADSIZE
@@ -338,11 +338,12 @@ main_lupe_tcidu_lupe_co_barda:
 	lw	sezvati_t1,	(CUR_PATN_SEZVATI(0) - CUR_PATN_JUDRI(0))(judri_j_a1)
 	addi	ctr_a0,	ctr_a0,	1	// yL4R56an.  lw opt
 	#define	datni_niho_j_t2	t2
+	#define	PAGBU_N_CNINO_T2(n)	(WSIZE * n)(datni_niho_j_t2)
 	add	datni_niho_j_t2,	judri_t0,	sezvati_t1
 main_lupe_tcidu_lupe_co_barda_post_svlw:
 	#define	cur_sectaipe_t5	t5
 	#define	datni_t3	t3
-	lw	datni_t3,	(WSIZE * 0)(datni_niho_j_t2)	// zT9L5TrS.
+	lw	datni_t3,	PAGBU_N_CNINO_T2(0)	// zT9L5TrS.
 	lw	cur_sectaipe_t5,	(WSIZE * 0)(datni_cur_j_a2)
 	beqz	datni_t3,	main_lupe_tcidu_lupe_ld_cur_fanmo
 
@@ -373,19 +374,18 @@ main_lupe_tcidu_lupe_sivni0:
 	/* DROP t4 */
 main_lupe_tcidu_lupe_ld_cur:
 	#define	datni2_t4	t4
-	#define	PAGBU_N_CNINO(n)	(WSIZE * n)(datni_niho_j_t2)
-	#define	PAGBU_N_CUR(n)	(WSIZE * n)(datni_cur_j_a2)
-	// lw	datni_t3,	PAGBU_N_CNINO(0)	// .i jinvi le du'u ronsa la'oi .zT9L5TrS.
-	lw	datni2_t4,	PAGBU_N_CNINO(1)
-	sw	datni_t3,	PAGBU_N_CUR(0)
-	sw	datni2_t4,	PAGBU_N_CUR(1)
+	#define	PAGBU_N_CUR_A2(n)	(WSIZE * n)(datni_cur_j_a2)
+	// lw	datni_t3,	PAGBU_N_CNINO_T2(0)	// .i jinvi le du'u ronsa la'oi .zT9L5TrS.
+	lw	datni2_t4,	PAGBU_N_CNINO_T2(1)
+	sw	datni_t3,	PAGBU_N_CUR_A2(0)
+	sw	datni2_t4,	PAGBU_N_CUR_A2(1)
 
-	lw	datni_t3,	PAGBU_N_CNINO(2)
-	lw	datni2_t4,	PAGBU_N_CNINO(3)
-	sw	datni_t3,	PAGBU_N_CUR(2)
-	sw	datni2_t4,	PAGBU_N_CUR(3)
-	#undef	PAGBU_N_CUR
-	#undef	PAGBU_N_CNINO
+	lw	datni_t3,	PAGBU_N_CNINO_T2(2)
+	lw	datni2_t4,	PAGBU_N_CNINO_T2(3)
+	sw	datni_t3,	PAGBU_N_CUR_A2(2)
+	sw	datni2_t4,	PAGBU_N_CUR_A2(3)
+	#undef	PAGBU_N_CUR_A2
+	#undef	PAGBU_N_CNINO_T2
 	#undef	datni_t3
 	#undef	datni_niho_j_t2
 
@@ -471,7 +471,7 @@ main_lupe_reset_denpa:
 
 main_lupe_reset_denpa_cumki_je_ke_wfi_interlude:
 	// | c.j	main_lupe_reset_denpa_prelupe
-	li	t1,	INS_C_J(2+(4+2)+4+4+4+4+2)	// (4+2)B
+	li	t1,	INS_C_J(2 + (4 + 2) + 4 + 4 + 4 + 4 + 2)	// (4+2)B
 	la	t2,	main_lupe_reset_denpa	// 4B
 	sh	t1,	0(t2)	// 4B
 	fence.i	// 4B
@@ -1706,6 +1706,9 @@ vrici_frob_0:
 	#undef	judri_t1
 	#undef	sezvati_t0
 /* | [0x00][sign: 0bX] [rJudri: 0bXXX 0xXXXXX] */
+/*
+ * metfo: sw	((SEZVATI) + ((sign << 2) - 1) * rJudri),	(SEZVATI)
+ */
 vrici_frob_jog:
 	#define	SIVNI_A5_RJUDRI_S	(3 + 5 * 4)
 	#define	SIVNI_SIGN_BIT	SIVNI_A5_RJUDRI_S
@@ -1728,7 +1731,7 @@ vrici_frob_jog:
 	addi	t1,	t1,	-1
 	mul	t1,	datni_a5,	t1	// s/add/sub/?
 	/* DROP a5 */
-	add	sezvati_t2,	sezvati_t2,	t1
+	sh2add	sezvati_t2,	sezvati_t2,	t1
 	sw	sezvati_t2,	(CUR_PATN_SEZVATI_OFFSET)(ztx_j_t0)
 	#undef	sezvati_t2
 	#undef	sign_t1
