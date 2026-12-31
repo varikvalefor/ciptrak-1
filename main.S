@@ -803,6 +803,7 @@ zgitci_frob_damri_cusku:
  * ?
  */
 zgitci_frob_check_pio:
+	#define	SIVNI_A2_NIBARDA_BIT	0
 	#define	SIVNI_A2_NIBARDA_S	(1 + 4)
 	#define	SIVNI_A2_PIOIDX_BIT	(4 + 1)
 	#define	SIVNI_A2_PIOIDX_S	2
