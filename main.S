@@ -93,6 +93,8 @@ cur: .word	-1, \
 #define	ZGITCI_NILZILCMI	4
 // | ni'o se baitni lo me'oi .word.  .i jinvi le du'u filri'a lo nu ciksi fo lo jai frili
 #define	WSIZE	4
+// | ni'o se baitni lo me'oi .halfword.  .i jinvi le du'u filri'a lo nu ciksi fo lo jai frili
+#define	HSIZE	2
 // | ni'o ni me'oi .word. barda fa lo datni pe lo zgitci ge'u poi ke'a jai .indika zo'e je lo du'u co'e ja ctaipe ma kau
 #define	ZGITCI_DATNI_SIZE_W	4
 // ^ .i xu lo me'oi .undef. co'e cu mapti
@@ -1193,7 +1195,7 @@ zgitci_frob_deaf_setsivni_i2:
 	bexti	t0,	a1,	A1_SIVNI_OFFSET_BIT_1
 	//
 	sh2add	t0,	vrc_s0,	t0
-	sw	a3,	(CUR_ZGITCI_SIVNI_OFFSET + 2)(t0)	// .i jinvi le du'u filri'a tu'a lo ci moi je lo vo moi
+	sw	a3,	(CUR_ZGITCI_SIVNI_OFFSET + HSIZE)(t0)	// .i jinvi le du'u filri'a tu'a lo ci moi je lo vo moi
 zgitci_frob_deaf_setsivni_fanmo:
 	ret
 
