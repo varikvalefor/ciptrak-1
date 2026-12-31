@@ -803,6 +803,7 @@ zgitci_frob_damri_cusku:
  * ?
  */
 zgitci_frob_check_pio:
+	// TODO: ni'o la .varik. cu tatpi  .i xu le me'oi .DMA. tadji cu jai rinka tu'a lo'i re me'oi .PIO. datnyvau lu'u jenai tu'a lo pa me'oi .PIO. datnyvau  .i la .varik. cu morji le du'u ro da poi ke'a me'oi .PIO. datnyvau zo'u na co'e ja ciksi tu'a lo barda pagbu be da
 	#define	SIVNI_A2_NIBARDA_BIT	0
 	#define	SIVNI_A2_NIBARDA_S	(1 + 4)
 	#define	SIVNI_A2_PIOIDX_BIT	SIVNI_A2_NIBARDA_BIT + SIVNI_A2_NIBARDA_S
