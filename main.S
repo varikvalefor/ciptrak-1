@@ -187,7 +187,7 @@ main_init_periph:
 
 	#define	resetBits_t1	t1
 	// li	resetsClr_t2,	RESETS_BASE + RESETS_RESET_OFFSET + REG_ALIAS_CLR_BITS	// mv ObBNIcCd
-	li	resetBits_t1,	(1 << RESETS_SHA256_BIT) | (1<<RESETS_DMA_BIT) | (1<<RESETS_PWM_BIT) | (1<<RESETS_PADS_BANK0_BIT) | (1<<RESETS_IO_BANK0_BIT)
+	li	resetBits_t1,	(1 << RESETS_SHA256_BIT) | (1 << RESETS_DMA_BIT) | (1<<RESETS_PWM_BIT) | (1<<RESETS_PADS_BANK0_BIT) | (1<<RESETS_IO_BANK0_BIT)
 	sw	resetBits_t1,	RESETS_RESET_OFFSET(resetsClr_t2)
 	#undef	resetsClr_t2
 
