@@ -805,7 +805,7 @@ zgitci_frob_damri_cusku:
 zgitci_frob_check_pio:
 	#define	SIVNI_A2_NIBARDA_BIT	0
 	#define	SIVNI_A2_NIBARDA_S	(1 + 4)
-	#define	SIVNI_A2_PIOIDX_BIT	(4 + 1)
+	#define	SIVNI_A2_PIOIDX_BIT	SIVNI_A2_NIBARDA_BIT + SIVNI_A2_NIBARDA_S
 	#define	SIVNI_A2_PIOIDX_S	2
 	/* a0 `elem` [0x00010001, 0x00010002]? */
 	// | metfo: addi	t0,	a0,	-0x00010001
