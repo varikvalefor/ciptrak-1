@@ -1067,9 +1067,16 @@ zgitci_frob_c000_denpa:
 
 	/* DROP t0 a1 */
 
+	addi	sp,	sp,	-WSIZE
+	sw	ra,	(sp)
+
 	// | TODO: .i xu lo su'o co'e cu zmadu fi le ka ce'u mapti
 	mv	a5,	a2
 	jal	vrici_frob
+
+	lw	ra,	(sp)
+	addi	sp,	sp,	WSIZE
+
 	// .i jinvi le du'u la'oi .sw. na jai sarcu kei fo zo'e joi le du'u la'oi .vrici_frob. na jai rinka tu'a la'oi .a3.
 	mv	a5,	a3
 	j	vrici_frob
