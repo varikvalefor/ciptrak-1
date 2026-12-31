@@ -1,1 +1,1 @@
-# ni'o jinvi le du'u zengau pe'a fi le ka ce'u jai zilsutra... je ku'i le ka ce'u barda
+# ni'o na bixygau pe'a  .i ku'i jinvi le du'u le citri cu jai filri'a fa lo nu jimpe lo du'u vo'a zukte ma kau
