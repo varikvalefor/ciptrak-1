@@ -1725,7 +1725,7 @@ vrici_frob_jog:
 	addi	t1,	t1,	-1
 	mul	t1,	datni_a5,	t1	// s/add/sub/?
 	/* DROP a5 */
-	add	sezvati_t2,	sezvati_t2,	t1
+	sh2add	sezvati_t2,	sezvati_t2,	t1
 	sw	sezvati_t2,	(CUR_PATN_SEZVATI_OFFSET)(ztx_j_t0)
 	#undef	sezvati_t2
 	#undef	sign_t1
