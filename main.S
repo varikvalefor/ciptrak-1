@@ -149,7 +149,7 @@ main_init:
 main_init_oe:
 	// .i curmi tu'a lo dikca
 	// .i la .varik. cu morji jinvi le du'u mapti lo vo me'oi .PWM. minji  .i la .varik. cu kanpe lo nu lo dubjavme'a be li ci cu traji le ka zukte tu'a lo me'oi .PWM. minji je ke meirmoi be ce'u
-	#define	PWMPIN(x)	(1<<(x * 2))
+	#define	PWMPIN(x)	(1 << (x * 2))
 	li	t0,	SIO_BASE
 	li	t1,	PWMPIN(0) | PWMPIN(1) | PWMPIN(2) | PWMPIN(3)
 	sw	t1,	GPIO_OE_SET_OFFSET(t0)
@@ -213,7 +213,7 @@ main_init_gpio:
 	#define	PAD_NILZILCMI	32
 	li	gpio_cfg_t1,	1 << PADS_BANK0_ISO_BIT
 	li	gpio_cur_j_t0,	(PADS_BANK0_BASE + PADS_BANK0_GPIOx_OFFSET(0) + REG_ALIAS_CLR_BITS)
-	addi	gpio_max_t2,	gpio_cur_j_t0,	PADSIZE * PAD_NILZILCMI - PADSIZE
+	addi	gpio_max_t2,	gpio_cur_j_t0,	PADSIZE * (PAD_NILZILCMI - 1)
 .lupe:
 	sw	gpio_cfg_t1,	0(gpio_cur_j_t0)
 	addi	gpio_cur_j_t0,	gpio_cur_j_t0,	PADSIZE
@@ -1703,6 +1703,9 @@ vrici_frob_0:
 	#undef	judri_t1
 	#undef	sezvati_t0
 /* | [0x00][sign: 0bX] [rJudri: 0bXXX 0xXXXXX] */
+/*
+ * metfo: sw	((SEZVATI) + ((sign << 2) - 1) * rJudri),	(SEZVATI)
+ */
 vrici_frob_jog:
 	#define	SIVNI_A5_RJUDRI_S	(3 + 5 * 4)
 	#define	SIVNI_SIGN_BIT	SIVNI_A5_RJUDRI_S
