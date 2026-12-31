@@ -468,7 +468,7 @@ main_lupe_reset_denpa:
 
 main_lupe_reset_denpa_cumki_je_ke_wfi_interlude:
 	// | c.j	main_lupe_reset_denpa_prelupe
-	li	t1,	INS_C_J(2+(4+2)+4+4+4+4+2)	// (4+2)B
+	li	t1,	INS_C_J(2 + (4 + 2) + 4 + 4 + 4 + 4 + 2)	// (4+2)B
 	la	t2,	main_lupe_reset_denpa	// 4B
 	sh	t1,	0(t2)	// 4B
 	fence.i	// 4B
