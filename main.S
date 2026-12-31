@@ -322,11 +322,13 @@ main_lupe_tcidu:
 	#define	ctr_a0	a0
 	#define	judri_j_a1	a1
 	#define	datni_cur_j_a2	a2
+	#define	famvla_a3	a3
 	#define	judri_t0	t0
 	#define	sezvati_t1	t1
 	li	ctr_a0,	-ZGITCI_NILZILCMI
 	addi	judri_j_a1,	vrc_s0,	CUR_PATN_JUDRI(0)	// .i jmina pe'a va'o tu'a la'o zoi. main_lupe_tcidu_lupe_ld_cur_fanmo .zoi.
 	addi	datni_cur_j_a2,	vrc_s0,	CUR_ZGITCI0(0)	// "
+	li	famvla_a3,	a3
 main_lupe_tcidu_lupe_co_barda:
 	/* DROP t[0-6] */
 
@@ -347,8 +349,7 @@ main_lupe_tcidu_lupe_co_barda_post_svlw:
 
 	beq	cur_sectaipe_t5,	datni_t3,	main_lupe_tcidu_lupe_ld_cur
 
-	li	t6,	FAMVLA	// TODO: .i xu cadga fa lo nu muvgau pe'a fi le rapli pe'a pagbu  .i jinvi le du'u zmadu fi le ka ce'u jai zilsutra... kei kei jenai ku'i le ka frili fa lo nu jimpe fi ce'u
-	bne	cur_sectaipe_t5,	t6,	main_lupe_tcidu_lupe_sivni0
+	bne	cur_sectaipe_t5,	famvla_a3,	main_lupe_tcidu_lupe_sivni0
 	#undef	cur_sectaipe_t5
 
 	/* DROP t[56] */
@@ -393,6 +394,8 @@ main_lupe_tcidu_lupe_ld_cur_fanmo:
 	addi	judri_j_a1,	judri_j_a1,	CUR_PATN_JUDRI(1) - CUR_PATN_JUDRI(0)
 	addi	datni_cur_j_a2,	datni_cur_j_a2,	CUR_ZGITCI0(1) - CUR_ZGITCI0(0)
 	bnez	ctr_a0,	main_lupe_tcidu_lupe_co_barda
+
+	#undef	famvla_a3
 
 main_lupe_incri:
 	/* DROP [at][0-7] */
