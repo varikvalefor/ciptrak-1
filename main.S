@@ -1703,6 +1703,9 @@ vrici_frob_0:
 	#undef	judri_t1
 	#undef	sezvati_t0
 /* | [0x00][sign: 0bX] [rJudri: 0bXXX 0xXXXXX] */
+/*
+ * metfo: sw	((SEZVATI) + ((sign << 2) - 1) * rJudri),	(SEZVATI)
+ */
 vrici_frob_jog:
 	#define	SIVNI_A5_RJUDRI_S	(3 + 5 * 4)
 	#define	SIVNI_SIGN_BIT	SIVNI_A5_RJUDRI_S
