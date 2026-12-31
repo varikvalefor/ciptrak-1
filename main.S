@@ -1426,7 +1426,7 @@ zgitci_frob_sutcmaci:
 
 	#define	offset_t2	t2
 	BFEXTR(t2, a2, SIVNI_A2_DIFF_BIT, SIVNI_A2_DIFF_S)
-	addi	offset_t2,	t2,	2	// lw align
+	addi	offset_t2,	t2,	2	// lw align	// TODO: .i xu mapti fa la'oi .addi. jenai la'oi .slli.
 
 	#define	max_a3	a3
 	// | .i romoi  .i jinvi le du'u zo'e ja la'oi .andi. na jai sarcu
