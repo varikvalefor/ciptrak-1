@@ -821,7 +821,7 @@ zgitci_frob_check_pio_cont:
 	li	t1,	IO_BANK0_BASE
 	sh3add	gpio_ctrl_j_t0,	t1,	zgitci_a4	// DROP t1
 	BFEXTR(t1, a2, SIVNI_A2_PIOIDX_BIT, SIVNI_A2_PIOIDX_S)
-	addi	t2,	t1,	IO_BANK0_GPIO_CTRL_FUNCSEL_PIO0_0	// p590 DS; pio0 = 6
+	addi	t2,	t1,	IO_BANK0_GPIO_CTRL_FUNCSEL_PIO0_0
 	sw	t2,	(IO_BANK0_GPIOx_CTRL(0))(gpio_ctrl_j_t0)
 	#undef	gpio_ctrl_j_t0
 
