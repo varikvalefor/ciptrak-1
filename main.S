@@ -505,8 +505,7 @@ main_lupe_reset_denpa_rapliP:
  */
 zgitci_frob:
 	/* TODO: .i xu cadga fa lo nu bixygau pe'a fi lo me'oi .switch. co'e  .i la .varik. cu jinvi le du'u zmadu fi le ka ce'u mapti tu'a lo so'i co'e... kei jenai ku'i le ka ce'u mapti tu'a lo ke jai .indika ke'e namcu */
-	bnez	a0,	zgitci_frob_1_pwm
-	ret
+	beqz	a0,	zgitci_frob_1_pwm_fanmo
 
 /* PWM
  *
@@ -632,7 +631,7 @@ zgitci_frob_1_pwm_csr:
 	// ???
 	// TODO
 	// ???
-
+zgitci_frob_1_pwm_fanmo:
 	ret
 /*
  * SANCE DATNYVEI PE'A
