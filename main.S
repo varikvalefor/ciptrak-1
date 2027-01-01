@@ -1041,7 +1041,7 @@ zgitci_frob_sutra_lupe:
 
 	#undef	max_s3
 zgitci_frob_sutra_post:
-	bexti	t0,	a1,	SIVNI_A2_JOG_BIT
+	bexti	t0,	a2,	SIVNI_A2_JOG_BIT
 	beqz	t0,	zgitci_frob_sutra_fanmo
 zgitci_frob_sutra_rejgau:
 	// se morji: CUR_PATN_SEZVATI(x)	(CUR_PATN_SEZVATI_OFFSET + 4 * x)
