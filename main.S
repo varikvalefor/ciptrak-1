@@ -500,7 +500,7 @@ main_lupe_reset_denpa_rapliP:
 	#undef	denpa_nilzilcmi_t2
 	#undef	xosc_t0
 
-	c.j	main_lupe
+	j	main_lupe
 
 #define	zgitci_a4	a4
 /* ZGITCI FROB
