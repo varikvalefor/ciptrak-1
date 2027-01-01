@@ -330,7 +330,7 @@ main_lupe_tcidu:
 	li	ctr_a0,	-ZGITCI_NILZILCMI
 	addi	judri_j_a1,	vrc_s0,	CUR_PATN_JUDRI(0)	// .i jmina pe'a va'o tu'a la'o zoi. main_lupe_tcidu_lupe_ld_cur_fanmo .zoi.
 	addi	datni_cur_j_a2,	vrc_s0,	CUR_ZGITCI0(0)	// "
-	li	famvla_a3,	a3
+	li	famvla_a3,	FAMVLA
 main_lupe_tcidu_lupe_co_barda:
 	/* DROP t[0-6] */
 
