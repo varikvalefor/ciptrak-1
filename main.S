@@ -340,8 +340,8 @@ main_lupe_tcidu_lupe_co_barda:
 	lw	sezvati_t1,	(CUR_PATN_SEZVATI(0) - CUR_PATN_JUDRI(0))(judri_j_a1)
 	addi	ctr_a0,	ctr_a0,	1	// yL4R56an.  lw opt
 	#define	datni_niho_j_t2	t2
-	#define	PAGBU_N_CNINO_T2(n)	(WSIZE * n)(datni_niho_j_t2)
 	add	datni_niho_j_t2,	judri_t0,	sezvati_t1
+	#define	PAGBU_N_CNINO_T2(n)	(WSIZE * n)(datni_niho_j_t2)
 main_lupe_tcidu_lupe_co_barda_post_svlw:
 	#define	cur_sectaipe_t5	t5
 	#define	datni_t3	t3
