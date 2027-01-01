@@ -347,6 +347,8 @@ main_lupe_tcidu_lupe_co_barda_post_svlw:
 	#define	datni_t3	t3
 	lw	datni_t3,	PAGBU_N_CNINO_T2(0)	// zT9L5TrS.
 	lw	cur_sectaipe_t5,	(WSIZE * 0)(datni_cur_j_a2)
+	// | .i la .varik. cu jinvi le du'u mapti fa lo nu cusku lo se du'u ma kau co'e ja klesi kei va'o lo nu djica lo nu ningau pe'a lo zgitci
+	// .i la .varik. cu jivni le du'u li no cu jai filri'a lo nu sutra
 	beqz	datni_t3,	main_lupe_tcidu_lupe_ld_cur_fanmo
 
 	beq	cur_sectaipe_t5,	datni_t3,	main_lupe_tcidu_lupe_ld_cur
