@@ -828,8 +828,9 @@ zgitci_frob_check_pio_cont:
 	li	t1,	IO_BANK0_BASE
 	sh3add	gpio_ctrl_j_t0,	t1,	zgitci_a4
 	/*  DROP t1 */
-	BFEXTR(t1, a2, SIVNI_A2_PIOIDX_BIT, SIVNI_A2_PIOIDX_S)
-	addi	t2,	t1,	IO_BANK0_GPIO_CTRL_FUNCSEL_PIO0_0
+	#define	pio_idx_t1	t1
+	BFEXTR(pio_idx_t1, a2, SIVNI_A2_PIOIDX_BIT, SIVNI_A2_PIOIDX_S)
+	addi	t2,	pio_idx_t1,	IO_BANK0_GPIO_CTRL_FUNCSEL_PIO0_0
 	sw	t2,	(IO_BANK0_GPIOx_CTRL(0))(gpio_ctrl_j_t0)
 	#undef	gpio_ctrl_j_t0
 
@@ -838,7 +839,8 @@ zgitci_frob_check_pio_gpio_post:
 	#define	dma_t0	t0
 	li	dma_t0,	DMA_BASE
 
-	slli	t2,	t1,	20	// 0x00100000 = PIOx_BASE(1) - PIOx_BASE(0) = 1 << 20
+	slli	t2,	pio_idx_t1,	20	// 0x00100000 = PIOx_BASE(1) - PIOx_BASE(0) = 1 << 20
+	#undef	pio_idx_t1
 	li	t1,	PIOx_BASE(0) + PIO_INSTR_MEMx_OFFSET(0)
 	add	t1,	t2,	t1
 	sw	t1,	(DMA_CHx_WRITE_ADDR_OFFSET(2))(dma_t0)
