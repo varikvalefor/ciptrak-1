@@ -1055,6 +1055,7 @@ zgitci_frob_sutra_fanmo:
 	addi	sp,	sp,	(3 * WSIZE)
 	ret
 	#undef	SIVNI_A2_JOG_BIT
+	#undef	SIVNI_A2_NIBARDA_S	(4 * 4)
 
 /*
  * DENPA BIXYGAU PE'A
