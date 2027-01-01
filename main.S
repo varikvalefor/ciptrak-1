@@ -590,6 +590,7 @@ zgitci_frob_1_pwm_div_slilu:
 
 	addi	t5,	sivni_t2,	1
 	sw	t5,	(CUR_ZGITCI_SIVNI_OFFSET)(sivni_j_t1)
+	// ^ TODO: .i xu mapti
 
 	/* DROP t5 */
 
