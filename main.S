@@ -1005,6 +1005,7 @@ zgitci_frob_mv:
  */
 zgitci_frob_sutra:
 	#define	SIVNI_A1_NIBARDA_BIT	0
+	#define	SIVNI_A1_NIBARDA_S	(4 * 4)
 	#define	SIVNI_A1_JOG_BIT	4 * 4
 	// se morji: t0 = 0xC0000000 + 1
 	addi	t0,	t0,	1	// 0xC0000002
