@@ -1005,7 +1005,7 @@ zgitci_frob_mv:
  */
 zgitci_frob_sutra:
 	#define	SIVNI_A1_NIBARDA_BIT	0
-	#define	SIVNI_A1_NIBARDA_S	(4 * 4)
+	#define	SIVNI_A2_NIBARDA_S	(4 * 4)
 	#define	SIVNI_A2_JOG_BIT	SIVNI_A1_NIBARDA_S
 	// se morji: t0 = 0xC0000000 + 1
 	addi	t0,	t0,	1	// 0xC0000002
@@ -1041,7 +1041,7 @@ zgitci_frob_sutra_lupe:
 
 	#undef	max_s3
 zgitci_frob_sutra_post:
-	bexti	t0,	a1,	SIVNI_A1_JOG_BIT
+	bexti	t0,	a1,	SIVNI_A2_JOG_BIT
 	beqz	t0,	zgitci_frob_sutra_fanmo
 zgitci_frob_sutra_rejgau:
 	// se morji: CUR_PATN_SEZVATI(x)	(CUR_PATN_SEZVATI_OFFSET + 4 * x)
@@ -1054,7 +1054,7 @@ zgitci_frob_sutra_fanmo:
 	lw	s3,	(2 * WSIZE)(sp)
 	addi	sp,	sp,	(3 * WSIZE)
 	ret
-	#undef	SIVNI_A1_JOG_BIT
+	#undef	SIVNI_A2_JOG_BIT
 
 /*
  * DENPA BIXYGAU PE'A
