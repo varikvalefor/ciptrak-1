@@ -589,7 +589,7 @@ zgitci_frob_1_pwm_div_slilu:
 	lhu	div0_t4,	SIVNI_DIV_OFFSET(pwm_j_t3)	// bOeyrk5b.  lw opt
 
 	addi	t5,	sivni_t2,	1
-	sw	t5,	(CUR_ZGITCI_SIVNI_OFFSET)(sivni_j_t1)
+	sw	t5,	CUR_ZGITCI_SIVNI_OFFSET(sivni_j_t1)
 	#undef	sivni_t2
 	// ^ TODO: .i xu mapti
 
