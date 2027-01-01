@@ -1056,7 +1056,7 @@ zgitci_frob_sutra_fanmo:
 	ret
 	#undef	SIVNI_A2_JOG_BIT
 	#undef	SIVNI_A2_NIBARDA_S
-	#undef	SIVNI_A2_NIBARDA_BIT	0
+	#undef	SIVNI_A2_NIBARDA_BIT
 
 /*
  * DENPA BIXYGAU PE'A
