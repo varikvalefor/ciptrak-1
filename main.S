@@ -1651,7 +1651,7 @@ vrici_frob:
 	#define	klesi_t0	t0
 	andi	klesi_t0,	a5,	BITMASKL_I(SIVNI_A5_KLESI_S)
 	li	t1,	SIVNI_NILZILCMI
-	bgt	klesi_t0,	t1,	vrici_frob_dispatch_pre	// fanmo; ret
+	bgt	klesi_t0,	t1,	vrici_frob_dispatch	// fanmo; ret
 
 	#undef	SIVNI_NILZILCMI
 
