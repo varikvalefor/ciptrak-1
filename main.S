@@ -841,7 +841,6 @@ zgitci_frob_check_pio_gpio_post:
 
 	slli	t2,	pio_idx_t1,	20	// 0x00100000 = PIOx_BASE(1) - PIOx_BASE(0) = 1 << 20
 	#undef	pio_idx_t1
-	/* DROP t1 */
 	li	t1,	PIOx_BASE(0) + PIO_INSTR_MEMx_OFFSET(0)
 	add	t1,	t2,	t1
 	sw	t1,	(DMA_CHx_WRITE_ADDR_OFFSET(2))(dma_t0)
