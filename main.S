@@ -450,7 +450,7 @@ main_lupe_zgike:
 		lw	a0,	SIVNI_IDX_LUPE_ZGIKE(WSIZE * 0, x);\
 		lw	a1,	SIVNI_IDX_LUPE_ZGIKE(WSIZE * 1, x);\
 		lw	a2,	SIVNI_IDX_LUPE_ZGIKE(WSIZE * 2, x);\
-		lw	a3,	SIVNI_IDX_LUPE_ZGIKE(WSIZE*3, x);\
+		lw	a3,	SIVNI_IDX_LUPE_ZGIKE(WSIZE * 3, x);\
 		li	a4,	x;\
 		jal	zgitci_frob
 
