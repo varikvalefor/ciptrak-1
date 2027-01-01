@@ -1282,12 +1282,12 @@ zgitci_frob_sw:
 	bne	t0,	a0,	zgitci_frob_sutcmaci
 
 	#define	judri_a1	a1
-	#define	data_a2	a2
+	#define	datni_a2	a2
 
-	sw	data_a2,	(judri_a1)
+	sw	datni_a2,	(judri_a1)
 
 	#undef	judri_a1
-	#undef	data_a2
+	#undef	datni_a2
 
 	// | TODO: ni'o xu mapti fa lo nu co'e ja sruma lo du'u na datnyvau li no
 	// .i la .varik. na kanpe lo nu zukte tu'a la'o zoi. zgitci_frob_sw .zoi. va'o tu'a li no
