@@ -445,12 +445,12 @@ main_lupe_incri:
 main_lupe_zgike:
 	/* DROP [at][01234567] */
 
-	#define	SIVNI_IDX_LUPE_ZGIKE(x,z) (x + CUR_ZGITCI0(z))(vrc_s0)
+	#define	SIVNI_IDX_LUPE_ZGIKE(x,z) ((WSIZE * x) + CUR_ZGITCI0(z))(vrc_s0)
 	#define	SIVNI_IDX_LUPE_ZGIKE_F(x) \
-		lw	a0,	SIVNI_IDX_LUPE_ZGIKE(WSIZE * 0, x);\
-		lw	a1,	SIVNI_IDX_LUPE_ZGIKE(WSIZE * 1, x);\
-		lw	a2,	SIVNI_IDX_LUPE_ZGIKE(WSIZE * 2, x);\
-		lw	a3,	SIVNI_IDX_LUPE_ZGIKE(WSIZE * 3, x);\
+		lw	a0,	SIVNI_IDX_LUPE_ZGIKE(0, x);\
+		lw	a1,	SIVNI_IDX_LUPE_ZGIKE(1, x);\
+		lw	a2,	SIVNI_IDX_LUPE_ZGIKE(2, x);\
+		lw	a3,	SIVNI_IDX_LUPE_ZGIKE(3, x);\
 		li	a4,	x;\
 		jal	zgitci_frob
 
