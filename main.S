@@ -806,6 +806,8 @@ zgitci_frob_damri_cusku:
 	   .i la .varik. na djuno le du'u tolmapti fa lo nu zmiku cusku lo se du'u lo me'oi .DMA. minji cu jai rinka ma kau kei ca zo'e je lo nu tolsti
 	   .i la .varik. cu jijyji'i le du'u frili cumki fa lo nu cusku se pi'o lo me'oi .byte... ja lo me'oi .nybble.  .i la .varik. na jinvi le du'u mabla ke tolmapti ja barda */
 
+	/* TODO: .i jinvi le du'u mapti fa lo nu vimcu pe'a lo me zo cnino co'e pu lo fanmo */
+
 	ret
 	#undef	SIVNI_A2_NLEV_BIT
 	#undef	SIVNI_A2_SHA256_NOISE_S
