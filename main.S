@@ -888,6 +888,7 @@ zgitci_frob_check_pio_gpio_post:
 	#undef	SIVNI_A2_PIOIDX_S
 	#undef	SIVNI_A2_PIOIDX_BIT
 	#undef	SIVNI_A2_NIBARDA_S
+	#undef	SIVNI_A2_NIBARDA_BIT
 
 /*
  * MV
