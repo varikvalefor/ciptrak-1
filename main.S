@@ -776,7 +776,7 @@ zgitci_frob_damri_sha:
 
 	/* DROP t1 */
 
-	min	curval_a5,	curval_a5,	x0
+	min	curval_a5,	curval_a5,	x0	// TODO: .i ma krinu
 
 	#undef	sha_t0
 
