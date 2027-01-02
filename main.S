@@ -712,16 +712,28 @@ zgitci_frob_check_2_fanmo:
  *
  * 0x00000004
  *
- * [cnino: 0bX][tonga: 0bXXXXXXXXXXXXXXX][nibarda: 0xXXXX]
+ * [cnino: 0bX][tonga: 0bXXX 0xXXX][nibarda: 0xXXXX]
+ * ^ .i sa'u ga je...
+ *   * la'oi .nibarda. ni cladu gi ga je
+ *   * la'oi .tonga. se tonga gi
+ *   * ga jonai co'e gi ga je du la'oi .cnino. gi pa moi lo'i nu zukte lo damri co'e
  *
  * [0xXXXXXXX 0bX][nlev: 0bXX][sha256_noise: 0bX]
+ * ^ .i sa'u ga je...
+ *   * ga jonai co'e gi ga je la'o zoi. sha256_noise .zoi. du li pa gi lo me'oi .SHA256. minji cu jai rinka tu'a lo cunso pe'a pagbu be le sance gi
+ *   * ga la'oi .nlev. ni jdikygau pe'a lo cunso pe'a pagbu le ka ce'u jai li'armi
  *
  * ?
  */
 zgitci_frob_damri:
-	#define	SIVNI_A2_NLEV_BIT	1
+	#define	SIVNI_A1_NIBARDA_BIT	0
+	#define	SIVNI_A1_NIBARDA_S	(4 * 4)
+	#define	SIVNI_A1_TONGA_BIT	(SIVNI_A1_NIBARDA_BIT + SIVNI_A1_NIBARDA_S)
+	#define	SIVNI_A1_TONGA_S	15
+	#define	SIVNI_A1_CNINO_BIT	(SIVNI_A1_TONGA_BIT + SIVNI_A1_TONGA_S)
 	#define	SIVNI_A2_SHA256_NOISE_BIT	0
-	#define	SIVNI_A1_TONGA_BIT	(4 * 4)
+	#define	SIVNI_A2_SHA256_NOISE_S	1
+	#define	SIVNI_A2_NLEV_BIT	(SIVNI_A2_SHA256_NOISE_BIT + SIVNI_A2_SHA256_NOISE_S)
 	li	t0,	0x0000004
 	bne	a0,	t0,	zgitci_frob_check_pio
 
@@ -776,14 +788,14 @@ zgitci_frob_damri_sha:
 
 	/* DROP t1 */
 
-	min	curval_a5,	curval_a5,	x0
+	min	curval_a5,	curval_a5,	x0	// TODO: .i ma krinu
 
 	#undef	sha_t0
 
 	/* DROP t0 */
 
 zgitci_frob_damri_cusku:
-	/* TODO: cusku pe'a */
+	/* TODO: .i la .varik. cu jinvi le du'u mapti fa lo nu rinka tu'a lo mojri'a be tu'a lo damri */
 	/* TODO: .i xu cadga fa lo nu pilno lo me'oi .PWM. co'e
 	   .i xu mapti fa tu'a lo me'oi .jal. co'e
 	   .i ma pu'u jdika pe'a tu'a zo'e je lo tonga pa'a tu'a lo damri
@@ -793,7 +805,17 @@ zgitci_frob_damri_cusku:
 	   .i la .varik. na djuno le du'u tolmapti fa lo nu zmiku cusku lo se du'u lo me'oi .DMA. minji cu jai rinka ma kau kei ca zo'e je lo nu tolsti
 	   .i la .varik. cu jijyji'i le du'u frili cumki fa lo nu cusku se pi'o lo me'oi .byte... ja lo me'oi .nybble.  .i la .varik. na jinvi le du'u mabla ke tolmapti ja barda */
 
+	/* TODO: .i jinvi le du'u mapti fa lo nu vimcu pe'a lo me zo cnino co'e pu lo fanmo */
+
 	ret
+	#undef	SIVNI_A2_NLEV_BIT
+	#undef	SIVNI_A2_SHA256_NOISE_S
+	#undef	SIVNI_A2_SHA256_NOISE_BIT
+	#undef	SIVNI_A1_TONGA_S
+	#undef	SIVNI_A1_TONGA_BIT
+	#undef	SIVNI_A1_CNINO_BIT
+	#undef	SIVNI_A1_NIBARDA_S
+	#undef	SIVNI_A1_NIBARDA_BIT
 /*
  * PIO
  *
@@ -863,6 +885,10 @@ zgitci_frob_check_pio_gpio_post:
 	#undef	dma_t0
 
 	ret
+	#undef	SIVNI_A2_PIOIDX_S
+	#undef	SIVNI_A2_PIOIDX_BIT
+	#undef	SIVNI_A2_NIBARDA_S
+	#undef	SIVNI_A2_NIBARDA_BIT
 
 /*
  * MV
@@ -1859,6 +1885,10 @@ vrici_frob_sio_post_init:
 	#undef	pinmask_t3
 
 	ret
+	#undef	SIVNI_A5_PIN_S
+	#undef	SIVNI_A5_PIN_BIT
+	#undef	SIVNI_INIT_BIT
+	#undef	SIVNI_VALUE_BIT
 /* [0xXX][?: 0bXX][fn1: 0xX 0bX][pin1: 0xX 0bX][rel: 0bX][fn: 0xX 0bX][pin: 0xX 0bX] */
 vrici_frob_fnset:
 	#define	SIVNI_A5_PINx_BIT(x)	0 + (11 * x)
