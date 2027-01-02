@@ -713,6 +713,10 @@ zgitci_frob_check_2_fanmo:
  * 0x00000004
  *
  * [cnino: 0bX][tonga: 0bXXX 0xXXX][nibarda: 0xXXXX]
+ * ^ .i sa'u ga je...
+ *   * la'oi .nibarda. ni cladu gi ga je
+ *   * la'oi .tonga. se tonga gi
+ *   * ga jonai co'e gi ga je du la'oi .cnino. gi pa moi lo'i nu zukte lo damri co'e
  *
  * [0xXXXXXXX 0bX][nlev: 0bXX][sha256_noise: 0bX]
  * ^ .i sa'u ga je...
