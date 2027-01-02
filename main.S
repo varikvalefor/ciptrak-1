@@ -493,10 +493,7 @@ main_lupe_reset_denpa_prelupe:
 	addi	denpa_nilzilcmi_t2,	denpa_nilzilcmi_t2,	1	// underflow
 main_lupe_reset_denpa_lupe:
 	lhu	t1,	XOSC_COUNT_OFFSET(xosc_t0)
-	addi	t1,	t1,	1	// underflow
-main_lupe_reset_denpa_lupe_nenri:
-	addi	t1,	t1,	-1
-	bnez	t1,	main_lupe_reset_denpa_lupe_nenri
+	bnez	t1,	main_lupe_reset_denpa_lupe
 main_lupe_reset_denpa_rapliP:
 	addi	denpa_nilzilcmi_t2,	denpa_nilzilcmi_t2,	-1
 	bnez	denpa_nilzilcmi_t2,	main_lupe_reset_denpa_lupe
