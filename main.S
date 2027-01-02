@@ -445,12 +445,12 @@ main_lupe_incri:
 main_lupe_zgike:
 	/* DROP [at][01234567] */
 
-	#define	SIVNI_IDX_LUPE_ZGIKE(x,z) (x + CUR_ZGITCI0(z))(vrc_s0)
+	#define	SIVNI_IDX_LUPE_ZGIKE(x,z) ((WSIZE * x) + CUR_ZGITCI0(z))(vrc_s0)
 	#define	SIVNI_IDX_LUPE_ZGIKE_F(x) \
-		lw	a0,	SIVNI_IDX_LUPE_ZGIKE(WSIZE*0, x);\
-		lw	a1,	SIVNI_IDX_LUPE_ZGIKE(WSIZE*1, x);\
-		lw	a2,	SIVNI_IDX_LUPE_ZGIKE(WSIZE*2, x);\
-		lw	a3,	SIVNI_IDX_LUPE_ZGIKE(WSIZE*3, x);\
+		lw	a0,	SIVNI_IDX_LUPE_ZGIKE(0, x);\
+		lw	a1,	SIVNI_IDX_LUPE_ZGIKE(1, x);\
+		lw	a2,	SIVNI_IDX_LUPE_ZGIKE(2, x);\
+		lw	a3,	SIVNI_IDX_LUPE_ZGIKE(3, x);\
 		li	a4,	x;\
 		jal	zgitci_frob
 
@@ -584,12 +584,12 @@ zgitci_frob_1_pwm_div_slilu:
 	// se morji: CUR_ZGITCI_SIVNI(x)	(CUR_ZGITCI_SIVNI_OFFSET + WSIZE * x)
 	#define	sivni_t2	t2
 	sh2add	sivni_j_t1,	vrc_s0,	zgitci_a4
-	lw	sivni_t2,	(CUR_ZGITCI_SIVNI_OFFSET)(sivni_j_t1)
+	lw	sivni_t2,	CUR_ZGITCI_SIVNI_OFFSET(sivni_j_t1)
 
 	lhu	div0_t4,	SIVNI_DIV_OFFSET(pwm_j_t3)	// bOeyrk5b.  lw opt
 
 	addi	t5,	sivni_t2,	1
-	sw	t5,	(CUR_ZGITCI_SIVNI_OFFSET)(sivni_j_t1)
+	sw	t5,	CUR_ZGITCI_SIVNI_OFFSET(sivni_j_t1)
 	#undef	sivni_t2
 	// ^ TODO: .i xu mapti
 
@@ -801,7 +801,7 @@ zgitci_frob_damri_cusku:
  * 0x0001000[12]
  *
  * [judri: 0xXXXXXXXX]
- * ^ .i judri zo'e poi djica lo nu lo me'oi .PIO. c'e cu zukte pe'a zo'e pe ke'a
+ * ^ .i judri zo'e poi djica lo nu lo me'oi .PIO. co'e cu zukte pe'a zo'e pe ke'a
  *
  * [?: 0xXXXXXX][?: 0bX][pioIdx: 0bXX][nibarda: 0bX 0xX]
  * ^ .i srana lo se meirmoi be lo me'oi .idx. bei lo'i me'oi .PIO.
@@ -828,8 +828,9 @@ zgitci_frob_check_pio_cont:
 	li	t1,	IO_BANK0_BASE
 	sh3add	gpio_ctrl_j_t0,	t1,	zgitci_a4
 	/*  DROP t1 */
-	BFEXTR(t1, a2, SIVNI_A2_PIOIDX_BIT, SIVNI_A2_PIOIDX_S)
-	addi	t2,	t1,	IO_BANK0_GPIO_CTRL_FUNCSEL_PIO0_0
+	#define	pio_idx_t1	t1
+	BFEXTR(pio_idx_t1, a2, SIVNI_A2_PIOIDX_BIT, SIVNI_A2_PIOIDX_S)
+	addi	t2,	pio_idx_t1,	IO_BANK0_GPIO_CTRL_FUNCSEL_PIO0_0
 	sw	t2,	(IO_BANK0_GPIOx_CTRL(0))(gpio_ctrl_j_t0)
 	#undef	gpio_ctrl_j_t0
 
@@ -838,7 +839,8 @@ zgitci_frob_check_pio_gpio_post:
 	#define	dma_t0	t0
 	li	dma_t0,	DMA_BASE
 
-	slli	t2,	t1,	20	// 0x00100000 = PIOx_BASE(1) - PIOx_BASE(0) = 1 << 20
+	slli	t2,	pio_idx_t1,	20	// 0x00100000 = PIOx_BASE(1) - PIOx_BASE(0) = 1 << 20
+	#undef	pio_idx_t1
 	li	t1,	PIOx_BASE(0) + PIO_INSTR_MEMx_OFFSET(0)
 	add	t1,	t2,	t1
 	sw	t1,	(DMA_CHx_WRITE_ADDR_OFFSET(2))(dma_t0)
