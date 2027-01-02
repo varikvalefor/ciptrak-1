@@ -712,7 +712,7 @@ zgitci_frob_check_2_fanmo:
  *
  * 0x00000004
  *
- * [cnino: 0bX][tonga: 0bXXXXXXXXXXXXXXX][nibarda: 0xXXXX]
+ * [cnino: 0bX][tonga: 0bXXX 0xXXX][nibarda: 0xXXXX]
  *
  * [0xXXXXXXX 0bX][nlev: 0bXX][sha256_noise: 0bX]
  * ^ .i sa'u ga je...
