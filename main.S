@@ -885,6 +885,7 @@ zgitci_frob_check_pio_gpio_post:
 	#undef	dma_t0
 
 	ret
+	#undef	SIVNI_A2_PIOIDX_S
 
 /*
  * MV
