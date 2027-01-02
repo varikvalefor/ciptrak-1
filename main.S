@@ -886,6 +886,7 @@ zgitci_frob_check_pio_gpio_post:
 
 	ret
 	#undef	SIVNI_A2_PIOIDX_S
+	#undef	SIVNI_A2_PIOIDX_BIT
 
 /*
  * MV
