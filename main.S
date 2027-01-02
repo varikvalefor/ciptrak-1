@@ -803,6 +803,7 @@ zgitci_frob_damri_cusku:
 	   .i la .varik. cu jijyji'i le du'u frili cumki fa lo nu cusku se pi'o lo me'oi .byte... ja lo me'oi .nybble.  .i la .varik. na jinvi le du'u mabla ke tolmapti ja barda */
 
 	ret
+	#undef	SIVNI_A2_NLEV_BIT
 	#undef	SIVNI_A1_TONGA_BIT
 /*
  * PIO
