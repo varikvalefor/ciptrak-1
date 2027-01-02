@@ -805,6 +805,7 @@ zgitci_frob_damri_cusku:
 	ret
 	#undef	SIVNI_A2_NLEV_BIT
 	#undef	SIVNI_A2_SHA256_NOISE_S
+	#undef	SIVNI_A2_SHA256_NOISE_BIT
 	#undef	SIVNI_A1_TONGA_BIT
 /*
  * PIO
