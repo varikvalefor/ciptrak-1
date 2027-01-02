@@ -727,7 +727,7 @@ zgitci_frob_check_2_fanmo:
  */
 zgitci_frob_damri:
 	#define	SIVNI_A1_NIBARDA_BIT	0
-	#define	SIVNI_A1_NIBARDA_S	(5 * 4)
+	#define	SIVNI_A1_NIBARDA_S	(4 * 4)
 	#define	SIVNI_A1_TONGA_BIT	(SIVNI_A1_NIBARDA_BIT + SIVNI_A1_NIBARDA_S)
 	#define	SIVNI_A1_TONGA_S	15
 	#define	SIVNI_A1_CNINO_BIT	(SIVNI_A1_TONGA_BIT + SIVNI_A1_TONGA_S)
