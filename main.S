@@ -729,7 +729,7 @@ zgitci_frob_damri:
 	#define	SIVNI_A1_CNINO_BIT	(SIVNI_A1_TONGA_BIT + SIVNI_A1_TONGA_S)
 	#define	SIVNI_A2_SHA256_NOISE_BIT	0
 	#define	SIVNI_A2_SHA256_NOISE_S	1
-	#define	SIVNI_A2_NLEV_BIT	1
+	#define	SIVNI_A2_NLEV_BIT	(SIVNI_A2_SHA256_NOISE_BIT + SIVNI_A2_SHA256_NOISE_S)
 	#define	SIVNI_A1_TONGA_BIT	(4 * 4)
 	li	t0,	0x0000004
 	bne	a0,	t0,	zgitci_frob_check_pio
