@@ -1883,6 +1883,7 @@ vrici_frob_sio_post_init:
 
 	ret
 	#undef	SIVNI_A5_PIN_S
+	#undef	SIVNI_A5_PIN_BIT
 /* [0xXX][?: 0bXX][fn1: 0xX 0bX][pin1: 0xX 0bX][rel: 0bX][fn: 0xX 0bX][pin: 0xX 0bX] */
 vrici_frob_fnset:
 	#define	SIVNI_A5_PINx_BIT(x)	0 + (11 * x)
